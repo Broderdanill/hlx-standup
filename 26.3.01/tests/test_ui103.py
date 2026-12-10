@@ -6,7 +6,7 @@ css=(rt/'hlx-standup.component.scss').read_text().replace(':host(.hs-viewport-ow
 nav=source[source.index('<div class="hs-page-nav"'):source.index('<div class="hs-page-body">')];home=source[source.index('<section class="hs-home hs-panel"'):source.index('<section class="hs-start')]
 assert nav.index('hs-more-button')<nav.index('hs-create-action');assert nav.index('hs-more-menu')<nav.index('hs-profile-button');assert "menuAction('personal')" in nav and "menuAction('about')" in nav and "menuAction('theme')" in nav
 assert all(f'[style.--hs-custom-{k}]' in source for k in ('primary','primary-text','primary-hover','page','surface','text','muted','border','soft','focus'))
-team=re.search(r'<span class="context-icon hs-team-symbol">(.*?)</span>',home).group(1);stat,gear=re.findall(r'<svg[^>]*class="hs-settings-icon"[^>]*>.*?</svg>',home)[:2];assert stat!=gear and '<circle' in gear
+team=re.search(r'<span class="context-icon hs-team-symbol">(.*?)</span>',home).group(1);team=re.sub(r'<img[^>]*>','',team);team=team.replace(' *ngIf="!teamAvatar(p)"','');stat,gear=re.findall(r'<svg[^>]*class="hs-settings-icon"[^>]*>.*?</svg>',home)[:2];assert stat!=gear and '<circle' in gear
 more='<span class="avatar hs-menu-avatar">DY</span><span class="hs-menu-caret" aria-hidden="true">▾</span>'
 info=re.search(r'<button[^>]+class="quiet hs-info-button".*?(<svg.*?</svg>)<span>',nav).group(1)
 moon=re.search(r'<svg \*ngIf="!dark".*?</svg>',nav).group(0).replace(' *ngIf="!dark"','')
@@ -49,6 +49,6 @@ with sync_playwright() as pw:
     if not catalog:assert p.locator('.hs-running').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(23, 107, 77)'
     if catalog:
      field=p.get_by_role('searchbox');field.focus();assert field.evaluate('el=>getComputedStyle(el).outlineOffset')=='-2px';assert field.evaluate('el=>getComputedStyle(el).outlineColor')=='rgb(51, 102, 153)'
-    print('PASS 0.10.6 header / icons / menu geometry / theme',w,dark,catalog)
+    print('PASS 0.10.7 header / icons / menu geometry / theme',w,dark,catalog)
    p.close()
  b.close()

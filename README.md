@@ -1,6 +1,6 @@
-# Helix Standup 0.10.6 — Dual SDK, single smart application
+# Helix Standup 0.10.7 — Dual SDK, single smart application
 
-Based on 0.10.5 and measured original HTML/CSS. `com.hlx.standup` is the only built bundle (Maven com.hlx:standup). Angular code is in `app/src`, definitions in `app/definitions`. Old library `com.hlx.standup.lib` is not built or required by the new package. Read `26.2.01/docs/SMART-APPLICATION.md` and `docs/RELEASE-0.10.6.md` within each SDK before upgrading. Existing record GUIDs, field IDs and view GUIDs are retained. RLS and native association definitions remain outstanding; do not use confidential production data.
+Based on 0.10.6 and measured original HTML/CSS. Secondary navigation and team settings refined; optional native Team Avatar field added. `com.hlx.standup` is the only built bundle (Maven com.hlx:standup). Angular code is in `app/src`, definitions in `app/definitions`. Old library `com.hlx.standup.lib` is not built or required by the new package. Read `26.2.01/docs/SMART-APPLICATION.md` and `docs/RELEASE-0.10.7.md` within each SDK before upgrading. Existing record GUIDs, field IDs and view GUIDs are retained. RLS and native association definitions remain outstanding; do not use confidential production data.
 
 Install using the included source installer (save ZIP and script in Downloads); preserves .git, releases, old source files and builds. Back up existing data and customized views before deployment.
 
@@ -24,7 +24,7 @@ Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK reposito
 ( cd /mnt/storage_disk/projects/git/hlx-standup/26.3.01 || exit 1; export HELIX_URL=http://ars.sandbox:8008 HELIX_USERNAME=dice; bash deploy.sh --all --upgrade --reactor )
 ```
 
-One ZIP in `release/<SDK>/0.10.6/upgrade/com.hlx.standup-0.10.6.zip`. First install only if the app does not exist: `HS_UPGRADE=0 bash build.sh --all` or `bash deploy.sh --all --first-deploy`. Existing deployments must use upgrade, which omits seed data. Keep old library installed until both new views work and all legacy dependencies are checked. Do not remove the application. No automatic server removal.
+One ZIP in `release/<SDK>/0.10.7/upgrade/com.hlx.standup-0.10.7.zip`. First install only if the app does not exist: `HS_UPGRADE=0 bash build.sh --all` or `bash deploy.sh --all --first-deploy`. Existing deployments must use upgrade, which omits seed data. Keep old library installed until both new views work and all legacy dependencies are checked. Do not remove the application. No automatic server removal.
 
 ## User mapping
 

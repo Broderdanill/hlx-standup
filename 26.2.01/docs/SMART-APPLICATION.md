@@ -1,4 +1,4 @@
-# Smart application migration — 0.10.6
+# Smart application migration — 0.10.7
 
 Generate the existing application identity `com.hlx.standup` with `isApplication=true` and `skipUICodeGeneration=false`. The SDK generates its own frontend and federation metadata; source is synchronized from `app/src`. Definitions from `app/definitions` are staged as before. Dashboard and Administration reference the new distinct component type `com-hlx-standup-app-meeting` (registry, decorator and selector agree), so the old installed library can remain temporarily without a registration collision. Existing view names, GUIDs and all record definitions/seed data remain unchanged. No old-library dependency is added.
 

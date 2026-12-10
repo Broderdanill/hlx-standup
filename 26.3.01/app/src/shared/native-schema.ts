@@ -64,7 +64,8 @@ export const nativeFields:Record<string,NativeKey[]>={
   "Team": [
     "rev",
     "c1",
-    "description"
+    "description",
+    "avatar"
   ],
   "Template": [
     "rev",

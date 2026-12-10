@@ -13,6 +13,8 @@ class Definitions(unittest.TestCase):
    else:self.assertNotIn(536870917,fields)
    self.assertEqual(fields[native['rev']]['resourceType'].rsplit('.',1)[-1],'CharacterFieldDefinition')
   avatar=read(DB/'record/Helix Standup User Profile.def');self.assertEqual(next(f for f in avatar['fieldDefinitions'] if f['name']=='Avatar')['maxLength'],16384)
+ def test_team_avatar(self):
+  team=read(DB/'record/Helix Standup Team.def');field=next(f for f in team['fieldDefinitions'] if f['name']=='Avatar');self.assertEqual(field['id'],536871015);self.assertEqual(field['maxLength'],16384);self.assertEqual(field['fieldOption'],'OPTIONAL')
  def test_seeds(self):
   flat=json.loads((R/'app/demo/native-seeds.json').read_text());self.assertEqual({k:len(v) for k,v in flat.items()},{'Team':4,'Template':4,'Profile':5,'Team Member':16,'Template Question':11});
   for name,expected in flat.items():
