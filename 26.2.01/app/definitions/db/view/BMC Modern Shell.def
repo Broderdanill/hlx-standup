@@ -45,7 +45,7 @@ begin view definition
    definition     :           "type": "VISIBLE"
    definition     :         }
    definition     :       ],
-   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"f9355000-b636-58d8-89b6-d52eda5db926\"]}]}]}",
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"f9355000-b636-58d8-89b6-d52eda5db926\",\"54790a98-3093-549c-a0eb-05a809b2784e\"]}]}]}",
    definition     :       "componentDefinitions": [
    definition     :         {
    definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
@@ -73,6 +73,37 @@ begin view definition
    definition     :                 "value": 0,
    definition     :                 "type": "GROUP",
    definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793710000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.hlx",
+   definition     :           "name": "54790a98-3093-549c-a0eb-05a809b2784e",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "54790a98-3093-549c-a0eb-05a809b2784e",
+   definition     :           "type": "rx-shell-menu-item",
+   definition     :           "propertiesByName": {
+   definition     :             "menuItemIcon": null,
+   definition     :             "hidden": "false",
+   definition     :             "menuItemName": "Helix Standup Administration",
+   definition     :             "viewDefinitionName": "5fe11146-1fe1-545c-824f-6e42551947e9",
+   definition     :             "styles": null,
+   definition     :             "actionName": "rxShellNavigateToViewAction"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
    definition     :               },
    definition     :               "type": "VISIBLE"
    definition     :             }

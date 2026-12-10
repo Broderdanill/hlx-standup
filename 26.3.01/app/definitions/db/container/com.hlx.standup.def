@@ -1,7 +1,7 @@
 begin container
    name           : com.hlx.standup
    type           : 2
-   num-references : 38
+   num-references : 49
    timestamp      : 1794830000
    owner          : com.hlx
    last-changed   : ARSERVER
@@ -196,5 +196,60 @@ reference {
    type           : 16
    datatype       : 1
    value          : 4\32\com.hlx.standup:BMC Modern Shell\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32849
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 16
+   datatype       : 1
+   value          : 4\44\com.hlx.standup:Helix Standup Administration\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\34\com.hlx.standup:Helix Standup Text\
+}
+reference {
+   type           : 32833
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 32841
+   datatype       : 1
+   value          : 4\4\379;\
+}
+reference {
+   type           : 32842
+   datatype       : 1
+   value          : 2\128\
+}
+reference {
+   type           : 2
+   datatype       : 0
+   object         : com.hlx.standup:Helix Standup Text
 }
 end

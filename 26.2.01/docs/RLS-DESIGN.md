@@ -1,4 +1,4 @@
-# Helix Standup — RLS implementation specification (not activated in 0.8.3)
+# Helix Standup — RLS implementation specification (not activated in 0.8.4)
 
 **Sandbox release only.** This release adds login-aware members and a directory lookup, not server-side meeting authorization. Do not use real confidential meeting notes or grant broad production access until the server-side design and acceptance tests below are implemented. The current record definitions have empty `securityLabels` arrays and no server command service; client-side checks are not a security boundary.
 

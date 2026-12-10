@@ -1,4 +1,4 @@
-# Sandbox acceptance checklist — 0.8.3
+# Sandbox acceptance checklist — 0.8.4
 
 1. Run `tools/doctor.sh`, build both, confirm package manifest and app dependency. Install library first, then app. Workspace should list library and application separately. Check that Helix Standup Meeting is present in the View Designer palette, and native Settings gear still opens.
 2. Verify native records: 4 teams, 4 templates, 5 profiles, zero events before start. View `Helix Standup Dashboard` opens. Select Atlas; two profiles appear. Other teams use their expected timers and templates. Change member roster, switch to second Atlas profile, and verify the new roster is shared.
@@ -77,3 +77,14 @@
 - Test two independent real accounts and direct record access; client actor validation is not server authorization.
 - Verify idle polling slows down and a new meeting appears within the idle poll interval under normal conditions.
 - Verify release archives and checksums for both install modes. Run `sha256sum -c SHA256SUMS` from the generated release mode directory.
+
+## 0.8.4 acceptance
+- Create team with real logged-in user; check display name and login separately. With configured User directory, verify exact login fallback and correct permissions.
+- Remove a disposable team after ending all profiles; confirm other client drops selected team on next poll and no history is physically deleted. Check cancellation and active-profile refusal.
+- Verify no Sandbox label in settings, normal offline warning remains.
+- Run a multi-client standup; test help, pause, next, history and profile save; verify no change to 2-second live event polling.
+- No production RLS or atomic deletion/start guard: use test data only.
+
+## 0.8.5 acceptance (supersedes earlier timer, sound, presentation and focus-mode checks)
+
+Verify total time continues through next/previous, no colour warning or audio, no timer settings. Verify active default attendance and inactive member visibility, start and resume, navigation debounce, editable help and history, admin-only view/text write and direct API denial for normal users. Verify native upgrades and host background/CSP for avatar data URIs.
