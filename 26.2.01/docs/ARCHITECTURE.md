@@ -1,3 +1,5 @@
+> **0.10.1:** Read [RELEASE-0.10.1.md](RELEASE-0.10.1.md) for completed-meeting reporting and scroll acceptance.
+
 > **0.10.0 note:** This document describes the earlier event architecture. Persistence is now native typed fields and child records. See [0.10.0 release and migration guide](RELEASE-0.10.0.md) for the current model.
 
 # Architecture and limits

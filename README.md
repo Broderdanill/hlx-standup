@@ -1,6 +1,6 @@
-# Helix Standup 0.10.0 — Dual SDK native persistence
+# Helix Standup 0.10.1 — Dual SDK native meeting reporting
 
-**Sandbox candidate based on 0.9.0.** Native field storage for new data with 17 record definitions; typed events remain the meeting authority. Existing Payload JSON fields are optional legacy migration fields. Backup and maintenance window required for upgrade. Read [native release and migration guide](26.2.01/docs/RELEASE-0.10.0.md) before deployment. No real BMC SDK or server was available for offline testing.
+**Sandbox candidate based on 0.10.0.** Native field storage for new data with 20 record definitions; typed events remain the meeting authority. Three new records provide verified completed-meeting reporting projections via an explicit administrator maintenance action. Existing Payload JSON fields are optional legacy migration fields. Backup and maintenance window required for upgrade. Read [release guide](26.2.01/docs/RELEASE-0.10.1.md) and [native migration guide](26.2.01/docs/RELEASE-0.10.0.md) before deployment. No real BMC SDK or server was available for offline testing.
 
 ## Identity
 
@@ -10,13 +10,13 @@
 | Maven groupId | com.hlx | com.hlx.standup |
 | Maven artifactId | standup | lib |
 | Bundle ID / Java package | com.hlx.standup | com.hlx.standup.lib |
-| Version | 0.10.0 | 0.10.0 |
+| Version | 0.10.1 | 0.10.1 |
 
 Application definitions and migration details are listed in the native release guide. Bundle IDs and original record GUIDs/field IDs are retained. The new child definitions have stable distinct GUIDs, shared between both SDKs. Native first-install test data contain no JSON payload. Existing installations must use upgrade mode, which excludes demo seeds.
 
 ## Install
 
-Save the source ZIP and `install-hlx-standup-0.10.0-dual-sdk.sh` in `~/Downloads` and run the installer. Default destination `/mnt/storage_disk/projects/git/hlx-standup`. Use a new directory, or one containing only this identity. The installer refuses an unrecognized existing SDK source tree; no deletion, migration or Git commands. It backs up overwritten files outside the repo and preserves `.git`, existing builds, releases and unknown files. Root `.gitignore` and `.gitattributes` are included.
+Save the source ZIP and `install-hlx-standup-0.10.1-dual-sdk.sh` in `~/Downloads` and run the installer. Default destination `/mnt/storage_disk/projects/git/hlx-standup`. Use a new directory, or one containing only this identity. The installer refuses an unrecognized existing SDK source tree; no deletion, migration or Git commands. It backs up overwritten files outside the repo and preserves `.git`, existing builds, releases and unknown files. Root `.gitignore` and `.gitattributes` are included.
 
 ## SDK prerequisites
 
@@ -33,7 +33,7 @@ Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK reposito
 
 ## Build and deployment
 
-For existing Helix Standup 0.9.0, use `HS_UPGRADE=1 bash build.sh --all` for SDK 26.2.01 or `bash deploy.sh --all --upgrade --reactor` for SDK 26.3.01. First-install commands below apply only if the Helix Standup bundle IDs are absent.
+For existing Helix Standup 0.10.0, use `HS_UPGRADE=1 bash build.sh --all` for SDK 26.2.01 or `bash deploy.sh --all --upgrade --reactor` for SDK 26.3.01. First-install commands below apply only if the Helix Standup bundle IDs are absent.
 
 ```bash
 (
@@ -54,7 +54,7 @@ Library precedes application. Password prompted, not stored. Verify the target S
 
 ## Release archives
 
-Each target writes to `<SDK>/release/<SDK>/0.10.0/first-deploy/` or `upgrade/`, with `com.hlx.standup.lib-0.10.0.zip`, `com.hlx.standup-0.10.0.zip`, and `SHA256SUMS`. ZIPs and checksums are Git-trackable; generated projects and credentials are ignored. No deployable ZIPs are bundled here; generate them locally.
+Each target writes to `<SDK>/release/<SDK>/0.10.1/first-deploy/` or `upgrade/`, with `com.hlx.standup.lib-0.10.1.zip`, `com.hlx.standup-0.10.1.zip`, and `SHA256SUMS`. ZIPs and checksums are Git-trackable; generated projects and credentials are ignored. No deployable ZIPs are bundled here; generate them locally.
 
 ## User mapping
 
@@ -99,3 +99,7 @@ Compact profile rows, Mina/Sök tabs, live overview, team statistics. See `26.3.
 ## 0.10.0
 
 Typed native field persistence, related child records, no new JSON payloads, and an administrator-gated legacy data migration. See `26.3.01/docs/RELEASE-0.10.0.md` for limits and acceptance requirements.
+
+## 0.10.1
+
+Stable full-page scroll container, fixed navigation area, reset on route changes, icon-only About, completed-meeting native reporting records with administrator-triggered backfill. Live state remains event-based. See `26.3.01/docs/RELEASE-0.10.1.md`.

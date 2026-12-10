@@ -1,3 +1,5 @@
+> **0.10.1:** Read [RELEASE-0.10.1.md](RELEASE-0.10.1.md) for completed-meeting reporting and scroll acceptance.
+
 > **0.10.0:** Before using these historical acceptance steps, run the real-server checks and migration safety steps in [RELEASE-0.10.0.md](RELEASE-0.10.0.md).
 
 # Sandbox acceptance checklist — 0.8.4

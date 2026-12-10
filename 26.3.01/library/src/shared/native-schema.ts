@@ -43,7 +43,20 @@ export const N={
   "position": 536871040,
   "question": 536871041,
   "textKey": 536871042,
-  "textValue": 536871043
+  "textValue": 536871043,
+  "meetingStatus": 536871044,
+  "leaderLogin": 536871045,
+  "startTime": 536871046,
+  "endTime": 536871047,
+  "readyTime": 536871048,
+  "duration": 536871049,
+  "participantStatus": 536871050,
+  "speakingSeconds": 536871051,
+  "helpFlag": 536871052,
+  "topicId": 536871053,
+  "inlineFlag": 536871054,
+  "sourceRevision": 536871055,
+  "sourceCount": 536871056
 } as const;
 export type NativeKey=keyof typeof N;
 export const nativeFields:Record<string,NativeKey[]>={
@@ -196,6 +209,54 @@ export const nativeFields:Record<string,NativeKey[]>={
     "position",
     "textKey",
     "textValue"
+  ],
+  "Meeting": [
+    "rev",
+    "c1",
+    "c2",
+    "meeting",
+    "team",
+    "profile",
+    "meetingName",
+    "teamName",
+    "leaderLogin",
+    "leaderName",
+    "meetingStatus",
+    "startTime",
+    "endTime",
+    "readyTime",
+    "duration",
+    "sourceRevision",
+    "sourceCount"
+  ],
+  "Meeting Participant Result": [
+    "rev",
+    "position",
+    "meeting",
+    "team",
+    "profile",
+    "memberId",
+    "memberName",
+    "memberLogin",
+    "participantStatus",
+    "speakingSeconds",
+    "helpFlag"
+  ],
+  "Help": [
+    "rev",
+    "position",
+    "meeting",
+    "team",
+    "profile",
+    "topicId",
+    "kind",
+    "text",
+    "speaker",
+    "speakerId",
+    "people",
+    "done",
+    "quick",
+    "inlineFlag"
   ]
 };
-export const childKinds=["Team Member", "Template Question", "Profile Question", "Profile Inactive Member", "Meeting Participant", "Meeting Question", "Meeting Inactive Member", "Meeting Reorder Item", "Text Value"];
+export const childKinds=["Team Member", "Template Question", "Profile Question", "Profile Inactive Member", "Meeting Participant", "Meeting Question", "Meeting Inactive Member", "Meeting Reorder Item", "Text Value", "Meeting Participant Result", "Help"];

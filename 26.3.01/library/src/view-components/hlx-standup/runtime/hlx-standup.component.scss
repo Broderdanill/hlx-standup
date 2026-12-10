@@ -205,3 +205,26 @@
 .hs .hs-team-statistics .hs-team-help-row{background:var(--hs-page);border:0;border-radius:6px;padding:12px;margin:0 0 10px}.hs .hs-stat-rank{background:var(--hs-ink);color:var(--hs-panel);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:13px;font-weight:600}.hs .hs-team-statistics .hs-bar{height:8px}.hs .hs-team-statistics .hs-bar-row{margin:14px 0}.hs .hs-team-statistics .hs-stat-grid h3{font-size:20px}.hs .hs-team-statistics .hs-stat-grid p.muted{margin:5px 0 18px}.hs .hs-team-statistics .hs-kpis h2{margin:10px 0 5px}
 
 .hs .hs-standup-row .hs-home-title{display:flex;flex-flow:row wrap;align-items:center;gap:6px 10px}.hs .hs-standup-row .hs-request-count{background:var(--hs-page);border-radius:4px;padding:3px 6px;font-size:12px}.hs .hs-team-statistics>.hs-actions{justify-content:flex-start;flex-wrap:wrap}
+
+/* 0.10.1: one owned vertical scroll surface, navigation is outside it. Only measured empty container padding is reclaimed; no sticky shadow masks. */
+ :host{margin-top:calc(-1 * var(--hs-bleed-top,0px))!important;min-height:0;}
+.hs{min-height:0!important;padding-top:8px!important;}
+.hs .hs-page-content{min-height:0;}
+.hs .hs-page-nav{margin:0 0 12px;box-shadow:0 2px 6px #18181b0a;flex-shrink:0;}
+.hs .hs-page-body{min-width:0;min-height:0;display:flow-root;}
+:host(.hs-viewport-owned){height:var(--hs-viewport-height);min-height:0;}
+:host(.hs-viewport-owned) .hs{height:100%;padding-bottom:0!important;}
+:host(.hs-viewport-owned) .hs-page-content{height:100%;display:flex;flex-direction:column;}
+:host(.hs-viewport-owned) .hs-page-nav{position:relative;top:auto;z-index:2;}
+:host(.hs-viewport-owned) .hs-page-body{flex:1 1 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;scroll-padding-top:8px;padding:2px 0 20px;}
+:host(.hs-viewport-owned) .hs-page-body>*:first-child{margin-top:0;}
+.hs .hs-info-button{display:grid;place-items:center;min-width:42px;min-height:42px;}
+.hs .hs-info-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+@media(max-width:420px){.hs .hs-profile-button>span:last-child{display:none}.hs .hs-info-button,.hs .hs-theme-button{min-width:40px;padding:6px;}}
+
+/* Do not paint over sibling Helix views. Reclaim only empty measured bottom padding. */
+.hs::before{display:none;}
+:host(.hs-viewport-owned){margin-bottom:calc(-1 * var(--hs-bleed-bottom,0px));}
+
+:host(.hs-viewport-owned) .hs-queue-list{max-height:none;overflow:visible;}
+.hs .hs-result-build{margin:12px 0;}

@@ -88,6 +88,7 @@ begin view definition
    definition     :             "userLoginField": "101",
    definition     :             "userNameField": "8",
    definition     :             "preferredLanguage": "sv",
+   definition     :             "fullPage": "true",
    definition     :             "hidden": "0",
    definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
    definition     :             "styles": "",
