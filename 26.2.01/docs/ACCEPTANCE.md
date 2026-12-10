@@ -92,3 +92,9 @@ Verify total time continues through next/previous, no colour warning or audio, n
 ## 0.8.6
 
 See `RELEASE-0.8.6.md` for the targeted User, start, avatar and viewport acceptance checks.
+
+## 0.8.8 acceptance
+See `RELEASE-0.8.8.md` for modal, tabs, remote end and compact viewport checks.
+
+## 0.8.9 acceptance
+Verify creation modal/cancel/duplicate handling, member row alignment, administrator editing without membership, denied ordinary access, and settings lock during a live meeting. Test with actual Administrator and ordinary user accounts.
