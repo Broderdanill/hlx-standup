@@ -22,7 +22,7 @@ for target in ('26.2.01','26.3.01'):
     if d.is_symlink(): raise SystemExit('SDK directory is symlink: '+str(d))
     if d.is_dir() and any(d.iterdir()):
         marker=d/'config/sdk-target.txt'; component=d/'library/src/view-components/hlx-standup/runtime/hlx-standup.component.ts'; common=d/'tools/common.sh'
-        if not (marker.is_file() and marker.read_text().strip()==target and component.is_file() and common.is_file() and re.search(r'^VERSION=0\.8\.[3456789]$',common.read_text(),re.M)): raise SystemExit('Unrecognized SDK source at '+str(d)+'; preserve it and use an empty SDK directory')
+        if not (marker.is_file() and marker.read_text().strip()==target and component.is_file() and common.is_file() and re.search(r'^VERSION=(?:0\.8\.[3456789]|0\.9\.0|0\.10\.0)$',common.read_text(),re.M)): raise SystemExit('Unrecognized SDK source at '+str(d)+'; preserve it and use an empty SDK directory')
 for n in files:
     d=dst/n
     if any(q.is_symlink() for q in [d,*[q for q in d.parents if q!=dst and dst in q.parents]]): raise SystemExit('Symlink in destination: '+str(d))

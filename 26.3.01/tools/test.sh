@@ -14,7 +14,7 @@ if [[ "$mode" == preflight ]]; then
  echo '[HS] Preflight tests PASS (Python/package/shell checks only; TypeScript tests not run)'
  exit 0
 fi
-TSC="$ROOT/.sdk-build/26.3.01-0.8.9/library/lib/bundle/src/main/webapp/node_modules/.bin/tsc"
+TSC="$ROOT/.sdk-build/26.3.01-0.10.0/library/lib/bundle/src/main/webapp/node_modules/.bin/tsc"
 if [[ ! -x "$TSC" ]];then TSC="$(command -v tsc)";fi
 [[ -n "$TSC" && -x "$TSC" ]] || {
  echo '[HS ERROR] TypeScript compiler missing. Run bash build.sh --all first, then bash test.sh.' >&2
@@ -29,4 +29,5 @@ mapfile -d '' sources < <(find "$ROOT/library/src" -name '*.ts' -print0)
 "$TSC" --strict --target ES2022 --module commonjs --lib ES2022,DOM --experimentalDecorators --rootDir "$ROOT/library/src" --outDir "$TMP" "$ROOT/tests/sdk-shape-stubs.d.ts" "${sources[@]}" || exit 1
 node "$ROOT/tests/core.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/runtime.test.cjs" "$TMP" "$ROOT" || exit 1
+HS_NATIVE_SEEDS=1 node "$ROOT/tests/runtime.test.cjs" "$TMP" "$ROOT" || exit 1
 echo '[HS] Offline tests complete (SDK shape mocks; not a Helix build)'

@@ -5,15 +5,22 @@ def read(p):return json.loads('\n'.join(re.findall(r'^   definition     : (.*)$'
 def parts(p,k):return ''.join(re.findall(r'^   '+k+r'\s+: (.*)$',p.read_text(),re.M)).replace('\x01','\n')
 class Definitions(unittest.TestCase):
  def test_records(self):
-  files=list((DB/'record').glob('*.def'));self.assertEqual(len(files),5);ids=set()
+  files=list((DB/'record').glob('*.def'));self.assertEqual(len(files),17);ids=set();legacy={'Team','Template','Profile','Event','Text'}
+  schema=(R/'library/src/shared/native-schema.ts').read_text();native=json.loads(re.search(r'export const N=(.*?) as const;',schema,re.S).group(1));spec=json.loads(re.search(r'export const nativeFields:Record<string,NativeKey\[\]>=(.*?);',schema,re.S).group(1));
   for f in files:
-   d=read(f);self.assertEqual(d['name'],NS+f.stem);self.assertEqual(d['overlayGroupId'],'1');self.assertNotIn(d['guid'],ids);ids.add(d['guid']);self.assertEqual([x['id'] for x in d['fieldDefinitions']], [1,2,3,4,5,6,7,8,16,379,*range(536870913,536870920)]);self.assertEqual(d['fieldDefinitions'][-3]['maxLength'],0)
+   d=read(f);self.assertEqual(d['name'],NS+f.stem);self.assertEqual(d['overlayGroupId'],'1');self.assertNotIn(d['guid'],ids);ids.add(d['guid']);kind=f.stem.removeprefix('Helix Standup ');fields={x['id']:x for x in d['fieldDefinitions']};self.assertEqual(len(fields),len(d['fieldDefinitions']));self.assertEqual(set(fields),{1,2,3,4,5,6,7,8,16,379,536870913,536870914,536870915,536870916,536870918,536870919}|({536870917} if kind in legacy else set())|{native[x] for x in spec[kind]});
+   if kind in legacy:self.assertEqual(fields[536870917]['fieldOption'],'OPTIONAL')
+   else:self.assertNotIn(536870917,fields)
+   self.assertEqual(fields[native['rev']]['resourceType'].rsplit('.',1)[-1],'CharacterFieldDefinition')
+  avatar=read(DB/'record/Helix Standup User Profile.def');self.assertEqual(next(f for f in avatar['fieldDefinitions'] if f['name']=='Avatar')['maxLength'],16384)
  def test_seeds(self):
-  for f,num in [('Helix Standup Team',4),('Helix Standup Profile',5),('Helix Standup Template',4)]:
-   p=DB/'record'/(f+'.data');m=ET.fromstring(parts(p,'data-mapping'));rows=ET.fromstring(parts(p,'data'));self.assertEqual(len(rows),num);self.assertEqual(next(x for x in m.iter() if x.tag.endswith('form')).attrib['formName'],NS+f)
-   mapped={x.attrib['name']:int(y.attrib['arFieldId']) for x in m.iter() if x.tag.endswith('element') and 'name' in x.attrib for y in x if y.tag.endswith('fieldMapping')};self.assertEqual(len(mapped),17)
-   for row in rows:
-    vals={mapped[x.tag]:x.text for x in row};self.assertTrue(vals[379]);self.assertEqual(vals[536870919],'Y');self.assertIsInstance(json.loads(vals[536870917]),dict)
+  flat=json.loads((R/'app/demo/native-seeds.json').read_text());self.assertEqual({k:len(v) for k,v in flat.items()},{'Team':4,'Template':4,'Profile':5,'Team Member':16,'Template Question':11});
+  for name,expected in flat.items():
+   f='Helix Standup '+name;p=DB/'record'/(f+'.data');m=ET.fromstring(parts(p,'data-mapping'));rows=ET.fromstring(parts(p,'data'));self.assertEqual(len(rows),len(expected));self.assertEqual(next(x for x in m.iter() if x.tag.endswith('form')).attrib['formName'],NS+f)
+   mapped={x.attrib['name']:int(y.attrib['arFieldId']) for x in m.iter() if x.tag.endswith('element') and 'name' in x.attrib for y in x if y.tag.endswith('fieldMapping')};self.assertNotIn(536870917,mapped.values());self.assertLessEqual(set(mapped.values()),{x['id'] for x in read(DB/'record'/(f+'.def'))['fieldDefinitions']})
+   for row,want in zip(rows,expected):
+    vals={mapped[x.tag.split('}')[-1]]:x.text for x in row};self.assertTrue(vals[379]);self.assertEqual(vals[536870919],'Y');self.assertTrue(vals[536871000]);self.assertNotIn(536870917,vals)
+    for key,v in want.items():self.assertEqual(vals.get(int(key)),None if v is None else str(v))
   self.assertFalse((DB/'record/Helix Standup Event.data').exists())
  def test_relations(self):
   load=lambda n:json.loads((R/'app/demo'/('Helix Standup '+n+'.json')).read_text());teams=load('Team');p=load('Profile');t=load('Template');self.assertEqual(set(x[3] for x in p),set(x[0] for x in teams));self.assertTrue(all(x[4]['template'] in {y[0] for y in t} for x in p));self.assertIn('STANDARD',{x[0] for x in t});self.assertEqual({x[4]['timer'] for x in p},{'up','down','off','color'})
@@ -30,7 +37,7 @@ class Definitions(unittest.TestCase):
  def test_admin_and_text(self):
   a=read(DB/'view/Helix Standup Administration.def');v=read(DB/'view/Helix Standup Dashboard.def');t=read(DB/'record/Helix Standup Text.def');shell=read(DB/'view/BMC Modern Shell.def');self.assertEqual(a['permissions'][0]['ownerId']['value'],1);self.assertEqual(a['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']['mode'],'admin');self.assertEqual(v['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']['textRecord'],t['name']);self.assertEqual(shell['componentDefinitions'][0]['componentDefinitions'][1]['propertiesByName']['viewDefinitionName'],a['guid']);self.assertEqual(t['permissions'][0]['type'],'VISIBLE');self.assertTrue(all(f['permissions'][0]['type']=='VIEW' and not f['anyUserAllowedToSubmit'] for f in t['fieldDefinitions']))
  def test_container(self):
-  p=DB/'container/com.hlx.standup.def';s=p.read_text();refs=re.findall(r'reference \{.*?\n\}',s,re.S);self.assertEqual(len(refs),49);self.assertIn('num-references : 49',s);self.assertNotIn('kanban',s.lower());names=[x.stem for x in (DB/'record').glob('*.def')]+[x.stem for x in (DB/'view').glob('*.def')];self.assertEqual({m.group(2) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)},{NS+x for x in names});self.assertTrue(all(int(m.group(1))==len(m.group(2)) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)))
+  p=DB/'container/com.hlx.standup.def';s=p.read_text();refs=re.findall(r'reference \{.*?\n\}',s,re.S);self.assertEqual(len(refs),145);self.assertIn('num-references : 145',s);self.assertNotIn('kanban',s.lower());names=[x.stem for x in (DB/'record').glob('*.def')]+[x.stem for x in (DB/'view').glob('*.def')];self.assertEqual({m.group(2) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)},{NS+x for x in names});self.assertTrue(all(int(m.group(1))==len(m.group(2)) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)))
  def test_simplified_ui(self):
   rt=R/'library/src/view-components/hlx-standup/runtime';h=(rt/'hlx-standup.component.html').read_text();ts=(rt/'hlx-standup.component.ts').read_text()
   for token in ['timerState','timerVisible','d.timer','d.warning','d.limit','toggleSound','Presentera','Fokusläge']:

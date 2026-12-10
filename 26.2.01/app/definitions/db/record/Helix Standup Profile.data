@@ -1,55 +1,80 @@
 begin schema data
    name           : com.hlx.standup:Helix Standup Profile
-   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
-   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.hlx.standup:Helix Standup Profile" mapType="em
-   data-mapping   : bedded" primaryKeyId="1"/>            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                   
-   data-mapping   :  <fieldMapping arFieldId="1"/>                </element>                <element dataType="string" name="f2_Created_By">                    <fieldM
-   data-mapping   : apping arFieldId="2"/>                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMappi
-   data-mapping   : ng arFieldId="3"/>                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arField
-   data-mapping   : Id="4"/>                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5"/
-   data-mapping   : >                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"/> 
-   data-mapping   :                </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7"/>             
-   data-mapping   :    </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8"/>                </el
-   data-mapping   : ement>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16"/>                </
-   data-mapping   : element>                <element dataType="string" name="f379__ID">                    <fieldMapping arFieldId="379"/>                </element>  
-   data-mapping   :               <element dataType="string" name="f536870_13_Key">                    <fieldMapping arFieldId="536870913"/>                </element> 
-   data-mapping   :                <element dataType="string" name="f536870_14_Name">                    <fieldMapping arFieldId="536870914"/>                </element>
-   data-mapping   :                 <element dataType="string" name="f536870_15_Category">                    <fieldMapping arFieldId="536870915"/>                </el
-   data-mapping   : ement>                <element dataType="string" name="f536870_16_Scope_Key">                    <fieldMapping arFieldId="536870916"/>             
-   data-mapping   :    </element>                <element dataType="string" name="f536870_17_Payload_JSON">                    <fieldMapping arFieldId="536870917"/>   
-   data-mapping   :              </element>                <element dataType="int" name="f536870_18_Version">                    <fieldMapping arFieldId="536870918"/> 
-   data-mapping   :                </element>                <element dataType="string" name="f536870_19_Enabled">                    <fieldMapping arFieldId="536870919
-   data-mapping   : "/>                </element>            </element>        </formMapping>    </element></arDocMapping>
-   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><e
-   data           : ntryItem><f1_Display_ID>000000000000001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date>
-   data           : <f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_St
-   data           : atus><f8_Description>Morgonstandup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379__ID>JLNHPHDHFDMPIOEAGABFPNLALLN
-   data           : LEHLG</f379__ID><f536870_13_Key>ATLAS-DAILY</f536870_13_Key><f536870_14_Name>Morgonstandup</f536870_14_Name><f536870_15_Category>PROFILE</f536870_15_C
-   data           : ategory><f536870_16_Scope_Key>ATLAS</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"template":"STANDARD","customPrompts":null,"timer":"up","limit":12
-   data           : 0,"warning":90,"random":true,"reorder":true}</f536870_17_Payload_JSON><f536870_18_Version>1</f536870_18_Version><f536870_19_Enabled>Y</f536870_19_Enab
-   data           : led></entryItem><entryItem><f1_Display_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00
-   data           : </f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7
-   data           : _Status>New</f7_Status><f8_Description>Morgonstandup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379__ID>KJBEBCEBK
-   data           : PDDKHJBBDELHIKPJNHIBJJL</f379__ID><f536870_13_Key>ORION-DAILY</f536870_13_Key><f536870_14_Name>Morgonstandup</f536870_14_Name><f536870_15_Category>PRO
-   data           : FILE</f536870_15_Category><f536870_16_Scope_Key>ORION</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"template":"SHORT","customPrompts":null,"timer":
-   data           : "down","limit":60,"warning":45,"random":true,"reorder":true}</f536870_17_Payload_JSON><f536870_18_Version>1</f536870_18_Version><f536870_19_Enabled>Y<
-   data           : /f536870_19_Enabled></entryItem><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-2
-   data           : 7T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_M
-   data           : odified_Date><f7_Status>New</f7_Status><f8_Description>Morgonstandup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f3
-   data           : 79__ID>KFKJAMGHNCJPNBGFBGOPHAKAINAGBBDG</f379__ID><f536870_13_Key>NOVA-DAILY</f536870_13_Key><f536870_14_Name>Morgonstandup</f536870_14_Name><f536870_
-   data           : 15_Category>PROFILE</f536870_15_Category><f536870_16_Scope_Key>NOVA</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"template":"SUPPORT","customPrompt
-   data           : s":null,"timer":"off","limit":0,"warning":0,"random":true,"reorder":true}</f536870_17_Payload_JSON><f536870_18_Version>1</f536870_18_Version><f536870_
-   data           : 19_Enabled>Y</f536870_19_Enabled></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_D
-   data           : ate>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:0
-   data           : 0+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Morgonstandup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_
-   data           : Listening><f379__ID>AEJDJAPGNOILNNLMKLIHEPGDPBNIBFFG</f379__ID><f536870_13_Key>FLUX-DAILY</f536870_13_Key><f536870_14_Name>Morgonstandup</f536870_14_N
-   data           : ame><f536870_15_Category>PROFILE</f536870_15_Category><f536870_16_Scope_Key>FLUX</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"template":"SPRINT","
-   data           : customPrompts":null,"timer":"color","limit":90,"warning":60,"random":true,"reorder":true}</f536870_17_Payload_JSON><f536870_18_Version>1</f536870_18_V
-   data           : ersion><f536870_19_Enabled>Y</f536870_19_Enabled></entryItem><entryItem><f1_Display_ID>000000000000005</f1_Display_ID><f2_Created_By>Demo</f2_Created_
-   data           : By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>20
-   data           : 26-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Sprintavstämning</f8_Description><f16_Notifier_Listening>Not Liste
-   data           : ning</f16_Notifier_Listening><f379__ID>GKLOHLMKDIJEHEHOAFFGLDGILIEPLPMC</f379__ID><f536870_13_Key>ATLAS-SPRINT</f536870_13_Key><f536870_14_Name>Sprint
-   data           : avstämning</f536870_14_Name><f536870_15_Category>PROFILE</f536870_15_Category><f536870_16_Scope_Key>ATLAS</f536870_16_Scope_Key><f536870_17_Payload_JS
-   data           : ON>{"template":"SPRINT","customPrompts":null,"timer":"down","limit":90,"warning":60,"random":true,"reorder":true}</f536870_17_Payload_JSON><f536870_18
-   data           : _Version>1</f536870_18_Version><f536870_19_Enabled>Y</f536870_19_Enabled></entryItem></entryList>
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping><for
+   data-mapping   : m foreignKeyId="1" formName="com.hlx.standup:Helix Standup Profile" mapType="embedded" primaryKeyId="1" /><element name="entryItem"><element
+   data-mapping   :  dataType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2_Created_By"><fieldMappin
+   data-mapping   : g arFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" /></element><element dataType="s
+   data-mapping   : tring" name="f4_Assignee"><fieldMapping arFieldId="4" /></element><element dataType="string" name="f5_Modified_By"><fieldMapping arFieldId="
+   data-mapping   : 5" /></element><element dataType="dateTime" name="f6_Modified_Date"><fieldMapping arFieldId="6" /></element><element dataType="string" name=
+   data-mapping   : "f7_Status"><fieldMapping arFieldId="7" /></element><element dataType="string" name="f8_Description"><fieldMapping arFieldId="8" /></element
+   data-mapping   : ><element dataType="string" name="f16_Notifier_Listening"><fieldMapping arFieldId="16" /></element><element dataType="string" name="f379_ID"
+   data-mapping   : ><fieldMapping arFieldId="379" /></element><element dataType="string" name="f536870913_Key"><fieldMapping arFieldId="536870913" /></element>
+   data-mapping   : <element dataType="string" name="f536870914_Name"><fieldMapping arFieldId="536870914" /></element><element dataType="string" name="f53687091
+   data-mapping   : 5_Category"><fieldMapping arFieldId="536870915" /></element><element dataType="string" name="f536870916_Scope_Key"><fieldMapping arFieldId="
+   data-mapping   : 536870916" /></element><element dataType="int" name="f536870918_Version"><fieldMapping arFieldId="536870918" /></element><element dataType="
+   data-mapping   : string" name="f536870919_Enabled"><fieldMapping arFieldId="536870919" /></element><element dataType="string" name="f536871000_Native_Revisio
+   data-mapping   : n"><fieldMapping arFieldId="536871000" /></element><element dataType="int" name="f536871001_Child_Count_1"><fieldMapping arFieldId="53687100
+   data-mapping   : 1" /></element><element dataType="int" name="f536871002_Child_Count_2"><fieldMapping arFieldId="536871002" /></element><element dataType="st
+   data-mapping   : ring" name="f536871004_Template_ID"><fieldMapping arFieldId="536871004" /></element><element dataType="int" name="f536871005_Use_Custom_Ques
+   data-mapping   : tions"><fieldMapping arFieldId="536871005" /></element><element dataType="string" name="f536871006_Legacy_Timer_Mode"><fieldMapping arFieldI
+   data-mapping   : d="536871006" /></element><element dataType="int" name="f536871007_Legacy_Timer_Limit"><fieldMapping arFieldId="536871007" /></element><elem
+   data-mapping   : ent dataType="int" name="f536871008_Legacy_Timer_Warning"><fieldMapping arFieldId="536871008" /></element><element dataType="int" name="f536
+   data-mapping   : 871009_Randomize_Speakers"><fieldMapping arFieldId="536871009" /></element><element dataType="int" name="f536871010_Allow_Reordering"><field
+   data-mapping   : Mapping arFieldId="536871010" /></element><element dataType="int" name="f536871013_Has_Inactive_List"><fieldMapping arFieldId="536871013" />
+   data-mapping   : </element><element dataType="string" name="f536871016_team_ID"><fieldMapping arFieldId="536871016" /></element></element></formMapping></ele
+   data-mapping   : ment></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><entryItem><f1_Display_ID>00000000000
+   data           : 0001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="tru
+   data           : e" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Descri
+   data           : ption>Morgonstandup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>JLNHPHDHFDMPIOEAGABFPNLALLNLEHLG<
+   data           : /f379_ID><f536870913_Key>ATLAS-DAILY</f536870913_Key><f536870914_Name>Morgonstandup</f536870914_Name><f536870915_Category>PROFILE</f53687091
+   data           : 5_Category><f536870916_Scope_Key>ATLAS</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Ena
+   data           : bled><f536871000_Native_Revision>SEED-ATLAS-DAILY</f536871000_Native_Revision><f536871001_Child_Count_1>0</f536871001_Child_Count_1><f536871
+   data           : 002_Child_Count_2>0</f536871002_Child_Count_2><f536871004_Template_ID>STANDARD</f536871004_Template_ID><f536871005_Use_Custom_Questions>0</f
+   data           : 536871005_Use_Custom_Questions><f536871006_Legacy_Timer_Mode>up</f536871006_Legacy_Timer_Mode><f536871007_Legacy_Timer_Limit>120</f536871007
+   data           : _Legacy_Timer_Limit><f536871008_Legacy_Timer_Warning>90</f536871008_Legacy_Timer_Warning><f536871009_Randomize_Speakers>1</f536871009_Random
+   data           : ize_Speakers><f536871010_Allow_Reordering>1</f536871010_Allow_Reordering><f536871013_Has_Inactive_List>0</f536871013_Has_Inactive_List><f536
+   data           : 871016_team_ID>ATLAS</f536871016_team_ID></entryItem><entryItem><f1_Display_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Create
+   data           : d_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modi
+   data           : fied_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Morgonstandup</f8_Description><f16_Notifier_
+   data           : Listening>Not Listening</f16_Notifier_Listening><f379_ID>KJBEBCEBKPDDKHJBBDELHIKPJNHIBJJL</f379_ID><f536870913_Key>ORION-DAILY</f536870913_K
+   data           : ey><f536870914_Name>Morgonstandup</f536870914_Name><f536870915_Category>PROFILE</f536870915_Category><f536870916_Scope_Key>ORION</f536870916
+   data           : _Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-ORION-DAILY<
+   data           : /f536871000_Native_Revision><f536871001_Child_Count_1>0</f536871001_Child_Count_1><f536871002_Child_Count_2>0</f536871002_Child_Count_2><f53
+   data           : 6871004_Template_ID>SHORT</f536871004_Template_ID><f536871005_Use_Custom_Questions>0</f536871005_Use_Custom_Questions><f536871006_Legacy_Tim
+   data           : er_Mode>down</f536871006_Legacy_Timer_Mode><f536871007_Legacy_Timer_Limit>60</f536871007_Legacy_Timer_Limit><f536871008_Legacy_Timer_Warning
+   data           : >45</f536871008_Legacy_Timer_Warning><f536871009_Randomize_Speakers>1</f536871009_Randomize_Speakers><f536871010_Allow_Reordering>1</f536871
+   data           : 010_Allow_Reordering><f536871013_Has_Inactive_List>0</f536871013_Has_Inactive_List><f536871016_team_ID>ORION</f536871016_team_ID></entryItem
+   data           : ><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_
+   data           : Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Dat
+   data           : e><f7_Status>New</f7_Status><f8_Description>Morgonstandup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f37
+   data           : 9_ID>KFKJAMGHNCJPNBGFBGOPHAKAINAGBBDG</f379_ID><f536870913_Key>NOVA-DAILY</f536870913_Key><f536870914_Name>Morgonstandup</f536870914_Name><f
+   data           : 536870915_Category>PROFILE</f536870915_Category><f536870916_Scope_Key>NOVA</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><
+   data           : f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-NOVA-DAILY</f536871000_Native_Revision><f536871001_Child_Count_1>0
+   data           : </f536871001_Child_Count_1><f536871002_Child_Count_2>0</f536871002_Child_Count_2><f536871004_Template_ID>SUPPORT</f536871004_Template_ID><f5
+   data           : 36871005_Use_Custom_Questions>0</f536871005_Use_Custom_Questions><f536871006_Legacy_Timer_Mode>off</f536871006_Legacy_Timer_Mode><f536871007
+   data           : _Legacy_Timer_Limit>0</f536871007_Legacy_Timer_Limit><f536871008_Legacy_Timer_Warning>0</f536871008_Legacy_Timer_Warning><f536871009_Randomi
+   data           : ze_Speakers>1</f536871009_Randomize_Speakers><f536871010_Allow_Reordering>1</f536871010_Allow_Reordering><f536871013_Has_Inactive_List>0</f5
+   data           : 36871013_Has_Inactive_List><f536871016_team_ID>NOVA</f536871016_team_ID></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID
+   data           : ><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_B
+   data           : y>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Morgonstandup
+   data           : </f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>AEJDJAPGNOILNNLMKLIHEPGDPBNIBFFG</f379_ID><f53687091
+   data           : 3_Key>FLUX-DAILY</f536870913_Key><f536870914_Name>Morgonstandup</f536870914_Name><f536870915_Category>PROFILE</f536870915_Category><f5368709
+   data           : 16_Scope_Key>FLUX</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Nati
+   data           : ve_Revision>SEED-FLUX-DAILY</f536871000_Native_Revision><f536871001_Child_Count_1>0</f536871001_Child_Count_1><f536871002_Child_Count_2>0</f
+   data           : 536871002_Child_Count_2><f536871004_Template_ID>SPRINT</f536871004_Template_ID><f536871005_Use_Custom_Questions>0</f536871005_Use_Custom_Que
+   data           : stions><f536871006_Legacy_Timer_Mode>color</f536871006_Legacy_Timer_Mode><f536871007_Legacy_Timer_Limit>90</f536871007_Legacy_Timer_Limit><f
+   data           : 536871008_Legacy_Timer_Warning>60</f536871008_Legacy_Timer_Warning><f536871009_Randomize_Speakers>1</f536871009_Randomize_Speakers><f5368710
+   data           : 10_Allow_Reordering>1</f536871010_Allow_Reordering><f536871013_Has_Inactive_List>0</f536871013_Has_Inactive_List><f536871016_team_ID>FLUX</f
+   data           : 536871016_team_ID></entryItem><entryItem><f1_Display_ID>000000000000005</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2
+   data           : 026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09
+   data           : :00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Sprintavstämning</f8_Description><f16_Notifier_Listening>Not Listen
+   data           : ing</f16_Notifier_Listening><f379_ID>GKLOHLMKDIJEHEHOAFFGLDGILIEPLPMC</f379_ID><f536870913_Key>ATLAS-SPRINT</f536870913_Key><f536870914_Name
+   data           : >Sprintavstämning</f536870914_Name><f536870915_Category>PROFILE</f536870915_Category><f536870916_Scope_Key>ATLAS</f536870916_Scope_Key><f536
+   data           : 870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-ATLAS-SPRINT</f536871000_Nat
+   data           : ive_Revision><f536871001_Child_Count_1>0</f536871001_Child_Count_1><f536871002_Child_Count_2>0</f536871002_Child_Count_2><f536871004_Templat
+   data           : e_ID>SPRINT</f536871004_Template_ID><f536871005_Use_Custom_Questions>0</f536871005_Use_Custom_Questions><f536871006_Legacy_Timer_Mode>down</
+   data           : f536871006_Legacy_Timer_Mode><f536871007_Legacy_Timer_Limit>90</f536871007_Legacy_Timer_Limit><f536871008_Legacy_Timer_Warning>60</f53687100
+   data           : 8_Legacy_Timer_Warning><f536871009_Randomize_Speakers>1</f536871009_Randomize_Speakers><f536871010_Allow_Reordering>1</f536871010_Allow_Reor
+   data           : dering><f536871013_Has_Inactive_List>0</f536871013_Has_Inactive_List><f536871016_team_ID>ATLAS</f536871016_team_ID></entryItem></entryList>
 end

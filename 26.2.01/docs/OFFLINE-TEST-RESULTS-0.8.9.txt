@@ -128,21 +128,21 @@ PASS 0.8.8 takeover converges, display name, timer preserved, end to home and se
 PASS 0.8.7 system statistics aggregate by stable team key
 [HS] Meeting action failed { type: 'speakerHelp', status: 'unknown' }
 PASS 0.8.8 remote end during reload and pending action returns viewers home; explicit history remains accessible
-PASS 0.8.9 create modal cancellation, preserved tab and query, duplicate validation, successful team creation
-PASS 0.8.9 Administrator edits nonmember team, ordinary denied, nonmember start blocked, revocation checked before save
-PASS 0.8.9 exact current-login User field 104 fallback and denied lookup fails closed
-PASS 0.8.9 settings locked for Administrator while meeting active; logical removal after meeting
+PASS 0.9.0 create modal cancellation, preserved tab and query, duplicate validation, successful team creation
+PASS 0.9.0 Administrator edits nonmember team, ordinary denied, nonmember start blocked, revocation checked before save
+PASS 0.9.0 exact current-login User field 104 fallback and denied lookup fails closed
+PASS 0.9.0 settings locked for Administrator while meeting active; logical removal after meeting
 Mocked runtime integration tests PASS
 [HS] Offline tests complete (SDK shape mocks; not a Helix build)
-PASS 0.8.9 member alignment 1170 False
-PASS 0.8.9 create modal 1170 False
-PASS 0.8.9 member alignment 1170 True
-PASS 0.8.9 create modal 1170 True
-PASS 0.8.9 member alignment 390 False
-PASS 0.8.9 create modal 390 False
-PASS 0.8.9 member alignment 390 True
-PASS 0.8.9 create modal 390 True
-PASS 0.8.9 member alignment 320 False
-PASS 0.8.9 create modal 320 False
-PASS 0.8.9 member alignment 320 True
-PASS 0.8.9 create modal 320 True
+PASS 0.9.0 member alignment 1170 False
+PASS 0.9.0 create modal 1170 False
+PASS 0.9.0 member alignment 1170 True
+PASS 0.9.0 create modal 1170 True
+PASS 0.9.0 member alignment 390 False
+PASS 0.9.0 create modal 390 False
+PASS 0.9.0 member alignment 390 True
+PASS 0.9.0 create modal 390 True
+PASS 0.9.0 member alignment 320 False
+PASS 0.9.0 create modal 320 False
+PASS 0.9.0 member alignment 320 True
+PASS 0.9.0 create modal 320 True

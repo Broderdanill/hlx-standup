@@ -1,11 +1,10 @@
-# Helix Standup 0.8.9 — SDK 26.3.01
+# Helix Standup 0.10.0 — SDK 26.3.01
 
-See ../README.md. Same bundle identity as 0.8.7; use upgrade for existing Helix Standup. Application-owned native records and views use full names. The built-in BMC Modern Shell retains its system name.
+Native persistence sandbox candidate. **Read [release/migration guide](docs/RELEASE-0.10.0.md) and root README before deployment.** Existing data require a backup and maintenance window. Both bundles must be upgraded together. No RLS, direct Meeting master state or verified native process implementation yet.
 
-First build: `HS_UPGRADE=0 bash build.sh --all`. First installation: `bash deploy.sh --all --first-deploy --reactor`. Later upgrades of these same bundle IDs: `bash deploy.sh --all --upgrade --reactor`.
+```bash
+bash test.sh --preflight
+HS_UPGRADE=1 bash build.sh --all
+```
 
-See docs/RELEASE-0.8.9.md and docs/ACCEPTANCE.md.
-
-**Sandbox only:** User directory requires mapping; server-side meeting RLS is not active. See `docs/RLS-DESIGN.md`.
-
-See `docs/RELEASE-0.8.9.md` for create-team dialog, member row alignment, Administrator editing and server-security limitations.
+For 26.3.01 sandbox deploy, `bash deploy.sh --all --upgrade --reactor`. No Git commands are run.

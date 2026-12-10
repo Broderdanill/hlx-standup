@@ -10,7 +10,7 @@ source=(rt/'hlx-standup.component.html').read_text()
 assert 'popup===\'create-team\'' in source and '(ngSubmit)="submitCreateTeam()"' in source
 assert 'go(\'new-team\')' not in source and '[attr.inert]="popup ?' in source
 assert 'class="hs-member-name"' in source and 'hs-member-remove' in source
-assert '*ngIf="isAdministrator"' in source and 'class="hs-admin-edit"' in source
+assert '*ngIf="isAdministrator"' in source and 'class="quiet hs-settings-button"' in source
 row='<div class="hs-linked-member"><div class="hs-member-controls"><span class="avatar">DY</span><label class="check hs-member-active"><input type="checkbox" checked aria-label="Aktiv Daniel"><span>Aktiv</span></label></div><span class="hs-member-name"><input value="Daniel Yrell"><small>dice</small></span><button class="quiet hs-member-remove">×</button></div>'
 guest='<div class="hs-linked-member"><div class="hs-member-controls"><span class="avatar">GL</span><label class="check hs-member-active"><input type="checkbox" checked><span>Aktiv</span></label></div><span>Guest Longname</span></div>'
 settings='<div class="hs-settings"><h1>Inställningar</h1><div class="settings-grid"><section class="hs-panel"><h3>Team och deltagare</h3><label>Standupnamn<input value="Daglig standup"></label><div class="hs-linked-members">'+row+row+'</div>'+guest+'</section><section class="hs-panel"><h3>Frågor</h3><label>Frågemall<select><option>Standard</option></select></label></section><section class="hs-panel"><h3>Mötesupplevelse</h3></section></div></div>'

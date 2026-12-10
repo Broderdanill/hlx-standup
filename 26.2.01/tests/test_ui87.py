@@ -7,7 +7,7 @@ r=Path(__file__).resolve().parents[1]
 rt=r/'library/src/view-components/hlx-standup/runtime'
 css=(rt/'hlx-standup.component.scss').read_text().replace(':host','.fixture-host')
 source=(rt/'hlx-standup.component.html').read_text()
-assert 'homeGroups;trackBy:trackGroup' in source and 'catalogGroups;trackBy:trackGroup' in source
+assert 'homeProfiles;trackBy:trackKey' in source and 'otherProfiles;trackBy:trackKey' in source
 assert 'statsTeams' in source and 'statsPeople' not in source
 assert 'Dagens frågor' not in source and 'Standup-tiden är stoppad' not in source
 assert 'role="alertdialog"' in source and 'globalThis.confirm' not in (rt/'hlx-standup.component.ts').read_text()

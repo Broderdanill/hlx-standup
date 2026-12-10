@@ -1,3 +1,5 @@
+> **0.10.0:** Before using these historical acceptance steps, run the real-server checks and migration safety steps in [RELEASE-0.10.0.md](RELEASE-0.10.0.md).
+
 # Sandbox acceptance checklist — 0.8.4
 
 1. Run `tools/doctor.sh`, build both, confirm package manifest and app dependency. Install library first, then app. Workspace should list library and application separately. Check that Helix Standup Meeting is present in the View Designer palette, and native Settings gear still opens.
@@ -96,5 +98,5 @@ See `RELEASE-0.8.6.md` for the targeted User, start, avatar and viewport accepta
 ## 0.8.8 acceptance
 See `RELEASE-0.8.8.md` for modal, tabs, remote end and compact viewport checks.
 
-## 0.8.9 acceptance
+## 0.9.0 acceptance
 Verify creation modal/cancel/duplicate handling, member row alignment, administrator editing without membership, denied ordinary access, and settings lock during a live meeting. Test with actual Administrator and ordinary user accounts.

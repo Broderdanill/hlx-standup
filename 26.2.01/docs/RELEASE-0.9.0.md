@@ -1,0 +1,8 @@
+# Helix Standup 0.9.0
+
+- One independent card per standup profile. The team name is shown alone for a single profile; multiple profiles in one team are disambiguated on the same row. No separate profile subtitle.
+- Mina/Sök tabs, search only in Sök; create team primary action always beside the tabs. Membership requests use primary styling. Administrator icons in catalog are restricted to administrators; ordinary nonmembers cannot open statistics or settings.
+- Own meeting status is refreshed asynchronously on initial home load and on the existing approximately 15-second home refresh. Maximum three concurrent history reads; no nonmember history reads for overview status. Opening a meeting re-reads current server state and joins the active meeting if one exists. Errors are surfaced rather than assuming a successful status read. Large event histories still incur data traffic; future server-backed status projections would improve scalability.
+- Team analytics combine completed meetings across all profiles in the selected team, with date filters (rolling 365/90/30 days or all time), average help requests per meeting, attendance counts and percentages, and the five members with most attributed help topics. Member identity is login name, or stable guest ID. Unassigned topics count in the KPI but not member rankings. System administration statistics remain unchanged. The team analytics view is read-only.
+- Removed arrow buttons for queue reordering; drag and drop remains available under existing reorder rules.
+- No record schema, GUID or bundle identity change. RLS is not implemented; UI authorization does not protect API access. Actual SDK compilation and Helix deployment must be verified separately.

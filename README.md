@@ -1,6 +1,6 @@
-# Helix Standup 0.8.9 — Dual SDK
+# Helix Standup 0.10.0 — Dual SDK native persistence
 
-Source-only sandbox update based on Helix Standup 0.8.7. Existing bundle IDs, record GUIDs and seed data retained; no new native records or fields. Two independent source trees for SDK 26.2.01 and 26.3.01. No automatic migration or removal of the preceding application. No BMC SDK or server is available in the offline test environment.
+**Sandbox candidate based on 0.9.0.** Native field storage for new data with 17 record definitions; typed events remain the meeting authority. Existing Payload JSON fields are optional legacy migration fields. Backup and maintenance window required for upgrade. Read [native release and migration guide](26.2.01/docs/RELEASE-0.10.0.md) before deployment. No real BMC SDK or server was available for offline testing.
 
 ## Identity
 
@@ -10,13 +10,13 @@ Source-only sandbox update based on Helix Standup 0.8.7. Existing bundle IDs, re
 | Maven groupId | com.hlx | com.hlx.standup |
 | Maven artifactId | standup | lib |
 | Bundle ID / Java package | com.hlx.standup | com.hlx.standup.lib |
-| Version | 0.8.9 | 0.8.9 |
+| Version | 0.10.0 | 0.10.0 |
 
-Application records: `Helix Standup Team`, `Helix Standup Template`, `Helix Standup Profile`, `Helix Standup Event`, each scoped to `com.hlx.standup:`. The dashboard is `Helix Standup Dashboard`; the separate `Helix Standup Administration` view and `Helix Standup Text` record were added in 0.8.5. The framework-provided `BMC Modern Shell` retains its system name. The optional User directory can be named `Helix Standup User Directory`; create and map it manually. Component type `com-hlx-standup-meeting`, CSS `hs-`, environment prefix `HS_`. Existing native definition and seed GUIDs are retained; new admin/text definitions have their own GUIDs, consistent between SDKs. Field IDs and demo payloads are preserved.
+Application definitions and migration details are listed in the native release guide. Bundle IDs and original record GUIDs/field IDs are retained. The new child definitions have stable distinct GUIDs, shared between both SDKs. Native first-install test data contain no JSON payload. Existing installations must use upgrade mode, which excludes demo seeds.
 
 ## Install
 
-Save the source ZIP and `install-hlx-standup-0.8.9-dual-sdk.sh` in `~/Downloads` and run the installer. Default destination `/mnt/storage_disk/projects/git/hlx-standup`. Use a new directory, or one containing only this identity. The installer refuses an unrecognized existing SDK source tree; no deletion, migration or Git commands. It backs up overwritten files outside the repo and preserves `.git`, existing builds, releases and unknown files. Root `.gitignore` and `.gitattributes` are included.
+Save the source ZIP and `install-hlx-standup-0.10.0-dual-sdk.sh` in `~/Downloads` and run the installer. Default destination `/mnt/storage_disk/projects/git/hlx-standup`. Use a new directory, or one containing only this identity. The installer refuses an unrecognized existing SDK source tree; no deletion, migration or Git commands. It backs up overwritten files outside the repo and preserves `.git`, existing builds, releases and unknown files. Root `.gitignore` and `.gitattributes` are included.
 
 ## SDK prerequisites
 
@@ -33,7 +33,7 @@ Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK reposito
 
 ## Build and deployment
 
-For existing Helix Standup 0.8.7, use `HS_UPGRADE=1 bash build.sh --all` for SDK 26.2.01 or `bash deploy.sh --all --upgrade --reactor` for SDK 26.3.01. First-install commands below apply only if the Helix Standup bundle IDs are absent.
+For existing Helix Standup 0.9.0, use `HS_UPGRADE=1 bash build.sh --all` for SDK 26.2.01 or `bash deploy.sh --all --upgrade --reactor` for SDK 26.3.01. First-install commands below apply only if the Helix Standup bundle IDs are absent.
 
 ```bash
 (
@@ -54,7 +54,7 @@ Library precedes application. Password prompted, not stored. Verify the target S
 
 ## Release archives
 
-Each target writes to `<SDK>/release/<SDK>/0.8.9/first-deploy/` or `upgrade/`, with `com.hlx.standup.lib-0.8.9.zip`, `com.hlx.standup-0.8.9.zip`, and `SHA256SUMS`. ZIPs and checksums are Git-trackable; generated projects and credentials are ignored. No deployable ZIPs are bundled here; generate them locally.
+Each target writes to `<SDK>/release/<SDK>/0.10.0/first-deploy/` or `upgrade/`, with `com.hlx.standup.lib-0.10.0.zip`, `com.hlx.standup-0.10.0.zip`, and `SHA256SUMS`. ZIPs and checksums are Git-trackable; generated projects and credentials are ignored. No deployable ZIPs are bundled here; generate them locally.
 
 ## User mapping
 
@@ -68,7 +68,7 @@ export HS_USER_NAME_FIELD=8
 
 The above is an example, not a bundled External Record. Use the actual definition/field IDs. The staging script only updates the generated dashboard file. If you have customized the server view, export/back up the view before upgrades and verify the actual configuration afterward.
 
-## Changes and limits
+## Historical changes and limits (pre-0.10.0)
 
 0.8.6 fixed an active-speaker Angular template reference collision, normalizes User mapping and uses native DataPage POST where available, adds personal profile avatar storage and full-bleed/compact layout, and guards page repetition. See release notes for exact validation boundaries. No new native records, fields or GUIDs; no meeting RLS or server-enforced avatar ownership added.
 
@@ -78,7 +78,7 @@ The above is an example, not a bundled External Record. Use the actual definitio
 
 The 0.8.2 functionality is retained: optional User directory mapping, login-aware participants, meeting-only guests, editable synchronized help text, collapsed history in settings and UI corrections. Existing data in the old application is NOT migrated. New application includes 4 teams, 4 templates, 5 profiles and no seed events. External integrations and previously configured views must use the new names. Back up old records before any separate migration. This release does not provide private meeting authorization. Do not use confidential meeting data before implementing and validating `docs/RLS-DESIGN.md`. Real builds and server acceptance are necessary on both SDKs; parallel installation with the old bundle is not verified.
 
-See `<SDK>/docs/RELEASE-0.8.9.md`, `ARCHITECTURE.md`, and `ACCEPTANCE.md` for details. Run `python3 test-install.py` from the extracted unmodified source delivery to verify manifest, installer and SDK routing. No Git commands are run by project scripts.
+See `<SDK>/docs/RELEASE-0.10.0.md`, `ARCHITECTURE.md`, and `ACCEPTANCE.md` for details. Run `python3 test-install.py` from the extracted unmodified source delivery to verify manifest, installer and SDK routing. No Git commands are run by project scripts.
 
 ## 0.8.7
 
@@ -91,3 +91,11 @@ Tabbed home, modal profile and About, compact top navigation and automatic home 
 ## 0.8.9
 
 Create-team dialog, aligned member controls, and Administrator editing of nonmember teams in Discover. See `26.3.01/docs/RELEASE-0.8.9.md`. No schema change.
+
+## 0.9.0
+
+Compact profile rows, Mina/Sök tabs, live overview, team statistics. See `26.3.01/docs/RELEASE-0.9.0.md`.
+
+## 0.10.0
+
+Typed native field persistence, related child records, no new JSON payloads, and an administrator-gated legacy data migration. See `26.3.01/docs/RELEASE-0.10.0.md` for limits and acceptance requirements.
