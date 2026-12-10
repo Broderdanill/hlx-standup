@@ -1,1 +1,72 @@
-plugin/randomplugin/bmcapi/*
+# Generated Helix SDK projects, packages and diagnostics (both SDK versions)
+.sdk-build/
+.sdk-project/
+diagnostics/
+node_modules/
+target/
+dist/
+.angular/
+coverage/
+.yarn-cache/
+.npm/
+*.tsbuildinfo
+*.class
+*.jar
+*.war
+*.zip
+!**/release/**/*.zip
+!**/release/**/SHA256SUMS
+
+# Local settings, credentials and logs
+.env
+.env.*
+*.env
+!*.env.example
+!*.env.template
+!.env.example
+!.env.template
+*.local
+*.log
+*.log.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# IDE / operating system
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local installer/hotfix backups
+*.bak
+*.orig
+*.rej
+*.before-maven-hotfix-*
+*.hs-before-*
+/hlx-standup-*-backup-*/
+/hlx-standup-legacy-*/
+
+# Source definitions (.def/.data/.options), build scripts, .nvmrc,
+# package.json, and source-controlled lockfiles are intentionally not ignored.
+
+# Release archives are intentionally version-controlled; exclude local backups.
+**/release/**/*.bak-*
+**/release/**/.checksums-*
+**/release/**/.com.hlx.standup*
+.hs-install-*

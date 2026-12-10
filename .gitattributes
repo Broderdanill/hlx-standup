@@ -1,0 +1,6 @@
+# Keep executable/build scripts portable on Linux.
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+.nvmrc text eol=lf

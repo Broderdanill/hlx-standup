@@ -1,0 +1,77 @@
+[
+  [
+    "ATLAS-DAILY",
+    "Morgonstandup",
+    "PROFILE",
+    "ATLAS",
+    {
+      "template": "STANDARD",
+      "customPrompts": null,
+      "timer": "up",
+      "limit": 120,
+      "warning": 90,
+      "random": true,
+      "reorder": true
+    }
+  ],
+  [
+    "ORION-DAILY",
+    "Morgonstandup",
+    "PROFILE",
+    "ORION",
+    {
+      "template": "SHORT",
+      "customPrompts": null,
+      "timer": "down",
+      "limit": 60,
+      "warning": 45,
+      "random": true,
+      "reorder": true
+    }
+  ],
+  [
+    "NOVA-DAILY",
+    "Morgonstandup",
+    "PROFILE",
+    "NOVA",
+    {
+      "template": "SUPPORT",
+      "customPrompts": null,
+      "timer": "off",
+      "limit": 0,
+      "warning": 0,
+      "random": true,
+      "reorder": true
+    }
+  ],
+  [
+    "FLUX-DAILY",
+    "Morgonstandup",
+    "PROFILE",
+    "FLUX",
+    {
+      "template": "SPRINT",
+      "customPrompts": null,
+      "timer": "color",
+      "limit": 90,
+      "warning": 60,
+      "random": true,
+      "reorder": true
+    }
+  ],
+  [
+    "ATLAS-SPRINT",
+    "Sprintavstämning",
+    "PROFILE",
+    "ATLAS",
+    {
+      "template": "SPRINT",
+      "customPrompts": null,
+      "timer": "down",
+      "limit": 90,
+      "warning": 60,
+      "random": true,
+      "reorder": true
+    }
+  ]
+]

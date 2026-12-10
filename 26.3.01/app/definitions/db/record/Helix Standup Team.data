@@ -1,0 +1,50 @@
+begin schema data
+   name           : com.hlx.standup:Helix Standup Team
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+   data-mapping   : >    <element name="entryList">        <formMapping>            <form foreignKeyId="1" formName="com.hlx.standup:Helix Standup Team" mapType="embed
+   data-mapping   : ded" primaryKeyId="1"/>            <element name="entryItem">                <element dataType="string" name="f1_Display_ID">                    <f
+   data-mapping   : ieldMapping arFieldId="1"/>                </element>                <element dataType="string" name="f2_Created_By">                    <fieldMapp
+   data-mapping   : ing arFieldId="2"/>                </element>                <element dataType="dateTime" name="f3_Created_Date">                    <fieldMapping 
+   data-mapping   : arFieldId="3"/>                </element>                <element dataType="string" name="f4_Assignee">                    <fieldMapping arFieldId=
+   data-mapping   : "4"/>                </element>                <element dataType="string" name="f5_Modified_By">                    <fieldMapping arFieldId="5"/> 
+   data-mapping   :                </element>                <element dataType="dateTime" name="f6_Modified_Date">                    <fieldMapping arFieldId="6"/>    
+   data-mapping   :             </element>                <element dataType="string" name="f7_Status">                    <fieldMapping arFieldId="7"/>                
+   data-mapping   : </element>                <element dataType="string" name="f8_Description">                    <fieldMapping arFieldId="8"/>                </eleme
+   data-mapping   : nt>                <element dataType="string" name="f16_Notifier_Listening">                    <fieldMapping arFieldId="16"/>                </ele
+   data-mapping   : ment>                <element dataType="string" name="f379__ID">                    <fieldMapping arFieldId="379"/>                </element>     
+   data-mapping   :            <element dataType="string" name="f536870_13_Key">                    <fieldMapping arFieldId="536870913"/>                </element>    
+   data-mapping   :             <element dataType="string" name="f536870_14_Name">                    <fieldMapping arFieldId="536870914"/>                </element>  
+   data-mapping   :               <element dataType="string" name="f536870_15_Category">                    <fieldMapping arFieldId="536870915"/>                </eleme
+   data-mapping   : nt>                <element dataType="string" name="f536870_16_Scope_Key">                    <fieldMapping arFieldId="536870916"/>                
+   data-mapping   : </element>                <element dataType="string" name="f536870_17_Payload_JSON">                    <fieldMapping arFieldId="536870917"/>      
+   data-mapping   :           </element>                <element dataType="int" name="f536870_18_Version">                    <fieldMapping arFieldId="536870918"/>    
+   data-mapping   :             </element>                <element dataType="string" name="f536870_19_Enabled">                    <fieldMapping arFieldId="536870919"/>
+   data-mapping   :                 </element>            </element>        </formMapping>    </element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><e
+   data           : ntryItem><f1_Display_ID>000000000000001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date>
+   data           : <f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_St
+   data           : atus><f8_Description>Team Atlas</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379__ID>HHOGOOPBIMIFAAFLKGEIKOKPHNJJOO
+   data           : JH</f379__ID><f536870_13_Key>ATLAS</f536870_13_Key><f536870_14_Name>Team Atlas</f536870_14_Name><f536870_15_Category>TEAM</f536870_15_Category><f53687
+   data           : 0_16_Scope_Key>GLOBAL</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"members":[{"id":"ATLAS-1","name":"Anna Svensson"},{"id":"ATLAS-2","name":"Erik 
+   data           : Johansson"},{"id":"ATLAS-3","name":"Lisa Karlsson"},{"id":"ATLAS-4","name":"Johan Nilsson"},{"id":"ATLAS-5","name":"Sofia Lindgren"}]}</f536870_17_Pay
+   data           : load_JSON><f536870_18_Version>1</f536870_18_Version><f536870_19_Enabled>Y</f536870_19_Enabled></entryItem><entryItem><f1_Display_ID>000000000000002</f
+   data           : 1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified
+   data           : _By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Team Orion</f8_Descri
+   data           : ption><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379__ID>FGFEOMMNAINCFCNHGJIMJHINHOJKFNPJ</f379__ID><f536870_13_Key>ORION</f53687
+   data           : 0_13_Key><f536870_14_Name>Team Orion</f536870_14_Name><f536870_15_Category>TEAM</f536870_15_Category><f536870_16_Scope_Key>GLOBAL</f536870_16_Scope_Ke
+   data           : y><f536870_17_Payload_JSON>{"members":[{"id":"ORION-1","name":"David Holm"},{"id":"ORION-2","name":"Elin Larsson"},{"id":"ORION-3","name":"Markus Berg
+   data           : "},{"id":"ORION-4","name":"Emma Norberg"}]}</f536870_17_Payload_JSON><f536870_18_Version>1</f536870_18_Version><f536870_19_Enabled>Y</f536870_19_Enabl
+   data           : ed></entryItem><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00<
+   data           : /f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_
+   data           : Status>New</f7_Status><f8_Description>Team Nova</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379__ID>PAJEDNDONPBJEP
+   data           : NFBKJHAOIBNJIBGPGE</f379__ID><f536870_13_Key>NOVA</f536870_13_Key><f536870_14_Name>Team Nova</f536870_14_Name><f536870_15_Category>TEAM</f536870_15_Ca
+   data           : tegory><f536870_16_Scope_Key>GLOBAL</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"members":[{"id":"NOVA-1","name":"Karin Pettersson"},{"id":"NOVA-2
+   data           : ","name":"Martin Ek"},{"id":"NOVA-3","name":"Viktor Åström"}]}</f536870_17_Payload_JSON><f536870_18_Version>1</f536870_18_Version><f536870_19_Enabled>
+   data           : Y</f536870_19_Enabled></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11
+   data           : -27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6
+   data           : _Modified_Date><f7_Status>New</f7_Status><f8_Description>Team Flux</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379
+   data           : __ID>JJAOMAIAEGCCNEJOKOCJABELIHKFEMIN</f379__ID><f536870_13_Key>FLUX</f536870_13_Key><f536870_14_Name>Team Flux</f536870_14_Name><f536870_15_Category>
+   data           : TEAM</f536870_15_Category><f536870_16_Scope_Key>GLOBAL</f536870_16_Scope_Key><f536870_17_Payload_JSON>{"members":[{"id":"FLUX-1","name":"Alex Lind"},{
+   data           : "id":"FLUX-2","name":"Sam Ek"},{"id":"FLUX-3","name":"Robin Berg"},{"id":"FLUX-4","name":"Kim Holm"}]}</f536870_17_Payload_JSON><f536870_18_Version>1<
+   data           : /f536870_18_Version><f536870_19_Enabled>Y</f536870_19_Enabled></entryItem></entryList>
+end

@@ -1,0 +1,106 @@
+[
+  [
+    "ATLAS",
+    "Team Atlas",
+    "TEAM",
+    "GLOBAL",
+    {
+      "members": [
+        {
+          "id": "ATLAS-1",
+          "name": "Anna Svensson"
+        },
+        {
+          "id": "ATLAS-2",
+          "name": "Erik Johansson"
+        },
+        {
+          "id": "ATLAS-3",
+          "name": "Lisa Karlsson"
+        },
+        {
+          "id": "ATLAS-4",
+          "name": "Johan Nilsson"
+        },
+        {
+          "id": "ATLAS-5",
+          "name": "Sofia Lindgren"
+        }
+      ]
+    }
+  ],
+  [
+    "ORION",
+    "Team Orion",
+    "TEAM",
+    "GLOBAL",
+    {
+      "members": [
+        {
+          "id": "ORION-1",
+          "name": "David Holm"
+        },
+        {
+          "id": "ORION-2",
+          "name": "Elin Larsson"
+        },
+        {
+          "id": "ORION-3",
+          "name": "Markus Berg"
+        },
+        {
+          "id": "ORION-4",
+          "name": "Emma Norberg"
+        }
+      ]
+    }
+  ],
+  [
+    "NOVA",
+    "Team Nova",
+    "TEAM",
+    "GLOBAL",
+    {
+      "members": [
+        {
+          "id": "NOVA-1",
+          "name": "Karin Pettersson"
+        },
+        {
+          "id": "NOVA-2",
+          "name": "Martin Ek"
+        },
+        {
+          "id": "NOVA-3",
+          "name": "Viktor Åström"
+        }
+      ]
+    }
+  ],
+  [
+    "FLUX",
+    "Team Flux",
+    "TEAM",
+    "GLOBAL",
+    {
+      "members": [
+        {
+          "id": "FLUX-1",
+          "name": "Alex Lind"
+        },
+        {
+          "id": "FLUX-2",
+          "name": "Sam Ek"
+        },
+        {
+          "id": "FLUX-3",
+          "name": "Robin Berg"
+        },
+        {
+          "id": "FLUX-4",
+          "name": "Kim Holm"
+        }
+      ]
+    }
+  ]
+]

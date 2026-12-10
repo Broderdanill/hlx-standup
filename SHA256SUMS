@@ -1,0 +1,125 @@
+b37c3593ff10cd8c04f6b0a8420893cc7389ee4bcd9b3b9b9b22527c27292535  .gitattributes
+f3cb68e041dc9d6f929db942f733640bc32d30b7176cb5dd91f807092d9a041b  .gitignore
+08062faf0d7a2d22f5d7933c50e975dd1527034275597be7c1b3b9fd2b9d079a  26.2.01/.nvmrc
+299a61fcf59f41eb936ead89d383cb52bf78d2c4b99f299c27c65bb50bcc94a9  26.2.01/README.md
+f54ead4e215d61aef41d3eac06e7c5d11ff20ae8105873daff621ac47cf3da29  26.2.01/app/definitions/db/container/com.hlx.standup.def
+8df300ce3117041d2281cddafc7ce1493aeec1743d6166725c4682c3646935b6  26.2.01/app/definitions/db/record/Helix Standup Event.def
+e58804bddd799e62c7bf4b91b2adc9d6cf8f18ac52b08eca287efd8d25ee25da  26.2.01/app/definitions/db/record/Helix Standup Profile.data
+7dd6338ae9e04ff2a6a771d257f6b6e2e28b9c5a53378407e455fce8d5a1d0de  26.2.01/app/definitions/db/record/Helix Standup Profile.def
+6f950b36958ea1074a939456fb978219914d9730ea6cfe0c3239e2e5f2ba8f11  26.2.01/app/definitions/db/record/Helix Standup Profile.options
+634bd4b391089afda12b0fb50f4f8d5b56aa1f8cd260e14a51e38aa93f8bf1bf  26.2.01/app/definitions/db/record/Helix Standup Team.data
+f723578336b5746f9b3e03388e36991ee17e1855ac31d84aee3c850d3a24f51f  26.2.01/app/definitions/db/record/Helix Standup Team.def
+e1e08e7f03e59220870d0aca99d54ab95874e2dfae66948c7d44d422b107f011  26.2.01/app/definitions/db/record/Helix Standup Team.options
+40bd87372777fb46979ae0d1009e6fb5d9f9677135de6ed6821a33345baa50a3  26.2.01/app/definitions/db/record/Helix Standup Template.data
+5de28f0e4f22ece57bb85f574e907b8173428849344b696bd2c300edca600616  26.2.01/app/definitions/db/record/Helix Standup Template.def
+5af765eecc7250d156c2d9f15eb362a1f338c950cf49aa69509559847b404b16  26.2.01/app/definitions/db/record/Helix Standup Template.options
+d1282f98bda1a2bac2a9e288950886f4eb2bbb9bef3ac66bdd67a090862090ed  26.2.01/app/definitions/db/view/BMC Modern Shell.def
+04782c0ff37313e1a6ae65940cc2910916489f15106ab7c60bffc53515d23cd4  26.2.01/app/definitions/db/view/Helix Standup Dashboard.def
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  26.2.01/app/demo/Helix Standup Event.json
+1a5a5b498f589efac3fb9a073458f3c0849347d113ddab78a48366cbb5a26019  26.2.01/app/demo/Helix Standup Profile.json
+e6c11c03f62537aef8293a8dc60981e52cedd98987aa9aaf80f740bd73e3c5c1  26.2.01/app/demo/Helix Standup Team.json
+cebad61a879d99def2302d54b7d4cace4c1eba684148e4481a59c2e13b81f0d5  26.2.01/app/demo/Helix Standup Template.json
+8a86b33f317acfc4e4e1c1773cdbac7b00eebd0f6dceaf08a0ca57c216c4e62a  26.2.01/build.sh
+baf9051bee70d6739d8ec3c4f3701478d9f9716e006b31c72f35571475f26af0  26.2.01/config/sdk-target.txt
+1ddba79de5de650e64193386e3125dc02d2b7b9cd6152630f7290efa44765e00  26.2.01/deploy.sh
+fc6962d00e8578a36719db4a22e8bcd71220a0605e45695d4cb3ec6a7d6448f6  26.2.01/docs/ACCEPTANCE.md
+1bf6ccd065c1fcfd1066e76cb8c359d1ba2f76ed34f65a2d8f227e57bddbac8b  26.2.01/docs/ARCHITECTURE.md
+f60c7e78f16fb78a3a4e24f4976d149215e5a3e0cfc98cc3655f87f51e8f08fd  26.2.01/docs/OFFLINE-TEST-RESULTS-0.8.3.txt
+ebb81192c691497ae9c8a74434fc535b00e260017aafd0fdeffcbcdf0c728bb2  26.2.01/docs/RELEASE-0.8.3.md
+007490f5ebce7e9ac0af6f0015dd984824be84d90fc6c2c76f2ab67b017715da  26.2.01/docs/RLS-DESIGN.md
+80c853a4abb4ef1553c65b51c7ac1b3370e8c19bd7c85038fca181cf8783ea09  26.2.01/doctor.sh
+5219539e0314367976a86ff691fd55df84c1da96f1e66ab6de88d13e3fb97155  26.2.01/library/src/shared/record-port.ts
+29e724ccb41f63f5a16482559afc061370719a1c4491c2257087886d6a96f647  26.2.01/library/src/shared/standup-core.ts
+73aca94299911b606a7496b442fa7ddb3db7a33c00955d2e206c50d768759d4f  26.2.01/library/src/view-components/hlx-standup/design/hlx-standup-design.component.ts
+ff2239b6711f33f28bf695c92c4f92b7ec93074a3bf02d1ff5732037698d77a1  26.2.01/library/src/view-components/hlx-standup/design/hlx-standup-design.model.ts
+6924f891df2288ec7a5780ed64ba4c2b678317dd862c9c8f7f7814f5956fd0ad  26.2.01/library/src/view-components/hlx-standup/hlx-standup-registration.module.ts
+3106ef24d4f9469d78b1624f44027216da5639b33aac86675e5abd80b60e1da6  26.2.01/library/src/view-components/hlx-standup/hlx-standup.types.ts
+82c5006499c89d801f3d9f7ab68c8f40db9e44f297de695c5127eaaa0a97db92  26.2.01/library/src/view-components/hlx-standup/runtime/hlx-standup.component.html
+a3d25ebd57d6307f909cc7087d321615ad4f0253f68b2033f060b189e3ca5be8  26.2.01/library/src/view-components/hlx-standup/runtime/hlx-standup.component.scss
+988722e044bc2dbfa080e716410196d35fc967673ab49e477ed824d02ebb658f  26.2.01/library/src/view-components/hlx-standup/runtime/hlx-standup.component.ts
+78a65b90ba67b9ccfd105f168258153beec9c4c90d1fdc9a1346bbba6b7b4470  26.2.01/release.sh
+5958b17702e9b0a442c5b4913926c667f64ab550fb9cd36797114460a50680bc  26.2.01/test.sh
+e3f96ee25f1b5cdf047118947e441179739119383f6763a1ccbfd795d8edda93  26.2.01/tests/core.test.cjs
+14310058b71c583b35b15f9e8dcf2b867853ba28cbffe881be99bc0274ee6409  26.2.01/tests/runtime.test.cjs
+7e3bc17d3aa98b1abf124d2c2316dc80a2678a4cf468a91adda3fe0126ba2880  26.2.01/tests/sdk-shape-stubs.d.ts
+161bb08237cd80db89b73f3205d9240dcc143797e3fe1c884d12a320c4c395f1  26.2.01/tests/test_definitions.py
+30f3244ae56e0100e5671a5860c5a93bc3b302efbd6f30dc565122270f1d50d3  26.2.01/tests/test_layout.py
+b8f8ace4893dd6dbd3b843ba02d02eeb54a3ea85b6bcb2dc0e91718992ed9178  26.2.01/tests/test_upgrade.py
+25e292ae35dd9bd907314b5e5710d5850bba27c692620726c1f5738a47ce2cbe  26.2.01/tools/build.sh
+df8c62b5105db6e8053d219e68899ff48f3c7d1899b8191b8d89dcc2f3a89471  26.2.01/tools/common.sh
+093c9038f9a72c257485391589c43922c4818a048b551323a20e25a03c854444  26.2.01/tools/configure-project.py
+ca4d0f13392a8b918925e5b15081f296fbcef3cb1c064c72465e0b1432fc9a9c  26.2.01/tools/deploy.sh
+847cbceace65f863b90dc6d42fdc335455ea6568ce78e16f4163fa9fd35c85d6  26.2.01/tools/doctor.sh
+da3936e97a0ac614d71cfcf5b03d63cce28761dfb9a3ef4d5bb5d1514af3f3d9  26.2.01/tools/ensure-sdk-helix-auth.py
+6d26139a9e5ac21f13ea01c5227b6c52c81f2ca3d806c20a11c192048ba03bab  26.2.01/tools/pin-aspectj.py
+5bfa549ff4e8d5a546ddde9317c8805f6f6d8537018c147a1d535467a22c6c93  26.2.01/tools/pin-jest-dom.py
+c35e4fd1971fb79d0c507831ae5d8c43393d459ca92dab58763ee754a6102e0f  26.2.01/tools/redact-log.py
+16f1b0fad654abfb5c82ad7219dd452ed2a8041a4bfc55882c4a90ceaf999da8  26.2.01/tools/release-checksums.py
+585ffa3e7e684c36a6de2b009b584cc50799ce1626c2035ebc98e0dcd460812d  26.2.01/tools/release.sh
+8cd09e7d6ba7c1b0f61276a7a91d097b340926fbb883bdb2bf6150bcab86314e  26.2.01/tools/sync-release.py
+040639e569b213e14e4326b8897f4c662b8033d04a3bafe4260306850b90f425  26.2.01/tools/sync-sdk.mjs
+68153b9d7769401eb812f60f3b4dfd1b71d7dfaaaccc10b4d44a291d2bfa83d2  26.2.01/tools/test.sh
+dd6cb4dedfffb2ee413f339d3951c5eb8425a14511046aff1c1bc3d2c8dd073c  26.2.01/tools/verify-package.py
+08062faf0d7a2d22f5d7933c50e975dd1527034275597be7c1b3b9fd2b9d079a  26.3.01/.nvmrc
+0de224b3626e9774ca1642a7d7d576818330d68b7def179936f19ec8c65b71d9  26.3.01/README.md
+f54ead4e215d61aef41d3eac06e7c5d11ff20ae8105873daff621ac47cf3da29  26.3.01/app/definitions/db/container/com.hlx.standup.def
+8df300ce3117041d2281cddafc7ce1493aeec1743d6166725c4682c3646935b6  26.3.01/app/definitions/db/record/Helix Standup Event.def
+e58804bddd799e62c7bf4b91b2adc9d6cf8f18ac52b08eca287efd8d25ee25da  26.3.01/app/definitions/db/record/Helix Standup Profile.data
+7dd6338ae9e04ff2a6a771d257f6b6e2e28b9c5a53378407e455fce8d5a1d0de  26.3.01/app/definitions/db/record/Helix Standup Profile.def
+6f950b36958ea1074a939456fb978219914d9730ea6cfe0c3239e2e5f2ba8f11  26.3.01/app/definitions/db/record/Helix Standup Profile.options
+634bd4b391089afda12b0fb50f4f8d5b56aa1f8cd260e14a51e38aa93f8bf1bf  26.3.01/app/definitions/db/record/Helix Standup Team.data
+f723578336b5746f9b3e03388e36991ee17e1855ac31d84aee3c850d3a24f51f  26.3.01/app/definitions/db/record/Helix Standup Team.def
+e1e08e7f03e59220870d0aca99d54ab95874e2dfae66948c7d44d422b107f011  26.3.01/app/definitions/db/record/Helix Standup Team.options
+40bd87372777fb46979ae0d1009e6fb5d9f9677135de6ed6821a33345baa50a3  26.3.01/app/definitions/db/record/Helix Standup Template.data
+5de28f0e4f22ece57bb85f574e907b8173428849344b696bd2c300edca600616  26.3.01/app/definitions/db/record/Helix Standup Template.def
+5af765eecc7250d156c2d9f15eb362a1f338c950cf49aa69509559847b404b16  26.3.01/app/definitions/db/record/Helix Standup Template.options
+d1282f98bda1a2bac2a9e288950886f4eb2bbb9bef3ac66bdd67a090862090ed  26.3.01/app/definitions/db/view/BMC Modern Shell.def
+04782c0ff37313e1a6ae65940cc2910916489f15106ab7c60bffc53515d23cd4  26.3.01/app/definitions/db/view/Helix Standup Dashboard.def
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  26.3.01/app/demo/Helix Standup Event.json
+1a5a5b498f589efac3fb9a073458f3c0849347d113ddab78a48366cbb5a26019  26.3.01/app/demo/Helix Standup Profile.json
+e6c11c03f62537aef8293a8dc60981e52cedd98987aa9aaf80f740bd73e3c5c1  26.3.01/app/demo/Helix Standup Team.json
+cebad61a879d99def2302d54b7d4cace4c1eba684148e4481a59c2e13b81f0d5  26.3.01/app/demo/Helix Standup Template.json
+8a86b33f317acfc4e4e1c1773cdbac7b00eebd0f6dceaf08a0ca57c216c4e62a  26.3.01/build.sh
+e6657e0909149414fd8ffbd5c86964be38e14e39e620571706110cab5a8c38dd  26.3.01/config/sdk-target.txt
+1ddba79de5de650e64193386e3125dc02d2b7b9cd6152630f7290efa44765e00  26.3.01/deploy.sh
+fc6962d00e8578a36719db4a22e8bcd71220a0605e45695d4cb3ec6a7d6448f6  26.3.01/docs/ACCEPTANCE.md
+1bf6ccd065c1fcfd1066e76cb8c359d1ba2f76ed34f65a2d8f227e57bddbac8b  26.3.01/docs/ARCHITECTURE.md
+4eb686597d9d3a622ba5864e8d96db7dbb8d951a300bd6c22a266d3a6a8faf53  26.3.01/docs/OFFLINE-TEST-RESULTS-0.8.3.txt
+ebb81192c691497ae9c8a74434fc535b00e260017aafd0fdeffcbcdf0c728bb2  26.3.01/docs/RELEASE-0.8.3.md
+007490f5ebce7e9ac0af6f0015dd984824be84d90fc6c2c76f2ab67b017715da  26.3.01/docs/RLS-DESIGN.md
+80c853a4abb4ef1553c65b51c7ac1b3370e8c19bd7c85038fca181cf8783ea09  26.3.01/doctor.sh
+5219539e0314367976a86ff691fd55df84c1da96f1e66ab6de88d13e3fb97155  26.3.01/library/src/shared/record-port.ts
+29e724ccb41f63f5a16482559afc061370719a1c4491c2257087886d6a96f647  26.3.01/library/src/shared/standup-core.ts
+73aca94299911b606a7496b442fa7ddb3db7a33c00955d2e206c50d768759d4f  26.3.01/library/src/view-components/hlx-standup/design/hlx-standup-design.component.ts
+ff2239b6711f33f28bf695c92c4f92b7ec93074a3bf02d1ff5732037698d77a1  26.3.01/library/src/view-components/hlx-standup/design/hlx-standup-design.model.ts
+6924f891df2288ec7a5780ed64ba4c2b678317dd862c9c8f7f7814f5956fd0ad  26.3.01/library/src/view-components/hlx-standup/hlx-standup-registration.module.ts
+3106ef24d4f9469d78b1624f44027216da5639b33aac86675e5abd80b60e1da6  26.3.01/library/src/view-components/hlx-standup/hlx-standup.types.ts
+82c5006499c89d801f3d9f7ab68c8f40db9e44f297de695c5127eaaa0a97db92  26.3.01/library/src/view-components/hlx-standup/runtime/hlx-standup.component.html
+a3d25ebd57d6307f909cc7087d321615ad4f0253f68b2033f060b189e3ca5be8  26.3.01/library/src/view-components/hlx-standup/runtime/hlx-standup.component.scss
+988722e044bc2dbfa080e716410196d35fc967673ab49e477ed824d02ebb658f  26.3.01/library/src/view-components/hlx-standup/runtime/hlx-standup.component.ts
+78a65b90ba67b9ccfd105f168258153beec9c4c90d1fdc9a1346bbba6b7b4470  26.3.01/release.sh
+5958b17702e9b0a442c5b4913926c667f64ab550fb9cd36797114460a50680bc  26.3.01/test.sh
+e3f96ee25f1b5cdf047118947e441179739119383f6763a1ccbfd795d8edda93  26.3.01/tests/core.test.cjs
+14310058b71c583b35b15f9e8dcf2b867853ba28cbffe881be99bc0274ee6409  26.3.01/tests/runtime.test.cjs
+7e3bc17d3aa98b1abf124d2c2316dc80a2678a4cf468a91adda3fe0126ba2880  26.3.01/tests/sdk-shape-stubs.d.ts
+161bb08237cd80db89b73f3205d9240dcc143797e3fe1c884d12a320c4c395f1  26.3.01/tests/test_definitions.py
+30f3244ae56e0100e5671a5860c5a93bc3b302efbd6f30dc565122270f1d50d3  26.3.01/tests/test_layout.py
+b8f8ace4893dd6dbd3b843ba02d02eeb54a3ea85b6bcb2dc0e91718992ed9178  26.3.01/tests/test_upgrade.py
+25e292ae35dd9bd907314b5e5710d5850bba27c692620726c1f5738a47ce2cbe  26.3.01/tools/build.sh
+df8c62b5105db6e8053d219e68899ff48f3c7d1899b8191b8d89dcc2f3a89471  26.3.01/tools/common.sh
+093c9038f9a72c257485391589c43922c4818a048b551323a20e25a03c854444  26.3.01/tools/configure-project.py
+ca4d0f13392a8b918925e5b15081f296fbcef3cb1c064c72465e0b1432fc9a9c  26.3.01/tools/deploy.sh
+847cbceace65f863b90dc6d42fdc335455ea6568ce78e16f4163fa9fd35c85d6  26.3.01/tools/doctor.sh
+da3936e97a0ac614d71cfcf5b03d63cce28761dfb9a3ef4d5bb5d1514af3f3d9  26.3.01/tools/ensure-sdk-helix-auth.py
+6d26139a9e5ac21f13ea01c5227b6c52c81f2ca3d806c20a11c192048ba03bab  26.3.01/tools/pin-aspectj.py
+5bfa549ff4e8d5a546ddde9317c8805f6f6d8537018c147a1d535467a22c6c93  26.3.01/tools/pin-jest-dom.py
+c35e4fd1971fb79d0c507831ae5d8c43393d459ca92dab58763ee754a6102e0f  26.3.01/tools/redact-log.py
+16f1b0fad654abfb5c82ad7219dd452ed2a8041a4bfc55882c4a90ceaf999da8  26.3.01/tools/release-checksums.py
+585ffa3e7e684c36a6de2b009b584cc50799ce1626c2035ebc98e0dcd460812d  26.3.01/tools/release.sh
+8cd09e7d6ba7c1b0f61276a7a91d097b340926fbb883bdb2bf6150bcab86314e  26.3.01/tools/sync-release.py
+040639e569b213e14e4326b8897f4c662b8033d04a3bafe4260306850b90f425  26.3.01/tools/sync-sdk.mjs
+39cd2d5f818be97d28fef47955356c435600a61d4bb29365181c8d02eaed15b2  26.3.01/tools/test.sh
+dd6cb4dedfffb2ee413f339d3951c5eb8425a14511046aff1c1bc3d2c8dd073c  26.3.01/tools/verify-package.py
+bae75b85f9e343d58745e04daf7863ec26c2939f3780ef93afacbed1128511c9  README.md
+afdfc60b91f50b696dc5bd2a84556f668eb7f09b1ea4c9252c649eca99430550  install.py
+f060e0a89dad9200c3900b4f7f66e5cbdfd01f3050068f2b602862689d218bcb  test-install.py

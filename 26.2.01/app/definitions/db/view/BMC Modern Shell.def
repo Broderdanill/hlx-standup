@@ -1,0 +1,104 @@
+begin view definition
+   name           : com.hlx.standup:BMC Modern Shell
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1793710000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:BMC Modern Shell",
+   definition     :   "tags": null,
+   definition     :   "description": "Helix Standup native shell",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "e8d85cdf-29e7-57ac-b55f-4ccf0901a4a8",
+   definition     :   "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"95cdaea1-85a4-572c-839a-8d3b37166bc1\"]}]}]}",
+   definition     :   "inputParams": [],
+   definition     :   "outputParams": [],
+   definition     :   "componentDefinitions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :       "lastUpdateTime": 1793354213487,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "95cdaea1-85a4-572c-839a-8d3b37166bc1",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "guid": "95cdaea1-85a4-572c-839a-8d3b37166bc1",
+   definition     :       "type": "rx-shell",
+   definition     :       "propertiesByName": {
+   definition     :         "allowAppSwitching": "true",
+   definition     :         "globalSearchCustomSearchState": null,
+   definition     :         "globalSearchDisabled": "true",
+   definition     :         "globalSearchUseDefault": "true",
+   definition     :         "globalSearchRecords": "[]"
+   definition     :       },
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VISIBLE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"f9355000-b636-58d8-89b6-d52eda5db926\"]}]}]}",
+   definition     :       "componentDefinitions": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1793710000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.hlx",
+   definition     :           "name": "f9355000-b636-58d8-89b6-d52eda5db926",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "f9355000-b636-58d8-89b6-d52eda5db926",
+   definition     :           "type": "rx-shell-menu-item",
+   definition     :           "propertiesByName": {
+   definition     :             "menuItemIcon": null,
+   definition     :             "hidden": "false",
+   definition     :             "menuItemName": "Helix Standup",
+   definition     :             "viewDefinitionName": "bb953a8c-0609-5b7b-99fd-7ac43fddf2f3",
+   definition     :             "styles": null,
+   definition     :             "actionName": "rxShellNavigateToViewAction"
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 0,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Public"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         }
+   definition     :       ]
+   definition     :     }
+   definition     :   ],
+   definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 0,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Public"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     }
+   definition     :   ],
+   definition     :   "localizableStringsByComponentId": null,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "type": "SHELL",
+   definition     :   "styles": null,
+   definition     :   "targetViewDefinitionName": null,
+   definition     :   "targetExtensionContainerGuid": null
+   definition     : }
+end

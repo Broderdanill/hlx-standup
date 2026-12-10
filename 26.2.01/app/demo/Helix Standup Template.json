@@ -1,0 +1,53 @@
+[
+  [
+    "STANDARD",
+    "Standard",
+    "TEMPLATE",
+    "GLOBAL",
+    {
+      "prompts": [
+        "Vad gjorde jag igår?",
+        "Vad ska jag göra idag?",
+        "Behöver jag hjälp eller har jag blockers?"
+      ]
+    }
+  ],
+  [
+    "SHORT",
+    "Kort standup",
+    "TEMPLATE",
+    "GLOBAL",
+    {
+      "prompts": [
+        "Vad är viktigast idag?",
+        "Behöver jag hjälp?"
+      ]
+    }
+  ],
+  [
+    "SUPPORT",
+    "Support",
+    "TEMPLATE",
+    "GLOBAL",
+    {
+      "prompts": [
+        "Ärenden sedan sist",
+        "Prioriteringar idag",
+        "Hinder och hjälp"
+      ]
+    }
+  ],
+  [
+    "SPRINT",
+    "Sprintfokus",
+    "TEMPLATE",
+    "GLOBAL",
+    {
+      "prompts": [
+        "Framsteg mot sprintmålet",
+        "Nästa steg",
+        "Risker och blockers"
+      ]
+    }
+  ]
+]

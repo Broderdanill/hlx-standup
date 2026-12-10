@@ -1,0 +1,110 @@
+0.8.3 offline tests, no real SDK/server
+test_container (__main__.Definitions.test_container) ... ok
+test_library_has_no_app_owned_records (__main__.Definitions.test_library_has_no_app_owned_records) ... ok
+test_records (__main__.Definitions.test_records) ... ok
+test_relations (__main__.Definitions.test_relations) ... ok
+test_seeds (__main__.Definitions.test_seeds) ... ok
+test_views (__main__.Definitions.test_views) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+test_fresh_accepts_seeds (__main__.Upgrade.test_fresh_accepts_seeds) ... ok
+test_fresh_requires_seeds (__main__.Upgrade.test_fresh_requires_seeds) ... ok
+test_seed_free_upgrade (__main__.Upgrade.test_seed_free_upgrade) ... ok
+test_upgrade_rejects_seeds (__main__.Upgrade.test_upgrade_rejects_seeds) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.397s
+
+OK
+[HS] TypeScript compiler: /opt/nvm/versions/node/v22.16.0/bin/tsc
+Version 5.8.3
+PASS start creates active speaker and immutable snapshot
+PASS shuffle keeps roster and no duplicates
+PASS timer warning at 90, red at 120, overtime continues
+PASS pause and resume exclude paused seconds
+PASS next uses server timestamp and resets next speaker
+PASS two stale next commands only advance once
+PASS simultaneous starts converge to one active session
+PASS independent topics both survive same base revision
+PASS duplicate event ID applied once
+PASS reorder cannot move active speaker
+PASS invalid reorder rejected
+PASS skip moves active to end and preserves elapsed
+PASS nonleader command rejected
+PASS leadership transfer changes valid actor
+PASS absent and return maintain roster
+PASS late guest joins waiting queue
+PASS history preserves topics and resolves after end
+PASS new meeting after end
+PASS replay deterministic under different arrival order
+PASS reject invalid profile and question
+PASS timer off still tracks elapsed without visual warning
+PASS record response shapes and server dates
+PASS standup time freezes on last speaker and stays frozen after end and resolve
+PASS early end freezes meeting and active speaker even with waiting participants
+PASS ending while paused does not add paused seconds to speaker
+PASS late guest after ready reopens clock and final next freezes at new time
+PASS clock cannot move backward across control events
+PASS concurrent quick-help clicks are idempotent, explicit topics are retained
+PASS quick follow-up deduplicates and can be resolved and reflagged
+PASS subsecond intervals accumulate before rounding
+PASS early end leaves unfinished speaker uncompleted
+PASS resolution rejects nonboolean and clears derived help
+32 core tests PASS
+PASS native-shaped seed reads and shared team profiles
+PASS start and second client join
+PASS synchronized speaker transition
+PASS concurrent independent topics persisted
+PASS duplicate facilitator transition converges
+PASS pause and resume visible on second client
+PASS transfer control
+PASS reload reconstructs persisted state
+PASS history and post-meeting resolution
+PASS custom prompt settings persist; old session snapshot unchanged
+PASS second profile uses same roster and separate event stream
+PASS unchanged polling retains meeting identity
+PASS selected team, profile, roster and timer consistent
+PASS rejects profile from different team
+PASS settings dirty guard and explicit cancel
+PASS switching team in settings refreshes draft
+PASS role remains stable while actions disabled
+PASS ending meeting shows summary in history
+PASS absent participant counts as handled but not as spoken
+PASS completed meeting phase and final progress with absence
+PASS evaluated login and unresolved keyword fails closed
+PASS no identity prevents writes
+PASS server restores selection in fresh client without browser cache
+PASS independent user selections and profile restore
+PASS preference ignores mismatched Created By
+PASS searchable team picker resets when closed
+PASS dedicated create-team form cancel and close
+PASS create team with real user and default profile, duplicate blocked
+PASS newly created team is restored, preferences excluded from meetings
+PASS frozen duration through ready, end, poll and fresh historical client
+PASS custom draft questions survive changing template
+PASS attendance exclusions reset for the next meeting
+PASS runtime login service ignores view property and fails closed on unavailable session
+PASS ngOnInit uses native service instead of stale expression
+PASS focus disclosures and temporary layout override do not mutate shared meeting
+PASS persisted profile layout and chime, per-client temporary override
+PASS synchronized quick flags and explicit resolution
+PASS prompt selection local and reset on speaker change
+PASS detailed help persists, synchronizes, and retains unsaved text offline
+PASS mapped directory lookup, linked login, meeting-only guest and history selection
+PASS summary excludes absent and unfinished, sorts without mutating and freezes total
+PASS keyboard actions gated by input focus, connection and control
+PASS optional chime plays once per speaker and never while paused
+PASS stable avatar hue and validated optional settings
+PASS mismatched server Created By cannot impersonate leader in projection
+45 mocked runtime integration tests PASS
+[HS] Offline tests complete (SDK shape mocks; not a Helix build)
+PASS live 1170 12
+PASS summary 1170 12
+PASS live 1366 30
+PASS live 390 12
+PASS summary 390 12
+PASS live 320 12
+PASS summary 320 12
