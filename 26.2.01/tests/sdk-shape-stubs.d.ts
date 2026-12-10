@@ -8,6 +8,6 @@ declare module '@helix/platform/record/api' {import {Observable} from 'rxjs';int
 declare module '@helix/platform/view/api' {export function RxViewComponent(x:any):ClassDecorator;export interface IRxStandardProps{hidden?:boolean}export const RX_STANDARD_PROPS_DEFAULT_VALUES:IRxStandardProps;export const RX_STANDARD_PROPS_DESC:any[];export interface IViewDesignerComponentModel<T>{}export enum ViewComponentPropertyType{String,Object}export class RxViewComponentRegistryService{register(x:any):void}}
 declare module '@helix/platform/view/runtime' {import {Observable} from 'rxjs';export interface IViewComponent{}export class BaseViewComponent{destroyed$:Observable<any>;isHidden:boolean;ngOnInit():void;ngOnDestroy():void;notifyPropertyChanged(n:string,v:any):void}}
 declare module '@helix/platform/view/designer' {import {Observable} from 'rxjs';export interface IViewComponentDesignSandbox{destroyed$:Observable<any>;updateInspectorConfig(x:any):void;getComponentPropertyValue(n:string):Observable<any>;setCommonDataDictionary(x:any):void}export class ViewDesignerComponentModel{constructor(a:any,b:any);getExpressionForProperty(k:string):string}}
-declare module '@helix/platform/shared/components' {export class TextFormControlComponent{}}
+declare module '@helix/platform/shared/components' {export class TextFormControlComponent{} export class RxDefinitionPickerComponent{} export enum RxDefinitionPickerType{RegularRecord}}
 
 declare module '@angular/forms' {export class FormsModule {}}

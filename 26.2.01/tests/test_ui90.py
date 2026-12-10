@@ -3,11 +3,11 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import shutil,sys,re
-r=Path(__file__).resolve().parents[1];rt=r/'library/src/view-components/hlx-standup/runtime'
+r=Path(__file__).resolve().parents[1];rt=r/'app/src/view-components/hlx-standup/runtime'
 css=(rt/'hlx-standup.component.scss').read_text().replace(':host','.fixture-host');source=(rt/'hlx-standup.component.html').read_text()
-home=source[source.index('<section class="hs-home"'):source.index('<section class="hs-start')]
+home=source[source.index('<section class="hs-home hs-panel"'):source.index('<section class="hs-start')]
 assert 'homeProfiles;trackBy:trackKey' in home and 'otherProfiles;trackBy:trackKey' in home and home.count('type="search"')==1
-assert "tr('Mina','Mine')" in home and "tr('Sök','Search')" in home and 'hs-overview-toolbar' in home
+assert "tr('Mina team','My teams')" in home and "tr('Sök','Search')" in home and 'hs-overview-toolbar' in home
 assert 'moveStep(m.id' not in source and 'hs-team-statistics' in source
 assert 'overviewRunning(p)' in home and 'openTeamStatistics(p)' in home
 nav='<div class="hs-page-nav"><span class="hs-brand">Helix Standup</span><span class="hs-nav-spacer"></span><button class="quiet">Min profil</button><button class="quiet">Om applikationen</button><button class="quiet">☾</button></div>'

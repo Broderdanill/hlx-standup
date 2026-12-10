@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import re,shutil,sys
 r=Path(__file__).resolve().parents[1]
-rt=r/'library/src/view-components/hlx-standup/runtime'
+rt=r/'app/src/view-components/hlx-standup/runtime'
 css=(rt/'hlx-standup.component.scss').read_text().replace(':host(.hs-viewport-owned)','.fixture-host.hs-viewport-owned').replace(':host','.fixture-host')
 source=(rt/'hlx-standup.component.html').read_text();ts=(rt/'hlx-standup.component.ts').read_text()
 assert 'role="tablist"' in source and source.count('role="tab"')==2
@@ -31,14 +31,14 @@ with sync_playwright() as pw:
    for kind in ['mine','catalog','profile','about','visible-header']:
     modal=kind in ['profile','about'];header=kind=='visible-header';catalog=kind=='catalog'
     p=b.new_page(viewport={'width':w,'height':h});p.set_content(f'<html><meta charset="utf-8"><style>html,body{{margin:0}}.shell{{height:100vh;overflow-y:auto;overflow-x:hidden}}.outer{{padding:68px 14px 0;box-sizing:border-box}}.native-header{{height:64px;background:#d1d5db}}{css}</style><div class="shell">'+('<div class="native-header">Helix header</div>' if header else '')+f'<div class="outer" style="padding-top:{4 if header else 68}px"><div class="fixture-host"><section class="hs {"hs-dark" if dark else ""}"><div class="hs-page-content" {"inert" if modal else ""}>{nav}<div class="hs-page-body">{home(catalog)}<div style="height:620px"></div></div></div>'+('<div class="hs-modal-backdrop hs-popup-backdrop">'+(profile if kind=='profile' else about)+'</div>' if modal else '')+'</section></div></div></div></html>');
-    p.evaluate('([code,dark])=>{const el=document.querySelector(".fixture-host");const f=eval("("+code+")");f.call({hsHostRef:{nativeElement:el},dead:false,cfg:{fullPage:"true"},dark});}',[script,dark]);
+    p.evaluate('([code,dark])=>{const el=document.querySelector(".fixture-host");const f=eval("("+code+")");f.call({hsHostRef:{nativeElement:el},dead:false,themeColor:()=>null,cfg:{fullPage:"true"},dark});}',[script,dark]);
     rect=p.locator('.hs-page-nav').bounding_box();assert rect['y']<=10 if not header else rect['y']>=64,(kind,w,dark,rect)
     assert p.locator('.shell').evaluate('el=>el.scrollWidth <= el.clientWidth+1'),(kind,w,dark)
     assert p.locator('[role=tab][aria-selected=true]').count()==1
     assert p.locator('[role=tabpanel]').count()==1
     if not modal and not header:
      p.locator('.hs-page-body').evaluate('el=>el.scrollTop=300');p.wait_for_timeout(30);assert p.locator('.hs-page-nav').bounding_box()==rect
-     p.evaluate('([code,dark])=>{const el=document.querySelector(".fixture-host");const f=eval("("+code+")");f.call({hsHostRef:{nativeElement:el},dead:false,cfg:{fullPage:"true"},dark});}',[script,dark]);assert p.locator('.hs-page-nav').bounding_box()==rect;assert p.locator('.fixture-host').evaluate('el=>el.style.getPropertyValue("--hs-bleed-top")')=='68px'
+     p.evaluate('([code,dark])=>{const el=document.querySelector(".fixture-host");const f=eval("("+code+")");f.call({hsHostRef:{nativeElement:el},dead:false,themeColor:()=>null,cfg:{fullPage:"true"},dark});}',[script,dark]);assert p.locator('.hs-page-nav').bounding_box()==rect;assert p.locator('.fixture-host').evaluate('el=>el.style.getPropertyValue("--hs-bleed-top")')=='68px'
      p.locator('.hs-page-body').evaluate('el=>el.scrollTop=0')
     if modal:
      box=p.get_by_role('dialog').bounding_box();assert box['x']>=0 and box['x']+box['width']<=w+1 and box['y']>=0 and box['y']+box['height']<=h+1,(kind,w,dark,box)

@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import shutil,sys
 r=Path(__file__).resolve().parents[1]
-rt=r/'library/src/view-components/hlx-standup/runtime'
+rt=r/'app/src/view-components/hlx-standup/runtime'
 css=(rt/'hlx-standup.component.scss').read_text().replace(':host','.fixture-host')
 source=(rt/'hlx-standup.component.html').read_text()
 assert 'popup===\'create-team\'' in source and '(ngSubmit)="submitCreateTeam()"' in source

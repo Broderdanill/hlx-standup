@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib, sys, tempfile, os
 root=Path(sys.argv[1]); version=sys.argv[2]
-files=[root/(bundle+'-'+version+'.zip') for bundle in ('com.hlx.standup.lib','com.hlx.standup')]
+files=[root/(bundle+'-'+version+'.zip') for bundle in ('com.hlx.standup',)]
 lines=[]
 for p in files:
     if p.is_file():

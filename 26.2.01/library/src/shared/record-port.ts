@@ -9,3 +9,5 @@ export function scopeQuery(key:string){if(!/^[A-Za-z0-9_-]{1,90}$/.test(key))thr
 export function loginValue(v:unknown):string{if(typeof v!=='string')return '';const s=v.trim();return s&&s.length<=150&&!s.includes('$')&&!/[\u0000-\u001f]/.test(s)?s:'';}
 // Scope is an index/bucket, NOT authorization. Submitter must also match exactly.
 export function preferenceScope(login:string):string{let h=2166136261;for(let i=0;i<login.length;i++)h=Math.imul(h^login.charCodeAt(i),16777619);return 'PREF-'+(h>>>0).toString(16).padStart(8,'0');}
+
+export function stableValue(x:any):string {const normalize=(v:any):any=>Array.isArray(v)?v.map(normalize):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,normalize(v[k])])):v;return JSON.stringify(normalize(x));}

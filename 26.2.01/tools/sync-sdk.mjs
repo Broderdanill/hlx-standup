@@ -1,7 +1,7 @@
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
-const root=path.join(fileURLToPath(new URL('..',import.meta.url)),'library');
-if(!process.argv[2])throw Error('Usage: node tools/sync-sdk.mjs <absolute path to official BMC SDK library>');
-const sdk=path.resolve(process.argv[2]);if(!fs.existsSync(path.join(sdk,'pom.xml')))throw Error('SDK library Maven project not found: '+sdk);
+const root=path.join(fileURLToPath(new URL('..',import.meta.url)),'app');
+if(!process.argv[2])throw Error('Usage: node tools/sync-sdk.mjs <absolute path to official BMC SDK application>');
+const sdk=path.resolve(process.argv[2]);if(!fs.existsSync(path.join(sdk,'pom.xml')))throw Error('SDK application Maven project not found: '+sdk);
 const libs=path.join(sdk,'bundle/src/main/webapp/libs');
 const moduleFiles=[];
 for(const ent of fs.readdirSync(libs,{withFileTypes:true})){
@@ -10,7 +10,7 @@ for(const ent of fs.readdirSync(libs,{withFileTypes:true})){
  for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.module.ts'))){const file=path.join(dir,f);const content=fs.readFileSync(file,'utf8');
   if(/@NgModule\s*\(/.test(content)&&/export class \w+Module/.test(content))moduleFiles.push({file,dir});}
 }
-if(moduleFiles.length!==1)throw Error('Expected one generated BMC SDK library module, got '+moduleFiles.length);
+if(moduleFiles.length!==1)throw Error('Expected one generated BMC SDK application module, got '+moduleFiles.length);
 const {file,dir}=moduleFiles[0];
 const src=path.join(root,'src/view-components/hlx-standup');const dest=path.join(dir,'view-components/hlx-standup');
 fs.cpSync(src,dest,{recursive:true,force:true});fs.mkdirSync(path.join(dir,'shared'),{recursive:true});

@@ -1,0 +1,9 @@
+# Smart application migration — 0.10.6
+
+Generate the existing application identity `com.hlx.standup` with `isApplication=true` and `skipUICodeGeneration=false`. The SDK generates its own frontend and federation metadata; source is synchronized from `app/src`. Definitions from `app/definitions` are staged as before. Dashboard and Administration reference the new distinct component type `com-hlx-standup-app-meeting` (registry, decorator and selector agree), so the old installed library can remain temporarily without a registration collision. Existing view names, GUIDs and all record definitions/seed data remain unchanged. No old-library dependency is added.
+
+Before upgrade, export any locally customized views, back up database and definitions, end meetings and close clients. Preserve local property mappings (HS_USER_* overrides supported); other customized properties may need reapplying. Deploy application as upgrade, reload and validate both views and custom settings. Inspect dependencies and other views for references to the old library; only then manually uninstall `com.hlx.standup.lib` using supported Helix administration. Never uninstall `com.hlx.standup`. No automatic uninstall or file deletion. Existing local library source is left untouched by the installer but no longer used. Rollback requires the backed-up app package/view definitions and compatible old library; follow supported Helix rollback procedure.
+
+The application-only palette restriction must be verified on the real server; owning a component is not itself a security boundary. Server RLS, actual associations, authoritative Meeting state remain outstanding. No actual BMC SDK available in this environment. Build guard checks generated component metadata and bundled frontend before deployment; failure blocks release.
+
+References: BMC Creating a Project using Maven and the Archetype; Introduction to view components and view actions; Digital Service application overview (26.2).

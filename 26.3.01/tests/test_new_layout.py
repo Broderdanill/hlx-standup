@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import shutil,sys
 r=Path(__file__).resolve().parents[1];out=Path(sys.argv[1]) if len(sys.argv)>1 else None
 if out:out.mkdir(exist_ok=True,parents=True)
-css=(r/'library/src/view-components/hlx-standup/runtime/hlx-standup.component.scss').read_text().replace(':host','.fixture-host')
+css=(r/'app/src/view-components/hlx-standup/runtime/hlx-standup.component.scss').read_text().replace(':host','.fixture-host')
 nav='<div class="hs-page-nav"><span class="hs-nav-spacer"></span><button class="quiet hs-theme-button">☾</button></div>'
 people=['Anna Svensson','Erik Johansson','Lisa Karlsson','Johan Nilsson','Sofia Lindgren']
 home='<section class="hs-home"><div class="section-head"><div><h1>Mina standups</h1><p class="muted">Välj en standup för att starta eller hantera möten.</p></div><button class="primary">+ Skapa team</button></div><input type="search" placeholder="Sök standup…"><div class="hs-panel hs-home-list">'+''.join(f'<div class="hs-home-row"><span class="context-icon">{n[:2].upper()}</span><div class="hs-home-title"><strong>{n}</strong><small>Morgonstandup · 5 medlemmar</small></div><button class="quiet">⚙</button><button class="primary">Starta →</button></div>' for n in ['Team Atlas','Team Orion','Utrustning &amp; Ärendesystem'])+'</div></section>'

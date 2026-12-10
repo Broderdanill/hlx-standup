@@ -3,7 +3,8 @@ from pathlib import Path
 from zipfile import ZipFile
 import sys, io, os
 p=Path(sys.argv[1]);kind=sys.argv[2];version=sys.argv[3]
-expected='com.hlx.standup.lib' if kind=='library' else 'com.hlx.standup'
+assert kind=='app','Only the smart application is supported'
+expected='com.hlx.standup'
 with ZipFile(p) as z:
  assert z.testzip() is None,'Corrupt deployment ZIP'
  names=z.namelist(); jars=[n for n in names if n.rsplit('/',1)[-1]==expected+'-'+version+'.jar'];assert len(jars)==1,('Expected bundle JAR missing',names)
@@ -13,11 +14,12 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-SymbolicName','').split(';')[0]==expected,attrs
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
-  if kind=='library':
-   # Runtime frontend must be present somewhere inside bundle or package, not just generated on disk.
-   assets=[n for n in j.namelist()+names if n.endswith('.js')];assert assets,'No JavaScript in package or bundle'
-  else:
-   assert 'com.hlx.standup.lib;'+version in attrs.get('RxBundle-Dependencies',''),attrs
+  assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
+  assert any(n.endswith('.js') for n in j.namelist()+names),'No application JavaScript in package'
+  meta=[(a,n) for a in (j,z) for n in a.namelist() if n.rsplit('/',1)[-1]=='com-hlx-standup.json']
+  assert meta,'Application frontend manifest absent from package'
+  import json
+  assert any('com-hlx-standup-app-meeting' in json.dumps(json.loads(a.read(n)).get('viewComponents',[])) for a,n in meta),'Application component missing in frontend manifest'
  if kind=='app':
   root=Path(__file__).resolve().parents[1]/'app/definitions'
   upgrade=os.environ.get('HS_UPGRADE','1')=='1'

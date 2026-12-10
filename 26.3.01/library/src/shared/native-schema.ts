@@ -56,13 +56,15 @@ export const N={
   "topicId": 536871053,
   "inlineFlag": 536871054,
   "sourceRevision": 536871055,
-  "sourceCount": 536871056
+  "sourceCount": 536871056,
+  "description": 536871057
 } as const;
 export type NativeKey=keyof typeof N;
 export const nativeFields:Record<string,NativeKey[]>={
   "Team": [
     "rev",
-    "c1"
+    "c1",
+    "description"
   ],
   "Template": [
     "rev",

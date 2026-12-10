@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || exit 1
-for kind in library app;do
+for kind in app;do
  p="$(project_path "$kind")"; bundle=com.hlx.standup; [[ "$kind" != library ]] || bundle+=.lib
  z="$p/package/target/$bundle-$VERSION.zip"; [[ -f "$z" ]] || fail "Missing build: $z"
  python3 "$ROOT/tools/verify-package.py" "$z" "$kind" "$VERSION" || exit 1

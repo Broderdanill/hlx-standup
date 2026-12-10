@@ -77,7 +77,7 @@ begin view definition
    definition     :           "overlayGroupId": "1",
    definition     :           "internal": false,
    definition     :           "guid": "d2c45229-8001-54fa-913b-f8962802247c",
-   definition     :           "type": "com-hlx-standup-meeting",
+   definition     :           "type": "com-hlx-standup-app-meeting",
    definition     :           "propertiesByName": {
    definition     :             "name": "Helix Standup",
    definition     :             "teamRecord": "com.hlx.standup:Helix Standup Team",

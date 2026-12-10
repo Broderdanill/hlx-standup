@@ -4,7 +4,7 @@ from pathlib import Path
 import sys, shutil
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-CSS=(ROOT/'library/src/view-components/hlx-standup/runtime/hlx-standup.component.scss').read_text()
+CSS=(ROOT/'app/src/view-components/hlx-standup/runtime/hlx-standup.component.scss').read_text()
 NAMES=['Erik','Björn','Jan-Erik','Michael','Patric','Ida','Dick','Fernando','Annette','Daniel','Erman','Anders']
 def fixture(summary=False,n=12,focus=False):
  names=(NAMES+['Deltagare '+str(i) for i in range(13,n+1)])[:n]
@@ -34,7 +34,7 @@ if __name__=='__main__':
    page=browser.new_page(viewport={'width':w,'height':h});page.set_content(fixture(summary,n,focus));assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(summary,w,'horizontal overflow')
    target=page.locator('#end' if summary else '#next');assert target.is_visible();target.scroll_into_view_if_needed();assert target.bounding_box()['height']>=30
    if not summary:
-    assert page.locator('.hs-save-help').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(24, 24, 27)';page.locator('.hs-save-help').evaluate('el=>el.disabled=true');assert page.locator('.hs-save-help').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(228, 230, 233)';q=page.locator('.hs-queue').bounding_box();m=page.locator('.hs-focus').bounding_box();assert q['x']<m['x'] if w>680 else m['y']<q['y'];assert page.locator('.hs-person.active').evaluate("el=>getComputedStyle(el).backgroundColor")=='rgb(24, 24, 27)';assert page.locator('.hs-queue-list').evaluate('el=>el.scrollHeight<=el.clientHeight+1')
+    assert page.locator('.hs-save-help').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(26, 26, 26)';page.locator('.hs-save-help').evaluate('el=>el.disabled=true');assert page.locator('.hs-save-help').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(228, 230, 233)';q=page.locator('.hs-queue').bounding_box();m=page.locator('.hs-focus').bounding_box();assert q['x']<m['x'] if w>680 else m['y']<q['y'];assert page.locator('.hs-person.active').evaluate("el=>getComputedStyle(el).backgroundColor")=='rgb(26, 26, 26)';assert page.locator('.hs-queue-list').evaluate('el=>el.scrollHeight<=el.clientHeight+1')
    else:
     a=page.locator('.hs-statistics').bounding_box();b=page.locator('.hs-speaking-times').bounding_box();assert a['x']<b['x'] if w>680 else a['y']<b['y']
    if out:page.screenshot(path=str(out/f'{"summary" if summary else "live"}-{w}-{n}.png'),full_page=True)

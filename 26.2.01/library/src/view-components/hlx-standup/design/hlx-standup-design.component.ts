@@ -1,4 +1,17 @@
-import {Component,Input,ChangeDetectionStrategy} from '@angular/core';
+import {Component,Input,ChangeDetectorRef,ChangeDetectionStrategy,OnDestroy} from '@angular/core';
+import {CommonModule} from '@angular/common';
 import {HlxStandupDesignModel} from './hlx-standup-design.model';
-@Component({standalone:true,selector:'com-hlx-standup-design',changeDetection:ChangeDetectionStrategy.OnPush,template:'<section><strong>Helix Standup</strong><p>Bind application-owned Team, Template, Profile and Event records in Inspector.</p></section>'})
-export class HlxStandupDesignComponent {@Input() model!:HlxStandupDesignModel;}
+import {ThemeColorKey,ThemeProperty,themeProperties,validThemeColor} from '../hlx-standup.types';
+@Component({standalone:true,selector:'com-hlx-standup-design',imports:[CommonModule],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./hlx-standup-design.component.html',styleUrls:['./hlx-standup-design.component.scss']})
+export class HlxStandupDesignComponent implements OnDestroy {
+ private subscriptions:{unsubscribe():void}[]=[];
+ private values:Partial<Record<ThemeProperty,string>>={};
+ private currentModel?:HlxStandupDesignModel;
+ dark=false;
+ constructor(private cdr:ChangeDetectorRef){}
+ @Input() set model(value:HlxStandupDesignModel){if(value===this.currentModel)return;this.release();this.currentModel=value;this.values={};if(value)for(const property of themeProperties){const sub=value.observeProperty(property).subscribe(v=>{this.values[property]=typeof v==='string'?v:'';this.cdr.markForCheck();});this.subscriptions.push(sub);}this.cdr.markForCheck();}
+ get model(){return this.currentModel!;}
+ color(key:ThemeColorKey){return validThemeColor(this.values[`theme${this.dark?'Dark':'Light'}${key}`]);}
+ private release(){for(const sub of this.subscriptions)sub.unsubscribe();this.subscriptions=[];}
+ ngOnDestroy(){this.release();}
+}

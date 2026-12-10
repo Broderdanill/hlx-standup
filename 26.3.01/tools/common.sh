@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source only from child scripts.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
-VERSION=0.10.1
+VERSION=0.10.6
 # This directory is pinned to exactly one SDK. Reject an inherited wrong target.
 SDK_TARGET="$(cat "$ROOT/config/sdk-target.txt")"
 [[ -z "${HS_SDK_TARGET:-}" || "$HS_SDK_TARGET" == "$SDK_TARGET" ]] || {
@@ -57,7 +57,7 @@ preflight(){
  info "Deploy target=$HELIX_URL; user=$HELIX_USERNAME"
 }
 # Build trees are generated under a version-specific ignored directory, never copied from previous SDK builds.
-project_path(){ if [[ "$1" == library ]];then printf '%s' "$ROOT/.sdk-build/$SDK_TARGET-$VERSION/library/lib";else printf '%s' "$ROOT/.sdk-build/$SDK_TARGET-$VERSION/app/standup";fi; }
+project_path(){ [[ "$1" == app ]] || fail "Only the smart application is built"; printf '%s' "$ROOT/.sdk-build/$SDK_TARGET-$VERSION/smart-app/standup"; }
 credentials(){
  unset HELIX_PASSWORD
  [[ -t 0 || -r /dev/tty ]] || fail 'Deployment requires a terminal for password prompt'
