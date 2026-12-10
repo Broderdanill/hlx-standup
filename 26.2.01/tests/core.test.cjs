@@ -46,4 +46,8 @@ test('clear inline help removes flag without adding duplicate topic',()=>{const 
 
 // Additional regression: total duration continues across speaker changes and revisits.
 test('total meeting clock continues on next and previous; individual time preserved',()=>{const a=start(),b=ev('next',{},a.id,'leader',120000),d=ev('previous',{},b.id,'leader',130000);const m=run(a,b,d);assert.equal(c.meetingSeconds(m,140000),40);assert.equal(c.elapsed(m,140000),30);assert.equal(m.queue[1].seconds,10);});
+
+
+test('takeover requires a logged-in participant and matching revision, preserves clock and queue',()=>{const snapshot={...snap,members:snap.members.map(m=>({...m,login:m.id.toLowerCase()}))};const a=ev('start',snapshot,'','leader',100000,'M','start');const outsider=ev('takeover',{},a.id,'outsider',110000);const b=ev('takeover',{},a.id,'b',120000);const stale=ev('takeover',{},a.id,'c',130000);const old=ev('next',{},b.id,'leader',140000);const m=run(a,outsider,b,stale,old);assert.equal(m.leader,'b');assert.equal(m.leaderName,'B');assert.equal(m.started,100000);assert.equal(m.activeSince,100000);assert.equal(c.active(m).id,'A');assert.equal(m.revision,b.id);assert(!m.accepted.includes(outsider.id));assert(!m.accepted.includes(stale.id));assert(!m.accepted.includes(old.id));});
+
 console.log(`${pass} core tests PASS`);

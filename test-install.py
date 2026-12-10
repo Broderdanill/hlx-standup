@@ -23,5 +23,5 @@ class Install(unittest.TestCase):
  def test_release_paths(self):
   for sdk in ['26.2.01','26.3.01']:
    for mode,folder in [('0','first-deploy'),('1','upgrade')]:
-    env={**os.environ,'HS_SDK_TARGET':sdk,'HS_UPGRADE':mode};p=subprocess.run(['bash','-c','source "$1" && printf "%s" "$RELEASE_DIR"','bash',str(R/sdk/'tools/common.sh')],env=env,capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr);self.assertEqual(p.stdout,str(R/sdk/'release'/sdk/'0.8.6'/folder))
+    env={**os.environ,'HS_SDK_TARGET':sdk,'HS_UPGRADE':mode};p=subprocess.run(['bash','-c','source "$1" && printf "%s" "$RELEASE_DIR"','bash',str(R/sdk/'tools/common.sh')],env=env,capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr);self.assertEqual(p.stdout,str(R/sdk/'release'/sdk/'0.8.7'/folder))
 if __name__=='__main__':unittest.main(verbosity=2)

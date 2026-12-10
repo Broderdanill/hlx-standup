@@ -14,7 +14,7 @@ if [[ "$mode" == preflight ]]; then
  echo '[HS] Preflight tests PASS (Python/package/shell checks only; TypeScript tests not run)'
  exit 0
 fi
-TSC="$ROOT/.sdk-build/26.3.01-0.8.6/library/lib/bundle/src/main/webapp/node_modules/.bin/tsc"
+TSC="$ROOT/.sdk-build/26.3.01-0.8.7/library/lib/bundle/src/main/webapp/node_modules/.bin/tsc"
 if [[ ! -x "$TSC" ]];then TSC="$(command -v tsc)";fi
 [[ -n "$TSC" && -x "$TSC" ]] || {
  echo '[HS ERROR] TypeScript compiler missing. Run bash build.sh --all first, then bash test.sh.' >&2

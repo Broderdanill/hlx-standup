@@ -1,0 +1,170 @@
+test_admin_and_text (__main__.Definitions.test_admin_and_text) ... ok
+test_container (__main__.Definitions.test_container) ... ok
+test_library_has_no_app_owned_records (__main__.Definitions.test_library_has_no_app_owned_records) ... ok
+test_records (__main__.Definitions.test_records) ... ok
+test_regression_86 (__main__.Definitions.test_regression_86) ... ok
+test_relations (__main__.Definitions.test_relations) ... ok
+test_seeds (__main__.Definitions.test_seeds) ... ok
+test_simplified_ui (__main__.Definitions.test_simplified_ui) ... ok
+test_user_mapping_staging (__main__.Definitions.test_user_mapping_staging) ... ok
+test_views (__main__.Definitions.test_views) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.727s
+
+OK
+test_fresh_accepts_seeds (__main__.Upgrade.test_fresh_accepts_seeds) ... ok
+test_fresh_requires_seeds (__main__.Upgrade.test_fresh_requires_seeds) ... ok
+test_seed_free_upgrade (__main__.Upgrade.test_seed_free_upgrade) ... ok
+test_upgrade_rejects_seeds (__main__.Upgrade.test_upgrade_rejects_seeds) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.989s
+
+OK
+[HS] TypeScript compiler: /opt/nvm/versions/node/v22.16.0/bin/tsc
+Version 5.8.3
+PASS start creates active speaker and immutable snapshot
+PASS shuffle keeps roster and no duplicates
+PASS timer warning at 90, red at 120, overtime continues
+PASS pause and resume exclude paused seconds
+PASS next uses server timestamp and resets next speaker
+PASS two stale next commands only advance once
+PASS simultaneous starts converge to one active session
+PASS independent topics both survive same base revision
+PASS duplicate event ID applied once
+PASS reorder cannot move active speaker
+PASS invalid reorder rejected
+PASS skip moves active to end and preserves elapsed
+PASS nonleader command rejected
+PASS leadership transfer changes valid actor
+PASS absent and return maintain roster
+PASS late guest joins waiting queue
+PASS history preserves topics and resolves after end
+PASS new meeting after end
+PASS replay deterministic under different arrival order
+PASS reject invalid profile and question
+PASS timer off still tracks elapsed without visual warning
+PASS record response shapes and server dates
+PASS standup time freezes on last speaker and stays frozen after end and resolve
+PASS early end freezes meeting and active speaker even with waiting participants
+PASS ending while paused does not add paused seconds to speaker
+PASS late guest after ready reopens clock and final next freezes at new time
+PASS clock cannot move backward across control events
+PASS concurrent quick-help clicks are idempotent, explicit topics are retained
+PASS quick follow-up deduplicates and can be resolved and reflagged
+PASS subsecond intervals accumulate before rounding
+PASS early end leaves unfinished speaker uncompleted
+PASS resolution rejects nonboolean and clears derived help
+PASS previous restores earlier speaker and accumulates both speaking intervals
+PASS previous works from ready summary and rejects first speaker and stale or foreign controls
+PASS previous skips absent and preserves previous help text
+PASS validates inactive IDs and bounded jpeg avatar payload
+PASS clear inline help removes flag without adding duplicate topic
+PASS total meeting clock continues on next and previous; individual time preserved
+PASS takeover requires a logged-in participant and matching revision, preserves clock and queue
+39 core tests PASS
+PASS native-shaped seed reads and shared team profiles
+PASS start and second client join
+PASS synchronized speaker transition
+PASS concurrent independent topics persisted
+[HS] Meeting action failed { type: 'next', status: 'unknown' }
+PASS duplicate facilitator transition converges
+PASS pause and resume visible on second client
+PASS transfer control
+PASS reload reconstructs persisted state
+PASS history and post-meeting resolution
+PASS custom prompt settings persist; old session snapshot unchanged
+PASS second profile uses same roster and separate event stream
+PASS unchanged polling retains meeting identity
+PASS selected team, profile, roster and timer consistent
+PASS rejects profile from different team
+PASS settings dirty guard and explicit cancel
+PASS switching team in settings refreshes draft
+PASS role remains stable while actions disabled
+PASS ending meeting shows summary in history
+PASS absent participant counts as handled but not as spoken
+PASS completed meeting phase and final progress with absence
+PASS evaluated login and unresolved keyword fails closed
+PASS no identity prevents writes
+PASS server restores selection in fresh client without browser cache
+PASS independent user selections and profile restore
+PASS preference ignores mismatched Created By
+PASS searchable team picker resets when closed
+PASS dedicated create-team form cancel and close
+PASS create team with real user and default profile, duplicate blocked
+PASS newly created team is restored, preferences excluded from meetings
+PASS frozen duration through ready, end, poll and fresh historical client
+PASS custom draft questions survive changing template
+PASS attendance exclusions reset for the next meeting
+PASS runtime login service ignores view property and fails closed on unavailable session
+PASS ngOnInit uses native service instead of stale expression
+PASS single meeting layout and second client
+PASS synchronized quick flags and explicit resolution
+PASS prompt selection local and reset on speaker change
+[HS] Meeting action failed { type: 'speakerHelp', status: 'unknown' }
+PASS detailed help persists, synchronizes, and retains unsaved text offline
+PASS mapped directory lookup, linked login, meeting-only guest and history selection
+PASS summary excludes absent and unfinished, sorts without mutating and freezes total
+PASS keyboard actions gated by input focus, connection and control
+PASS total neutral meeting clock ignores legacy timer and sound settings
+PASS stable avatar hue and validated optional settings
+PASS mismatched server Created By cannot impersonate leader in projection
+PASS full name, cancel removal, active-meeting guard, archived history and second client refresh
+PASS exact directory fallback for creator
+PASS unchanged cache and invalidation on edited server event
+PASS unchanged settings do not rewrite profile
+PASS home membership, inactive default attendance, personal avatar, navigation lock, previous, peer and history
+PASS home list excludes unrelated users; not an RLS test
+PASS separate admin statistics, shared text override and runtime admin-mode guard (not server authorization)
+PASS personal avatar persisted per login, no team or meeting duplication, second client, clear and conflict guard
+PASS normalized User mapping, native POST, field instance arrays/maps and validation
+PASS repeated server pagination fails promptly instead of looping
+[HS] Directory lookup failed { record: 'ARS:User', loginField: 101, nameField: 8, status: 403 }
+PASS direct AR form alias fallback only for missing definition, no fallback on permission error
+PASS 0.8.7 discovery, no nonmember meeting route, duplicate request, decline, reapply, approve, refresh
+PASS 0.8.7 takeover converges, display name, timer preserved, end to home and selectable history
+PASS 0.8.7 system statistics aggregate by stable team key
+Mocked runtime integration tests PASS
+[HS] Offline tests complete (SDK shape mocks; not a Helix build)
+PASS live 1170 12
+PASS summary 1170 12
+PASS live 1366 30
+PASS live 390 12
+PASS summary 390 12
+PASS live 320 12
+PASS summary 320 12
+PASS home light 1170
+PASS home light 390
+PASS home dark 1170
+PASS home dark 390
+PASS attendance light 1170
+PASS attendance light 390
+PASS attendance dark 1170
+PASS attendance dark 390
+PASS admin light 1170
+PASS admin light 390
+PASS admin dark 1170
+PASS admin dark 390
+PASS viewport bleed, no drift, no horizontal overflow, compact top and opt-out 1170 light
+PASS viewport bleed, no drift, no horizontal overflow, compact top and opt-out 1170 dark
+PASS viewport bleed, no drift, no horizontal overflow, compact top and opt-out 390 light
+PASS viewport bleed, no drift, no horizontal overflow, compact top and opt-out 390 dark
+PASS 0.8.7 home 1170 light
+PASS 0.8.7 admin 1170 light
+PASS 0.8.7 modal 1170 light
+PASS 0.8.7 home 1170 dark
+PASS 0.8.7 admin 1170 dark
+PASS 0.8.7 modal 1170 dark
+PASS 0.8.7 home 390 light
+PASS 0.8.7 admin 390 light
+PASS 0.8.7 modal 390 light
+PASS 0.8.7 home 390 dark
+PASS 0.8.7 admin 390 dark
+PASS 0.8.7 modal 390 dark
+PASS 0.8.7 home 320 light
+PASS 0.8.7 admin 320 light
+PASS 0.8.7 modal 320 light
+PASS 0.8.7 home 320 dark
+PASS 0.8.7 admin 320 dark
+PASS 0.8.7 modal 320 dark
