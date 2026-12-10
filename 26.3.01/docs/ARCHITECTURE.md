@@ -26,3 +26,7 @@ No Public writes were added. For a restricted test group, configure actual Helix
 ## 0.5.0 timing projection
 
 `readyAt` is derived by replay when the queue has no active or waiting participant. It is cleared when the round is reopened by a late or returning participant. The displayed standup duration uses `readyAt`, or the persisted end time for an early end, or the current time while running. This is wall-clock duration (includes pauses); speaker seconds exclude pauses. Explicit end and follow-up resolution are independent of duration. Old event streams are replayed without a migration. Control event timestamps are clamped monotonically within a meeting.
+
+## 0.8.6 personal avatar
+
+Avatar rows use the existing Event record with Category `AVATAR`, Scope Key `AVATAR-<hash of login>`, JSON `{login,avatar}`. Server Created By must match login and scope. Scope hash is not authorization. A new picture is stored once per login, not copied into new meetings. Reads are separate from meeting event streams. Existing embedded avatar values are read-only legacy fallback.

@@ -38,6 +38,22 @@ class Definitions(unittest.TestCase):
   for token in ['AudioContext','createOscillator','checkSound','toggleSound']:
    self.assertNotIn(token,ts)
   self.assertIn('meetingSeconds(this.current,this.now)',ts);self.assertIn("navigateSpeaker('previous')",h);self.assertIn('navigationLocked',h);self.assertIn('hs-theme-button',h);self.assertIn('hs-home-list',h)
+ def test_regression_86(self):
+  rt=R/'library/src/view-components/hlx-standup/runtime';h=(rt/'hlx-standup.component.html').read_text();ts=(rt/'hlx-standup.component.ts').read_text()
+  refs=set(re.findall(r'#([A-Za-z_$][\w$]*)[\s>]',h));calls=set(re.findall(r'(?<![.\w])([A-Za-z_$][\w$]*)\s*\(',h));self.assertFalse(refs & calls,refs & calls)
+  self.assertIn('else speakerInitials',h);self.assertNotIn('uploadAvatar(m',h);self.assertIn('uploadPersonalAvatar($event)',h);self.assertIn('savePersonalAvatar()',h);self.assertIn('map(({avatar,...member})=>member)',ts)
+  self.assertEqual(read(DB/'view/Helix Standup Dashboard.def')['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']['userRecord'],'ARS:User')
+ def test_user_mapping_staging(self):
+  import tempfile,subprocess,sys,os,shutil
+  with tempfile.TemporaryDirectory() as d:
+   staged=Path(d)/'definitions';shutil.copytree(R/'app/definitions',staged)
+   env={**os.environ,'HS_USER_RECORD':'com.example:Directory','HS_USER_LOGIN_FIELD':'123','HS_USER_NAME_FIELD':'456'}
+   cmd=[sys.executable,str(R/'tools/configure-view-mapping.py'),str(staged)]
+   subprocess.run(cmd,env=env,check=True,capture_output=True)
+   props=read(staged/'db/view/Helix Standup Dashboard.def')['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']
+   self.assertEqual((props['userRecord'],props['userLoginField'],props['userNameField']),('com.example:Directory','123','456'))
+   self.assertNotEqual(read(DB/'view/Helix Standup Dashboard.def')['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']['userRecord'],'com.example:Directory')
+   self.assertNotEqual(subprocess.run(cmd,env={**env,'HS_USER_LOGIN_FIELD':'abc'},capture_output=True).returncode,0)
  def test_library_has_no_app_owned_records(self):
   self.assertFalse(list((R/'library').rglob('*.def')));self.assertFalse(list((R/'library').rglob('*.data')));self.assertNotIn('com.hlx.standup:HS',(R/'library/src/view-components/hlx-standup/runtime/hlx-standup.component.ts').read_text())
 if __name__=='__main__':unittest.main(verbosity=2)

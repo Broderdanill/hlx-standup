@@ -88,3 +88,7 @@
 ## 0.8.5 acceptance (supersedes earlier timer, sound, presentation and focus-mode checks)
 
 Verify total time continues through next/previous, no colour warning or audio, no timer settings. Verify active default attendance and inactive member visibility, start and resume, navigation debounce, editable help and history, admin-only view/text write and direct API denial for normal users. Verify native upgrades and host background/CSP for avatar data URIs.
+
+## 0.8.6
+
+See `RELEASE-0.8.6.md` for the targeted User, start, avatar and viewport acceptance checks.

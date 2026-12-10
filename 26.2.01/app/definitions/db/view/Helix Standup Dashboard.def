@@ -84,7 +84,7 @@ begin view definition
    definition     :             "templateRecord": "com.hlx.standup:Helix Standup Template",
    definition     :             "profileRecord": "com.hlx.standup:Helix Standup Profile",
    definition     :             "eventRecord": "com.hlx.standup:Helix Standup Event",
-   definition     :             "userRecord": "",
+   definition     :             "userRecord": "ARS:User",
    definition     :             "userLoginField": "101",
    definition     :             "userNameField": "8",
    definition     :             "preferredLanguage": "sv",

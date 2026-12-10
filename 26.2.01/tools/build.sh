@@ -39,6 +39,7 @@ for kind in "${kinds[@]}"; do
   dest="$p/package/src/main/definitions"
   mkdir -p "$dest" || exit 1
   cp -a "$ROOT/app/definitions/." "$dest/" || fail 'App definition staging failed'
+  python3 "$ROOT/tools/configure-view-mapping.py" "$dest" || fail 'User mapping staging failed'
   if [[ "$HS_UPGRADE" == 1 ]];then
    find "$dest/db/record" -type f \( -name '*.data' -o -name '*.options' \) -delete || fail 'Could not omit demo seed files'
    info 'Upgrade package: seed files omitted'
