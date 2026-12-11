@@ -12,4 +12,4 @@ export const themeProperties:ThemeProperty[]=(['Light','Dark'] as const).flatMap
 export function validThemeColor(value:unknown):string|null {
  return typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value.trim()) ? value.trim() : null;
 }
-export interface IHlxStandupProperties extends IRxStandardProps, Partial<Record<ThemeProperty,string>> {name:string;teamRecord:string;templateRecord:string;profileRecord:string;eventRecord:string;preferredLanguage:string;userRecord?:string;userLoginField?:string;userNameField?:string;mode?:string;fullPage?:string;textRecord?:string;currentUser?:string;api?:any}
+export interface IHlxStandupProperties extends IRxStandardProps, Partial<Record<ThemeProperty,string>> {name:string;teamRecord:string;templateRecord:string;profileRecord:string;eventRecord:string;preferredLanguage:string;userRecord?:string;userLoginField?:string;userNameField?:string;mode?:string;fullPage?:string;textRecord?:string;currentUser?:string;reportingMode?:string;replayCheckpoints?:string;autoMeetingResults?:string;meetingArchiveRecord?:string;participantArchiveRecord?:string;helpArchiveRecord?:string;api?:any}

@@ -2,6 +2,7 @@
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || exit 1
 case "${1:---all}" in --all|--app) kinds=(app);; *) fail 'Usage: build.sh [--all|--app] (single smart application)';; esac
 preflight
+python3 "$ROOT/tools/check-associations.py" || fail 'Association preflight failed'
 mkdir -p "$RELEASE_DIR" || exit 1
 # Environment references in generated POMs; build normally requires no server access.
 export HELIX_PASSWORD="${HELIX_PASSWORD:-}"
@@ -29,11 +30,22 @@ for kind in "${kinds[@]}"; do
     done
    done
   fi
+  # Compile the Java resources with the real SDK's compile classpath before
+  # spending time on the frontend. The SDK supplies the REST API (provided).
+  python3 "$ROOT/tools/sync-server.py" "$p" || fail 'Server pilot sync failed'
+  info "Checking Java REST resources against SDK $SDK_TARGET"
+  (cd "$p" && "${MAVEN[@]}" -B -pl bundle compiler:compile) || fail "Java precompile failed for SDK $SDK_TARGET; check the SDK's REST API dependencies (javax for 26.2.01, jakarta for 26.3.01)"
+  # Validate the actual AspectJ execution before any Angular bootstrap.
+  # This is not a substitute for the full lifecycle; clean install below
+  # recompiles and weaves the final package using the same configuration.
+  info "Checking AspectJ Java 17 compilation and weaving against SDK $SDK_TARGET"
+  (cd "$p" && "${MAVEN[@]}" -B -pl bundle "org.codehaus.mojo:aspectj-maven-plugin:${HS_ASPECTJ_PLUGIN_VERSION:-1.16.1}:compile@default") || fail "AspectJ precompile failed for SDK $SDK_TARGET; check aspectjtools and Java 17 compliance. Weaving has not been disabled."
   # Bootstrap with selected SDK.
   if ! find "$web/libs" -mindepth 4 -maxdepth 4 -name '*.module.ts' -print -quit 2>/dev/null | grep -q .;then
    (cd "$p" && "${MAVEN[@]}" -B clean install) || fail 'SDK frontend bootstrap failed'
   fi
   node "$ROOT/tools/sync-sdk.mjs" "$p" || fail 'Component sync failed'
+
   node "$ROOT/tools/check-angular-template.mjs" "$web" --if-available || fail 'Angular template syntax check failed'
   dest="$p/package/src/main/definitions"
   mkdir -p "$dest" || exit 1

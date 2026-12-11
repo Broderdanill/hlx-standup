@@ -137,19 +137,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Team Member",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536871016,
-        "name": "Team ID"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -159,7 +151,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536871016,
+          "name": "Team ID"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Template to Current Questions",
@@ -167,19 +182,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Template Question",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536871004,
-        "name": "Template ID"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -189,7 +196,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536871004,
+          "name": "Template ID"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Profile to Current Questions",
@@ -197,19 +227,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Profile Question",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536871017,
-        "name": "Profile ID"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -219,7 +241,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536871017,
+          "name": "Profile ID"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Profile to Current Inactive Members",
@@ -227,19 +272,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Profile Inactive Member",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536871017,
-        "name": "Profile ID"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -249,7 +286,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536871017,
+          "name": "Profile ID"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Text to Current Values",
@@ -257,19 +317,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Text Value",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -279,7 +331,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Event to Participants",
@@ -287,19 +362,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Meeting Participant",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -309,7 +376,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Event to Questions",
@@ -317,19 +407,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Meeting Question",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -339,7 +421,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Event to Inactive Members",
@@ -347,19 +452,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Meeting Inactive Member",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -369,7 +466,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Event to Reorder Items",
@@ -377,19 +497,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Meeting Reorder Item",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -399,7 +511,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Meeting to Current Participant Results",
@@ -407,19 +542,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Meeting Participant Result",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -429,7 +556,30 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
   },
   {
     "name": "Helix Standup Meeting to Current Help",
@@ -437,19 +587,11 @@
     "secondRecord": "com.hlx.standup:Helix Standup Help",
     "firstFields": [
       {
-        "id": 536870913,
-        "name": "Key"
-      },
-      {
         "id": 536871000,
         "name": "Native Revision"
       }
     ],
     "secondFields": [
-      {
-        "id": 536870916,
-        "name": "Scope Key"
-      },
       {
         "id": 536871000,
         "name": "Native Revision"
@@ -459,6 +601,118 @@
     "scope": "Application/Library",
     "enforceReferentialIntegrity": false,
     "cascadeDelete": false,
-    "requiresCompositeKey": true
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536870916,
+          "name": "Scope Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
+  },
+  {
+    "name": "Helix Standup Profile to Current Members",
+    "firstRecord": "com.hlx.standup:Helix Standup Profile",
+    "secondRecord": "com.hlx.standup:Helix Standup Team Member",
+    "firstFields": [
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      }
+    ],
+    "secondFields": [
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      }
+    ],
+    "cardinality": "Has Many",
+    "scope": "Application/Library",
+    "enforceReferentialIntegrity": false,
+    "cascadeDelete": false,
+    "requiresCompositeKey": false,
+    "previousKeyPairs": {
+      "firstFields": [
+        {
+          "id": 536870913,
+          "name": "Key"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ],
+      "secondFields": [
+        {
+          "id": 536871017,
+          "name": "Profile ID"
+        },
+        {
+          "id": 536871000,
+          "name": "Native Revision"
+        }
+      ]
+    },
+    "revisionOnly": true
+  },
+  {
+    "name": "Helix Standup Profile to Membership Requests",
+    "firstRecord": "com.hlx.standup:Helix Standup Profile",
+    "secondRecord": "com.hlx.standup:Helix Standup Membership Request",
+    "firstFields": [
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "secondFields": [
+      {
+        "id": 536871017,
+        "name": "Profile ID"
+      }
+    ],
+    "cardinality": "Has Many",
+    "scope": "Application/Library",
+    "enforceReferentialIntegrity": false,
+    "cascadeDelete": false,
+    "requiresCompositeKey": false
+  },
+  {
+    "name": "Helix Standup Meeting to Events",
+    "firstRecord": "com.hlx.standup:Helix Standup Meeting",
+    "secondRecord": "com.hlx.standup:Helix Standup Event",
+    "firstFields": [
+      {
+        "id": 536871019,
+        "name": "Meeting ID"
+      }
+    ],
+    "secondFields": [
+      {
+        "id": 536871019,
+        "name": "Meeting ID"
+      }
+    ],
+    "cardinality": "Has Many",
+    "scope": "Application/Library",
+    "enforceReferentialIntegrity": false,
+    "cascadeDelete": false,
+    "requiresCompositeKey": false
   }
 ]

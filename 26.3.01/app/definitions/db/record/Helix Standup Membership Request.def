@@ -1010,6 +1010,40 @@ begin record definition
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
    definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Profile ID",
+   definition     :       "tags": null,
+   definition     :       "description": "Helix Standup Profile ID",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536871017,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 90,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
    definition     :     }
    definition     :   ],
    definition     :   "recordInstancePrefix": null,
@@ -1042,7 +1076,28 @@ begin record definition
    definition     :   "confidentialDataDescriptor": null,
    definition     :   "rlsAlgorithm": 0,
    definition     :   "enableLocalization": false,
-   definition     :   "indexDefinitions": [],
+   definition     :   "indexDefinitions": [
+   definition     :     {
+   definition     :       "indexName": "HS_09_01_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536870916,
+   definition     :         536870915,
+   definition     :         1
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     },
+   definition     :     {
+   definition     :       "indexName": "HS_09_02_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536870915,
+   definition     :         2,
+   definition     :         1
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     }
+   definition     :   ],
    definition     :   "inheritanceDescriptor": null,
    definition     :   "isSharedInstanceStorage": false,
    definition     :   "isAbstract": false,

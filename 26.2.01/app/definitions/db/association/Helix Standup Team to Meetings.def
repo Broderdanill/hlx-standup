@@ -1,0 +1,35 @@
+begin association definition
+   name           : com.hlx.standup:Helix Standup Team to Meetings
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1796900000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Team to Meetings",
+   definition     :   "tags": null,
+   definition     :   "description": "Helix Standup native relation; no automatic deletion.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "1984679b-8361-5431-b1b6-e8c8f7258627",
+   definition     :   "nodeAId": "com.hlx.standup:Helix Standup Team",
+   definition     :   "nodeBId": "com.hlx.standup:Helix Standup Meeting",
+   definition     :   "nodeAName": "Has",
+   definition     :   "nodeBName": "Belongs to",
+   definition     :   "shouldCascadeDelete": false,
+   definition     :   "cardinality": "ONE_TO_MANY",
+   definition     :   "nodeAKeys": [
+   definition     :     536870913
+   definition     :   ],
+   definition     :   "nodeBKeys": [
+   definition     :     536871016
+   definition     :   ],
+   definition     :   "isEnabled": true,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "nodeAModality": "OPTIONAL",
+   definition     :   "enforceReferentialIntegrity": false
+   definition     : }
+end

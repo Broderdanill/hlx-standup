@@ -1729,7 +1729,46 @@ begin record definition
    definition     :   "confidentialDataDescriptor": null,
    definition     :   "rlsAlgorithm": 0,
    definition     :   "enableLocalization": false,
-   definition     :   "indexDefinitions": [],
+   definition     :   "indexDefinitions": [
+   definition     :     {
+   definition     :       "indexName": "HS_03_01_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536870916,
+   definition     :         536870913
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     },
+   definition     :     {
+   definition     :       "indexName": "HS_03_02_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536871017,
+   definition     :         536871044,
+   definition     :         536871047
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     },
+   definition     :     {
+   definition     :       "indexName": "HS_03_03_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536871016,
+   definition     :         536871044,
+   definition     :         536871047
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     },
+   definition     :     {
+   definition     :       "indexName": "HS_21_01_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536870916,
+   definition     :         536870913
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     }
+   definition     :   ],
    definition     :   "inheritanceDescriptor": null,
    definition     :   "isSharedInstanceStorage": false,
    definition     :   "isAbstract": false,

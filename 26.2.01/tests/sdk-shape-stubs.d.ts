@@ -11,3 +11,5 @@ declare module '@helix/platform/view/designer' {import {Observable} from 'rxjs';
 declare module '@helix/platform/shared/components' {export class TextFormControlComponent{} export class RxDefinitionPickerComponent{} export enum RxDefinitionPickerType{RegularRecord}}
 
 declare module '@angular/forms' {export class FormsModule {}}
+
+declare module '@angular/common/http' {import {Observable} from 'rxjs';export class HttpClient{get<T>(url:string,options?:any):Observable<T>;post<T>(url:string,body:any,options?:any):Observable<T>}}

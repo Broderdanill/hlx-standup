@@ -7,14 +7,17 @@ case "${1:-}" in
 esac
 [[ "$#" -le 1 ]] || { echo 'Usage: test.sh [--preflight]' >&2; exit 2; }
 for f in "$ROOT"/*.sh "$ROOT"/tools/*.sh;do bash -n "$f" || exit 1;done
+python3 "$ROOT/tools/check-associations.py" || exit 1
 python3 "$ROOT/tests/test_definitions.py" || exit 1
 python3 "$ROOT/tests/test_upgrade.py" || exit 1
+python3 "$ROOT/tests/test_aspectj_config.py" || exit 1
+python3 "$ROOT/tests/test_archive_stage.py" || exit 1
 python3 "$ROOT/tools/redact-log.py" --self-test || exit 1
 if [[ "$mode" == preflight ]]; then
  echo '[HS] Preflight tests PASS (Python/package/shell checks only; TypeScript tests not run)'
  exit 0
 fi
-TSC="$ROOT/.sdk-build/26.3.01-0.10.7/smart-app/standup/bundle/src/main/webapp/node_modules/.bin/tsc"
+TSC="$ROOT/.sdk-build/$(cat "$ROOT/config/sdk-target.txt")-0.10.15/smart-app/standup/bundle/src/main/webapp/node_modules/.bin/tsc"
 if [[ ! -x "$TSC" ]];then TSC="$(command -v tsc)";fi
 [[ -n "$TSC" && -x "$TSC" ]] || {
  echo '[HS ERROR] TypeScript compiler missing. Run bash build.sh --all first, then bash test.sh.' >&2
@@ -30,4 +33,6 @@ mapfile -d '' sources < <(find "$ROOT/app/src" -name '*.ts' -print0)
 node "$ROOT/tests/core.test.cjs" "$TMP" || exit 1
 node "$ROOT/tests/runtime.test.cjs" "$TMP" "$ROOT" || exit 1
 HS_NATIVE_SEEDS=1 node "$ROOT/tests/runtime.test.cjs" "$TMP" "$ROOT" || exit 1
+node "$ROOT/tests/server-pilot-client.test.cjs" "$TMP" || exit 1
+bash "$ROOT/tools/test-server.sh" || exit 1
 echo '[HS] Offline tests complete (SDK shape mocks; not a Helix build)'

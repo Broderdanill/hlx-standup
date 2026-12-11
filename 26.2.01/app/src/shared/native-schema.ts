@@ -57,10 +57,12 @@ export const N={
   "inlineFlag": 536871054,
   "sourceRevision": 536871055,
   "sourceCount": 536871056,
-  "description": 536871057
+  "description": 536871057,
+  "replayCutoff": 536871058
 } as const;
 export type NativeKey=keyof typeof N;
 export const nativeFields:Record<string,NativeKey[]>={
+  "Replay Checkpoint": ["rev", "replayCutoff"],
   "Team": [
     "rev",
     "c1",
@@ -73,6 +75,7 @@ export const nativeFields:Record<string,NativeKey[]>={
   ],
   "Profile": [
     "rev",
+    "c3",
     "c1",
     "c2",
     "template",
@@ -146,6 +149,7 @@ export const nativeFields:Record<string,NativeKey[]>={
   ],
   "Membership Request": [
     "rev",
+    "profile",
     "login",
     "memberName",
     "status",
@@ -153,6 +157,7 @@ export const nativeFields:Record<string,NativeKey[]>={
   ],
   "Team Member": [
     "rev",
+    "profile",
     "position",
     "memberId",
     "memberName",

@@ -1,3 +1,7 @@
+# Update 0.10.15 — ARERR 12074
+
+The historical 0.10.5 specification below is retained for context, not deployment guidance. All 20 deployed definitions now use one key per side. Twelve current-revision relationships use Native Revision (536871000) alone. See RELEASE-0.10.15.md and association-plan.json for the authoritative current mapping. Do not configure composite IS record associations.
+
 # Helix Standup – native associations och applikationsägd komponent
 
 ## Status i 0.10.5

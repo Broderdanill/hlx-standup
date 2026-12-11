@@ -1,6 +1,6 @@
-# Helix Standup 0.10.7 — Dual SDK, single smart application
+# Helix Standup 0.10.15 — Dual SDK, single smart application
 
-Based on 0.10.6 and measured original HTML/CSS. Secondary navigation and team settings refined; optional native Team Avatar field added. `com.hlx.standup` is the only built bundle (Maven com.hlx:standup). Angular code is in `app/src`, definitions in `app/definitions`. Old library `com.hlx.standup.lib` is not built or required by the new package. Read `26.2.01/docs/SMART-APPLICATION.md` and `docs/RELEASE-0.10.7.md` within each SDK before upgrading. Existing record GUIDs, field IDs and view GUIDs are retained. RLS and native association definitions remain outstanding; do not use confidential production data.
+Based on 0.10.14. Corrects ARERR 12074 by using one key per side in all 20 associations, with 12 using Native Revision alone. Preserves AspectJ Java 17 compiler compatibility, SDK-specific REST namespaces and existing weaving configuration. Retains the integrated Administrator-only Java engine test UI, native security-label acceptance record, and read-only server membership diagnostic. Normal Event engine and existing records are unchanged. Production RLS, ordinary server command cutover and archive activation remain outstanding. Sandbox only: do not use confidential production data. Read `26.2.01/docs/RELEASE-0.10.15.md` before upgrading.
 
 Install using the included source installer (save ZIP and script in Downloads); preserves .git, releases, old source files and builds. Back up existing data and customized views before deployment.
 
@@ -15,7 +15,7 @@ Java 17, Maven (3.9.8 recommended), Node 22.23.2, Yarn 1.22.22. Default SDK path
 )
 ```
 
-Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK repository. AspectJ plugin 1.16.1 pinned in both, Jest DOM 6.9.1 pinned in 26.2.01 only. No bundled lockfile or guaranteed frozen resolution. SDK version must match target server.
+Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK repository. AspectJ plugin 1.16.1 and build-only aspectjtools 1.9.22.1 with Java 17 source/target/compliance pinned in both, Jest DOM 6.9.1 pinned in 26.2.01 only. No bundled lockfile or guaranteed frozen resolution. SDK version must match target server.
 
 ## Build and deployment
 
@@ -24,7 +24,7 @@ Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK reposito
 ( cd /mnt/storage_disk/projects/git/hlx-standup/26.3.01 || exit 1; export HELIX_URL=http://ars.sandbox:8008 HELIX_USERNAME=dice; bash deploy.sh --all --upgrade --reactor )
 ```
 
-One ZIP in `release/<SDK>/0.10.7/upgrade/com.hlx.standup-0.10.7.zip`. First install only if the app does not exist: `HS_UPGRADE=0 bash build.sh --all` or `bash deploy.sh --all --first-deploy`. Existing deployments must use upgrade, which omits seed data. Keep old library installed until both new views work and all legacy dependencies are checked. Do not remove the application. No automatic server removal.
+One ZIP in `release/<SDK>/0.10.15/upgrade/com.hlx.standup-0.10.15.zip`. First install only if the app does not exist: `HS_UPGRADE=0 bash build.sh --all` or `bash deploy.sh --all --first-deploy`. Existing deployments must use upgrade, which omits seed data. Keep old library installed until both new views work and all legacy dependencies are checked. Do not remove the application. No automatic server removal.
 
 ## User mapping
 

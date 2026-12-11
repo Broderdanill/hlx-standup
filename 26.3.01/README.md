@@ -1,6 +1,6 @@
-# Helix Standup 0.10.7 — SDK 26.3.01
+# Helix Standup 0.10.15 — SDK 26.3.01
 
-One smart application bundle `com.hlx.standup` with native definitions and UI code. Read the root README and `docs/SMART-APPLICATION.md` before building.
+One smart application bundle `com.hlx.standup` with native definitions and UI code. Read the root README and `docs/SMART-APPLICATION.md` and `docs/RELEASE-0.10.15.md` before building.
 
 ```bash
 bash test.sh --preflight

@@ -1037,7 +1037,17 @@ begin record definition
    definition     :   "confidentialDataDescriptor": null,
    definition     :   "rlsAlgorithm": 0,
    definition     :   "enableLocalization": false,
-   definition     :   "indexDefinitions": [],
+   definition     :   "indexDefinitions": [
+   definition     :     {
+   definition     :       "indexName": "HS_18_01_IX",
+   definition     :       "unique": false,
+   definition     :       "indexFieldIds": [
+   definition     :         536870916,
+   definition     :         1
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     }
+   definition     :   ],
    definition     :   "inheritanceDescriptor": null,
    definition     :   "isSharedInstanceStorage": false,
    definition     :   "isAbstract": false,

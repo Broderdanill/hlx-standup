@@ -1,0 +1,27 @@
+# Helix Standup 0.10.12 — Native security acceptance and integrated server engine pilot
+
+## Scope and limits
+
+- Administrator UI now calls the existing Java command endpoint for a separate synthetic test scope. `Administration > Servermotor – test`. Load state, start, previous/next, end, reload by test ID. A failed/uncertain network response keeps the exact command ID and payload until a definitive reply. A replay receipt must be followed by a fresh GET. No normal meeting is routed to this engine.
+- `RosterAccess` and `MembershipReader` resolve the current native Profile/Team roster on the server, using the authenticated principal, exact revision and count, stable IDs, relation fields and a second parent read. Empty explicit roster denies access; native legacy inheritance works; JSON-only legacy roster fails closed. No elevation and no assumption that client controls provide security. Existing production records still have their old permissions and may be writable via native API: **the membership endpoint is read-only diagnostic, not a production trust boundary**.
+- One new isolated record, `Helix Standup Server Pilot Security`, with a native `Standup Pilot Readers` security label (dynamic group 60020), admin change and label view permissions, no Public field permissions, one unique key index. Public record definition visibility is not a Public row grant. This uses the SDK's permitted-user map on create/update. The definition and serialization are based on the 26.1.01 API and BMC export; actual target server must verify that the dynamic group mapping and empty-list removal work. Only synthetic data may be written here. Existing 25 record definitions, 20 association definitions and existing view definitions unchanged.
+- New `server-access` resource, no normal data writes: membership diagnostic, synthetic label grant, read, revoke, cleanup. Both create/revoke/delete require Administrator on server. Read endpoint uses native caller context; no elevated user or stored tokens.
+- Native archive policy remains inactive. No live Event or existing history deletion. No production RLS or production server-authoritative live cutover in this release. Do not treat as 1.0 or store confidential production data. 
+
+## Build and installation
+
+Use the installer and standard SDK-specific build/deploy commands from root README. Back up the app, data and customized views; use upgrade (not first deploy). Both SDKs are source targets. Java 17. The source checks include the new Java class names and security-label definition in the SDK deployment ZIP. Do not use archive staging until production RLS and report coverage have been proven.
+
+## Acceptance on Helix sandbox
+
+1. Run existing `python3 tools/test-server-pilot.py --confirm-sandbox --user NORMAL_TEST_LOGIN`. This verifies actual transaction, version race, idempotency and rollback with synthetic test records. It leaves successful meeting pilot records.
+2. In Administration, open Servermotor – test. Load the generated test ID, start, move speakers, end. Reopen with the same test ID. Test recovery from a disconnected response; a repeated command must use the same command ID. Check both theme modes. Browser uses the host Angular HttpClient and same-origin `/api/com.hlx.standup/server-pilot` route, not a new token. Verify actual session authentication and runtime JIT in target SDK.
+3. Run `python3 tools/test-rls-pilot.py --confirm-sandbox --member TEST_MEMBER --outsider TEST_OUTSIDER`. Use three distinct accounts with ordinary test users, not admins. It grants one user read permission for a synthetic record, checks native record GET and data page as well as custom REST, uses a successful administrator native-write control and attempts a harmless denied field write, revokes the label while keeping the record, confirms access disappears, and cleans up the synthetic row. If any step fails, stop and inspect security label mapping in Record Designer; **do not deploy any new production RLS or relax the probe's permissions to get a green result**. A 500 is a failure, not proof of denial. The script does not use or mutate any real team data. Optional `--profile PROFILE_KEY` adds read-only comparison where member belongs and outsider does not, requires a native roster.
+
+## Remaining production work
+
+Native ACL propagation/revocation for all normal records and archived records, protection of authoritative roster from direct API writes, server command integration with real meetings, projection/archival migration, atomic team and membership updates, real-server concurrency/rollback and load tests. Do not enable archive deletion or disable existing event engine until these pass. The pilot stores complete typed snapshots per command; it is not the final high-volume storage model. No automatic data deletion other than explicit synthetic probe cleanup. The browser does not call the membership diagnostic to gate ordinary UI; ordinary client still uses existing checks. 
+
+## Reference
+
+BMC docs: Creating or modifying security labels in record definitions to define hierarchy; Providing access to record instances by defining security labels. SDK 26.1.01 RecordInstance API exposes permittedUsersBySecurityLabels, permittedGroupsBySecurityLabels and permittedRolesBySecurityLabels. The requested SDKs 26.2.01/26.3.01 still require actual compilation, import and acceptance tests. No BMC SDK or reference package redistributed.

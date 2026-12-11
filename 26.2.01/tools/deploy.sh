@@ -7,6 +7,7 @@ kinds=(app)
 if [[ "$mode" == --first-deploy ]];then export HS_UPGRADE=0;elif [[ "$mode" == --upgrade ]];then export HS_UPGRADE=1; reactor=yes; [[ "$built" != yes ]] || fail 'Upgrade requires a fresh reactor build; omit --built';fi
 RELEASE_DIR="$ROOT/release/$SDK_TARGET/$VERSION/$([[ "$HS_UPGRADE" == 1 ]] && echo upgrade || echo first-deploy)"
 preflight
+python3 "$ROOT/tools/check-associations.py" || fail 'Association preflight failed; no deploy performed'
 unset HELIX_PASSWORD
 if [[ "$built" != yes ]];then bash "$ROOT/tools/build.sh" "$selection" || fail 'Build failed; no deploy performed';fi
 # All-package deployments must pass full offline tests after the local SDK build.

@@ -1,0 +1,590 @@
+[
+  {
+    "record": "Helix Standup Event",
+    "index": "HS_01_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536870915,
+        "name": "Category"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Event",
+    "index": "HS_01_02_IX",
+    "fields": [
+      {
+        "id": 536870915,
+        "name": "Category"
+      },
+      {
+        "id": 2,
+        "name": "Created By"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Help",
+    "index": "HS_02_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Help",
+    "index": "HS_02_02_IX",
+    "fields": [
+      {
+        "id": 536871019,
+        "name": "Meeting ID"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 536871040,
+        "name": "Position"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting",
+    "index": "HS_03_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting",
+    "index": "HS_03_02_IX",
+    "fields": [
+      {
+        "id": 536871017,
+        "name": "Profile ID"
+      },
+      {
+        "id": 536871044,
+        "name": "Meeting Status"
+      },
+      {
+        "id": 536871047,
+        "name": "End Time"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting",
+    "index": "HS_03_03_IX",
+    "fields": [
+      {
+        "id": 536871016,
+        "name": "Team ID"
+      },
+      {
+        "id": 536871044,
+        "name": "Meeting Status"
+      },
+      {
+        "id": 536871047,
+        "name": "End Time"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting Inactive Member",
+    "index": "HS_04_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting Participant",
+    "index": "HS_05_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting Participant Result",
+    "index": "HS_06_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting Participant Result",
+    "index": "HS_06_02_IX",
+    "fields": [
+      {
+        "id": 536871019,
+        "name": "Meeting ID"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 536871040,
+        "name": "Position"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting Question",
+    "index": "HS_07_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting Reorder Item",
+    "index": "HS_08_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Membership Request",
+    "index": "HS_09_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536870915,
+        "name": "Category"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Membership Request",
+    "index": "HS_09_02_IX",
+    "fields": [
+      {
+        "id": 536870915,
+        "name": "Category"
+      },
+      {
+        "id": 2,
+        "name": "Created By"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Personal Selection",
+    "index": "HS_10_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Profile",
+    "index": "HS_11_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Profile",
+    "index": "HS_11_02_IX",
+    "fields": [
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Profile Inactive Member",
+    "index": "HS_12_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Profile Question",
+    "index": "HS_13_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Team",
+    "index": "HS_14_01_IX",
+    "fields": [
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Team Member",
+    "index": "HS_15_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Template",
+    "index": "HS_16_01_IX",
+    "fields": [
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Template Question",
+    "index": "HS_17_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Text",
+    "index": "HS_18_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Text Value",
+    "index": "HS_19_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871000,
+        "name": "Native Revision"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup User Profile",
+    "index": "HS_20_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536870915,
+        "name": "Category"
+      },
+      {
+        "id": 1,
+        "name": "Display ID"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Meeting",
+    "index": "HS_21_01_IX",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "unique": false
+  },
+  {
+    "record": "Helix Standup Replay Checkpoint",
+    "index": "HS_REPLAY_SCOPE",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      }
+    ],
+    "reason": "Read checkpoint by profile",
+    "unique": true
+  },
+  {
+    "record": "Helix Standup Server Pilot State",
+    "index": "HS_PILOT_1_1",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536870918,
+        "name": "Version"
+      }
+    ],
+    "unique": true,
+    "reason": "Pilot database uniqueness / revision lookup"
+  },
+  {
+    "record": "Helix Standup Server Pilot State",
+    "index": "HS_PILOT_1_2",
+    "fields": [
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "unique": true,
+    "reason": "Pilot database uniqueness / revision lookup"
+  },
+  {
+    "record": "Helix Standup Server Pilot Speaker",
+    "index": "HS_PILOT_2_1",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871040,
+        "name": "Position"
+      }
+    ],
+    "unique": true,
+    "reason": "Pilot database uniqueness / revision lookup"
+  },
+  {
+    "record": "Helix Standup Server Pilot Topic",
+    "index": "HS_PILOT_3_1",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871040,
+        "name": "Position"
+      }
+    ],
+    "unique": true,
+    "reason": "Pilot database uniqueness / revision lookup"
+  },
+  {
+    "record": "Helix Standup Server Pilot Question",
+    "index": "HS_PILOT_4_1",
+    "fields": [
+      {
+        "id": 536870916,
+        "name": "Scope Key"
+      },
+      {
+        "id": 536871040,
+        "name": "Position"
+      }
+    ],
+    "unique": true,
+    "reason": "Pilot database uniqueness / revision lookup"
+  },
+  {
+    "record": "Helix Standup Server Pilot Security",
+    "index": "HS_PILOT_SEC_KEY",
+    "unique": true,
+    "fields": [
+      {
+        "id": 536870913,
+        "name": "Key"
+      }
+    ],
+    "reason": "Unique isolated security probe identifier"
+  }
+]

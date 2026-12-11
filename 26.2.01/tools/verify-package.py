@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from zipfile import ZipFile
-import sys, io, os
+import sys, io, os, re, json
 p=Path(sys.argv[1]);kind=sys.argv[2];version=sys.argv[3]
 assert kind=='app','Only the smart application is supported'
 expected='com.hlx.standup'
@@ -15,10 +15,18 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
   assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
+  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess')), 'Server pilot classes missing'
+  # Validate the actual REST annotation/class references in compiled resources.
+  # Do not silently package a legacy javax resource in a Jakarta runtime.
+  sdk=(Path(__file__).resolve().parents[1]/'config/sdk-target.txt').read_text().strip()
+  expected_ns={'26.2.01':b'javax/ws/rs/','26.3.01':b'jakarta/ws/rs/'}[sdk]
+  wrong_ns=b'jakarta/ws/rs/' if sdk=='26.2.01' else b'javax/ws/rs/'
+  for resource in ('PilotResource','AccessResource'):
+   data=j.read('com/hlx/standup/server/'+resource+'.class')
+   assert expected_ns+b'Path' in data and expected_ns+b'core/SecurityContext' in data and wrong_ns not in data, ('Wrong REST API namespace',sdk,resource)
   assert any(n.endswith('.js') for n in j.namelist()+names),'No application JavaScript in package'
   meta=[(a,n) for a in (j,z) for n in a.namelist() if n.rsplit('/',1)[-1]=='com-hlx-standup.json']
   assert meta,'Application frontend manifest absent from package'
-  import json
   assert any('com-hlx-standup-app-meeting' in json.dumps(json.loads(a.read(n)).get('viewComponents',[])) for a,n in meta),'Application component missing in frontend manifest'
  if kind=='app':
   root=Path(__file__).resolve().parents[1]/'app/definitions'
@@ -32,5 +40,21 @@ with ZipFile(p) as z:
    if not f.is_file() or (upgrade and str(f.relative_to(root)) in seed):continue
    rel=str(f.relative_to(root)); matches=[n for n in names if n==rel or n.endswith('/'+rel)]
    assert len(matches)==1,('Ambiguous definition path',rel)
-   # SDK may serialize or reformat definitions; content integrity is checked on source and staging, not byte equality of native exports.
+   if f.suffix=='.def' and f.parent.name=='association':
+    def assoc(text):
+     d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))
+     assert len(d.get('nodeAKeys',[]))==len(d.get('nodeBKeys',[]))==1, ('ARERR 12074: expected one key per side',d.get('name'))
+     return tuple(d.get(k) for k in ('name','nodeAId','nodeBId','nodeAKeys','nodeBKeys','cardinality','shouldCascadeDelete','enforceReferentialIntegrity','scope','isEnabled'))
+    assert assoc(f.read_text()) == assoc(z.read(matches[0]).decode()), ('Association changed in SDK archive',rel)
+   # The SDK can rewrite metadata and index names. Verify semantic index definitions.
+   if f.suffix=='.def' and f.parent.name=='record':
+    def index_signatures(text):
+     d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))
+     return {(tuple(x['indexFieldIds']),bool(x['unique']),bool(x.get('ignoreBlankValues',False))) for x in d.get('indexDefinitions',[])}
+    assert index_signatures(f.read_text()) <= index_signatures(z.read(matches[0]).decode()), ('Native indexes missing from SDK archive',rel)
+    if f.stem=='Helix Standup Server Pilot Security':
+     def security(text):
+      d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))
+      return (d.get('securityLabels'), {x['id']: {(p['ownerId']['value'],p['ownerId']['type'],p['type']) for p in x.get('permissions',[])} for x in d['fieldDefinitions']})
+     assert security(f.read_text())==security(z.read(matches[0]).decode()), 'Native RLS probe permissions changed in SDK archive' 
 print('[HS] Package identity and content PASS:',p)
