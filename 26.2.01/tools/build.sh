@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || exit 1
 case "${1:---all}" in --all|--app) kinds=(app);; *) fail 'Usage: build.sh [--all|--app] (single smart application)';; esac
+[[ "$HS_RLS_MODE" != strict || "$HS_UPGRADE" == 1 ]] || fail "Strict RLS is upgrade-only; no seeds"
 preflight
 python3 "$ROOT/tools/check-associations.py" || fail 'Association preflight failed'
 mkdir -p "$RELEASE_DIR" || exit 1
@@ -55,6 +56,7 @@ for kind in "${kinds[@]}"; do
    find "$dest/db/record" -type f \( -name '*.data' -o -name '*.options' \) -delete || fail 'Could not omit demo seed files'
    info 'Upgrade package: seed files omitted'
   fi
+  if [[ "$HS_RLS_MODE" == strict ]];then python3 "$ROOT/tools/stage-rls.py" "$dest/db" || fail "Strict RLS staging failed";fi
 
  (cd "$p" && "${MAVEN[@]}" -B clean install) || fail "$kind Maven build failed"
  node "$ROOT/tools/check-angular-template.mjs" "$web" || fail 'Angular template syntax check failed; no release produced'

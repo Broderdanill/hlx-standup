@@ -33,11 +33,22 @@ public final class PilotStore {
         return queryName(PREFIX+kind,qualification,size,offset,sort,asc);
     }
     List<RecordInstance> queryName(String name,String qualification,int size,int offset,int sort,boolean asc){
-        Map<String,QueryPredicate> predicates=new HashMap<>();
-        predicates.put(RecordService.RECORD_DEFINITION_QUERY_PARAMETER_NAME,new QueryPredicate(RecordService.RECORD_DEFINITION_QUERY_PARAMETER_NAME,name));
-        predicates.put(RecordService.QUERY_EXPRESSION,new QueryPredicate(RecordService.QUERY_EXPRESSION,qualification));
-        DataPageQueryParameters p=new DataPageQueryParameters(size,offset,List.of(Integer.toString(ID)),List.of(new SortByValue(Integer.toString(sort),asc)),predicates);
-        DataPage page=records.getRecordInstancesDataPage(p,List.of());
+        // Use the record-specific DataPage interface from BMC's AccessRecordInstances example.
+        // Numeric field IDs are valid for this query type; preserve server-side sort and pagination.
+        DataPage page;
+        try {
+            Map<String,List<String>> params=new HashMap<>();
+            params.put("dataPageType",List.of("com.bmc.arsys.rx.application.record.datapage.RecordInstanceDataPageQuery"));
+            params.put("recorddefinition",List.of(name));
+            params.put("queryExpression",List.of(qualification));
+            params.put("pageSize",List.of(Integer.toString(size)));
+            params.put("startIndex",List.of(Integer.toString(offset)));
+            params.put("propertySelection",List.of(Integer.toString(ID)));
+            params.put("sortBy",List.of((asc?"":"-")+sort));
+            page=records.getRecordInstancesByIdDataPage(new DataPageQueryParameters(params));
+        } catch (IndexOutOfBoundsException e) {
+            throw new IllegalStateException("HS_QUERY_DATAPAGE: invalid native query parameter indexing",e);
+        }
         if(page==null||page.getData()==null||page.getData().size()>size)throw new IllegalStateException("Invalid native page");
         List<RecordInstance> out=new ArrayList<>();Set<String> ids=new HashSet<>();
         for(Object raw:page.getData()){String id=id(raw);if(id==null||id.isBlank()||!ids.add(id))throw new IllegalStateException("Missing or repeated native ID");RecordInstance row=records.getRecordInstance(name,id);if(row==null||!id.equals(row.getId())||!name.equals(row.getRecordDefinitionName()))throw new IllegalStateException("Invalid native record");out.add(row);}
@@ -62,7 +73,7 @@ public final class PilotStore {
         List<Topic> topics=new ArrayList<>();for(RecordInstance r:children("Topic",revision,integer(header,C2),1000))topics.add(new Topic(field(r,TOPIC),field(r,KIND),field(r,TEXT),field(r,SID),field(r,SPEAKER),field(r,PEOPLE),flag(r,DONE),flag(r,QUICK),flag(r,INLINE)));
         List<String> questions=new ArrayList<>();for(RecordInstance r:children("Question",revision,integer(header,C3),15))questions.add(field(r,QUESTION));
         Long started=millis(header,START),ended=millis(header,END);if(started==null||started<=0||!field(header,STATUS).equals(ended==null?"Open":"Ended")||speakers.isEmpty()||questions.isEmpty())throw new IllegalStateException("Invalid meeting state");
-        return new State(scope,integer(header,VERSION),revision,key(field(header,MEETING)),field(header,TITLE),field(header,LEADER),started,ended,millis(header,READY),millis(header,SINCE),flag(header,PAUSED),flag(header,REORDER),speakers,topics,questions);
+        return checked(new State(scope,integer(header,VERSION),revision,key(field(header,MEETING)),field(header,TITLE),field(header,LEADER),started,ended,millis(header,READY),millis(header,SINCE),flag(header,PAUSED),flag(header,REORDER),speakers,topics,questions));
     }
     private RecordInstance row(String kind,String key,String scope,String rev,int version){RecordInstance r=records.buildRecordInstance(PREFIX+kind);put(r,KEY,key,NAME,kind,CAT,"SERVER_PILOT",SCOPE,scope,REV,rev,VERSION,version,ENABLED,"Y",8,"Isolated server pilot");return r;}
     static void put(RecordInstance r,Object... fields){for(int i=0;i<fields.length;i+=2){Object v=fields[i+1];r.setFieldValue((int)fields[i],v==null?"":v instanceof Boolean b?b?"1":"0":String.valueOf(v));}}

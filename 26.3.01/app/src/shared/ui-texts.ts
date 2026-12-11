@@ -579,7 +579,15 @@ export const UI_TEXTS: {key:string;label:string}[] = [
   {"key": "sv:Skapa standup eller frågemall", "label": "Skapa standup eller frågemall"},
   {"key": "en:Create standup or question template", "label": "Create standup or question template"},
   {"key": "sv:Medlemslistan gäller endast det valda mötet.", "label": "Medlemslistan gäller endast det valda mötet."},
-  {"key": "en:The roster applies only to the selected meeting.", "label": "The roster applies only to the selected meeting."}
+  {"key": "en:The roster applies only to the selected meeting.", "label": "The roster applies only to the selected meeting."},
+  {"key": "sv:Tillbaka till inställningar", "label": "Tillbaka till inställningar"},
+  {"key": "en:Back to settings", "label": "Back to settings"},
+  {"key": "sv:Administrera frågor", "label": "Administrera frågor"},
+  {"key": "en:Manage questions", "label": "Manage questions"},
+  {"key": "sv:Skapa frågemall", "label": "Skapa frågemall"},
+  {"key": "en:Create question template", "label": "Create question template"},
+  {"key": "sv:Skapa möte", "label": "Skapa möte"},
+  {"key": "en:Create meeting", "label": "Create meeting"}
 ];
 /** Constant-time lookup when reading stored overrides. */
 export const UI_TEXT_KEYS: ReadonlySet<string> = new Set(UI_TEXTS.map(x=>x.key));

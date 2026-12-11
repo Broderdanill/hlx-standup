@@ -39,6 +39,15 @@ public class MeetingMachineTest {
         State resolved=go(end,"resolve","resolve",Map.of("id","h","done",true),23000);check(resolved.topics().stream().anyMatch(t->t.id().equals("h")&&t.done()),"resolve after end");
         State restart=go(resolved,"restart","start",Map.of("name","Another","members",List.of(member("A","a")),"questions",List.of("Today?"),"reorder",false),24000);check(restart.meeting().equals("restart")&&restart.version()==resolved.version()+1,"restart");
         reject(()->go(restart,"backwards","next",Map.of(),23000),Conflict.class);
+        reject(()->go(s,"unknown","next",Map.of("actor","forged"),2000),Rejected.class);
+        reject(()->go(s,"unknownMember","add",Map.of("member",Map.of("id","X","name","X","status","active")),2000),Rejected.class);
+        reject(()->go(end,"clock","start",Map.of("name","Again","members",List.of(member("A","a")),"questions",List.of("Q"),"reorder",true),21000),Conflict.class);
+        State done=go(go(go(s,"one","next",Map.of(),2000),"two","next",Map.of(),3000),"three","next",Map.of(),4000);
+        check(done.readyAt()==4000&&done.activeSince()==null,"round ready");
+        reject(()->go(done,"late","add",Map.of("member",member("D","")),3500),Conflict.class);
+        State reopened=go(done,"late2","add",Map.of("member",member("D","")),5000);check(reopened.readyAt()==null&&reopened.activeSince()==5000,"round reopened");
+        State corrupt=new State(s.scope(),s.version(),s.revision(),s.meeting(),s.name(),s.leader(),s.started(),null,null,null,false,true,s.speakers(),s.topics(),s.questions());
+        reject(()->checked(corrupt),IllegalStateException.class);
         System.out.println("PASS Java authoritative pilot: "+checks+" checks");
     }
 }

@@ -20,12 +20,13 @@ import static com.hlx.standup.server.MeetingMachine.*;
 @Produces(MediaType.APPLICATION_JSON)
 public class PilotResource implements RestfulResource {
     private static String requireAdmin(SecurityContext ctx){
-        if(!ServiceLocator.getUserService().isCurrentUserAdmin()||ctx==null||ctx.getUserPrincipal()==null)throw new WebApplicationException(403);
+        AccessResource.admin();
+        if(ctx==null||ctx.getUserPrincipal()==null)throw new WebApplicationException(403);
         String actor=ctx.getUserPrincipal().getName();if(actor==null||actor.isBlank()||actor.length()>150)throw new WebApplicationException(403);return actor;
     }
     @GET @Path("/{scope}") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)
     public Map<String,Object> get(@Context SecurityContext context,@PathParam("scope") String scope){
-        requireAdmin(context);try{MeetingMachine.scope(scope);}catch(Rejected e){throw new WebApplicationException(400);}
+        AccessResource.admin();try{MeetingMachine.scope(scope);}catch(Rejected e){throw new WebApplicationException(400);}
         PilotStore store=new PilotStore();State s=store.read(store.latest(scope));return s==null?Map.of("version",0):Map.of("version",s.version(),"state",s);
     }
     @POST @Path("/{scope}/command") @Consumes(MediaType.APPLICATION_JSON)
@@ -66,7 +67,7 @@ public class PilotResource implements RestfulResource {
     /** Read-only metadata inspection; not an effective-permissions or RLS proof. */
     @GET @Path("/security-audit") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)
     public Map<String,Object> securityAudit(@Context SecurityContext context) {
-        requireAdmin(context);var records=ServiceLocator.getRecordService();List<Map<String,Object>> result=new ArrayList<>();
+        AccessResource.admin();var records=ServiceLocator.getRecordService();List<Map<String,Object>> result=new ArrayList<>();
         for(String name:records.getRecordDefinitionNames()){
             if(!name.startsWith("com.hlx.standup:Helix Standup "))continue;
             var def=records.getRecordDefinition(name);if(def==null)throw new IllegalStateException("Missing definition");

@@ -70,3 +70,6 @@ Thumbs.db
 **/release/**/.checksums-*
 **/release/**/.com.hlx.standup*
 .hs-install-*
+
+# Reviewed ACL inventories are private
+standup-rls-plan*.json

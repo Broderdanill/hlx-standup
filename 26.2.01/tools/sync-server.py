@@ -7,7 +7,7 @@ root=Path(__file__).resolve().parents[1];sdk=Path(sys.argv[1]).resolve();java=sd
 activators=[p for p in java.rglob('*.java') if p.name=='MyApplication.java' and re.search(r'class\s+MyApplication\s+extends\s+RxBundle\b',p.read_text())]
 if len(activators)!=1:raise SystemExit('Expected one official SDK MyApplication activator')
 a=activators[0];s=a.read_text()
-for resource in ('PilotResource','AccessResource'):
+for resource in ('PilotResource','AccessResource','RlsResource'):
     line='registerRestfulResource(new com.hlx.standup.server.'+resource+'());'
     if line not in s:
         m=list(re.finditer(r'protected\s+void\s+register\s*\(\s*\)\s*\{',s))
@@ -16,7 +16,7 @@ for resource in ('PilotResource','AccessResource'):
     if s.count(line)!=1:raise SystemExit('Duplicate resource registration: '+resource)
 # Validate the source namespace before touching the generated Java files.
 expected={'26.2.01':'javax','26.3.01':'jakarta'}[(root/'config/sdk-target.txt').read_text().strip()]
-for name in ('PilotResource','AccessResource'):
+for name in ('PilotResource','AccessResource','RlsResource'):
     source=(src/(name+'.java')).read_text()
     imports=re.findall(r'^import (javax|jakarta)\.ws\.rs\.',source,re.M)
     if imports!=[expected,expected]:raise SystemExit('Wrong REST API namespace in '+name+' for this SDK: '+str(imports))

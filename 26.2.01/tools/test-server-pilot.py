@@ -53,7 +53,27 @@ try:
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex: replies=list(ex.map(lambda c:request(path+'/command',admin,c),commands))
  assert_(sum(200<=code<300 for code,_ in replies)==1,'Exactly one simultaneous command accepted')
  code,b=request(path,admin);assert_(code==200 and obj(b)['version']==2,'No duplicate version after race')
- code,b=request(path+'/command',admin,command('end',2));assert_(200<=code<300 and obj(b)['state']['ended'] is not None,'End persisted')
+ # Exercise actual persisted snapshots, including paused time, roster, topic and restart.
+ def step(t,ver,payload=None):
+  code,b=request(path+'/command',admin,command(t,ver,payload));assert_(200<=code<300 and obj(b)['version']==ver+1,'Server command: '+t)
+  state=obj(b)['state'];code,b=request(path,admin);assert_(code==200 and obj(b)['state']==state,'Readback: '+t);return state
+ stale=command('next',1);code,_=request(path+'/command',admin,stale);assert_(code==409,'Stale version rejected')
+ code,_=request(path+'/command',admin,command('next',2,{'actor':'forged'}));assert_(code==400,'Unexpected actor field rejected')
+ paused=step('pause',2);assert_(paused['paused'] and paused['activeSince'] is None,'Timer paused')
+ resumed=step('resume',3);assert_(not resumed['paused'] and resumed['activeSince'] is not None and resumed['speakers']==paused['speakers'],'Pause excluded from committed time')
+ added=step('add',4,{'member':{'id':'guest','name':'Synthetic guest'}});assert_(len(added['speakers'])==3,'Late guest stored')
+ absent=step('absent',5,{'id':'guest'});assert_(any(x['id']=='guest' and x['status']=='absent' for x in absent['speakers']),'Absence stored')
+ returned=step('return',6,{'id':'guest'});assert_(any(x['id']=='guest' and x['status']=='waiting' for x in returned['speakers']),'Return stored')
+ # Simultaneous retries of exactly the same ID: one stored revision, every successful reply same receipt.
+ same=command('topic',7,{'kind':'help','speakerId':'two','text':'Synthetic help','quick':True})
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex: replies=list(ex.map(lambda _:request(path+'/command',admin,same),range(2)))
+ assert_(any(200<=c<300 for c,_ in replies),'Same-ID concurrent request committed')
+ code,b=request(path+'/command',admin,same);assert_(200<=code<300 and obj(b)['replayed'] and obj(b)['version']==8,'Same-ID retry returns original receipt')
+ code,b=request(path,admin);assert_(code==200 and obj(b)['version']==8 and len(obj(b)['state']['topics'])==1,'Same-ID race stored one topic/revision')
+ resolved=step('resolve',8,{'id':same['commandId'],'done':True});assert_(resolved['topics'][0]['done'] and not any(x['help'] for x in resolved['speakers']),'Help resolved')
+ ended=step('end',9);assert_(ended['ended'] is not None and ended['activeSince'] is None,'End persisted')
+ restarted=step('start',10,start['payload']);assert_(restarted['meeting']!=ended['meeting'] and not restarted['topics'],'Restart creates clean meeting')
+ step('end',11)
  rollback_scope='PILOT-rollback-'+uuid.uuid4().hex;rp='/api/com.hlx.standup/server-pilot/'+rollback_scope
  code,b=request(rp+'/rollback-probe',admin,{});assert_(code==409 and obj(b).get('rollbackProbe') is True,'Rollback probe reached explicit failure after write')
  rid=obj(b)['commandId'];code,b=request(rp,admin);assert_(code==200 and obj(b)['version']==0,'Header rolled back')

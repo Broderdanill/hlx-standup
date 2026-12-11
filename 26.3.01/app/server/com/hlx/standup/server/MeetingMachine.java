@@ -29,7 +29,7 @@ public final class MeetingMachine {
     private static boolean bool(Object value){if(!(value instanceof Boolean b))throw new Rejected("Expected boolean");return b;}
     private static List<?> list(Object value,int max){if(!(value instanceof List<?> l)||l.size()>max)throw new Rejected("Invalid list");return l;}
     private static Map<?,?> object(Object value){if(!(value instanceof Map<?,?> m))throw new Rejected("Invalid object");return m;}
-    private static Speaker member(Object value){Map<?,?> m=object(value);return new Speaker(key(m.get("id")),text(m.get("name"),150,true),text(m.get("login"),150,false),"waiting",0,false);}
+    private static Speaker member(Object value){Map<?,?> m=object(value);if(!Set.of("id","name","login").containsAll(m.keySet())||!m.keySet().containsAll(Set.of("id","name")))throw new Rejected("Invalid member fields");return new Speaker(key(m.get("id")),text(m.get("name"),150,true),text(m.get("login"),150,false),"waiting",0,false);}
     private static Speaker status(Speaker s,String status){return new Speaker(s.id(),s.name(),s.login(),status,s.elapsedMs(),s.help());}
     private static int active(List<Speaker> q){for(int i=0;i<q.size();i++)if(q.get(i).status().equals("active"))return i;return -1;}
     private static int speaker(List<Speaker> q,String id){for(int i=0;i<q.size();i++)if(q.get(i).id().equals(id))return i;throw new Rejected("Unknown speaker");}
@@ -44,16 +44,56 @@ public final class MeetingMachine {
         void activate(long now){for(int i=0;i<q.size();i++)if(q.get(i).status().equals("waiting")){q.set(i,status(q.get(i),"active"));ready=null;since=paused?null:now;return;}paused=false;ready=now;since=null;}
         void advance(long now,boolean skip){int i=active(q);if(i<0)throw new Rejected("No active speaker");if(skip&&q.stream().noneMatch(s->s.status().equals("waiting")))throw new Rejected("No waiting speaker");freeze(now);Speaker s=q.get(i);if(skip){q.remove(i);q.add(status(s,"waiting"));}else q.set(i,status(s,"done"));activate(now);}
     }
+    /** Reject unknown fields rather than silently accepting a mismatched client contract. */
+    private static void payloadFields(String type,Map<String,Object> p){
+        if(p==null)throw new Rejected("Missing payload");
+        Set<String> allowed=switch(type){
+            case "start" -> Set.of("name","members","questions","reorder");
+            case "next","skip","previous","pause","resume","end","takeover" -> Set.of();
+            case "absent","return" -> Set.of("id");
+            case "reorder" -> Set.of("ids");
+            case "add" -> Set.of("member");
+            case "transfer" -> Set.of("actor");
+            case "topic" -> Set.of("kind","text","speakerId","people","quick");
+            case "speakerHelp" -> Set.of("speakerId","previousId","previousText","text");
+            case "resolve" -> Set.of("id","done");
+            default -> throw new Rejected("Unknown command");
+        };
+        if(!allowed.containsAll(p.keySet()))throw new Rejected("Unexpected payload field");
+    }
+    /** Validate persisted snapshots before accepting another command. Fail closed on partial/corrupt state. */
+    static State checked(State s){
+        if(s==null)return null;
+        scope(s.scope());key(s.revision());key(s.meeting());text(s.name(),150,true);text(s.leader(),150,true);
+        if(s.version()<1||s.started()<=0||s.speakers().isEmpty()||s.speakers().size()>100||s.questions().isEmpty()||s.questions().size()>15||s.topics().size()>1000)throw new IllegalStateException("Invalid snapshot bounds");
+        Set<String> ids=new HashSet<>(),logins=new HashSet<>(),topicIds=new HashSet<>();int active=0,waiting=0;
+        for(Speaker sp:s.speakers()){
+            if(!ids.add(key(sp.id()))||(!sp.login().isEmpty()&&!logins.add(sp.login()))||!Set.of("active","waiting","done","absent").contains(sp.status())||sp.elapsedMs()<0||sp.elapsedMs()>86_400_000L)throw new IllegalStateException("Invalid speaker snapshot");
+            text(sp.name(),150,true);text(sp.login(),150,false);
+            if(sp.status().equals("active"))active++;if(sp.status().equals("waiting"))waiting++;
+            boolean help=s.topics().stream().anyMatch(t->!t.done()&&sp.id().equals(t.speakerId())&&Set.of("help","blocker").contains(t.kind()));
+            if(help!=sp.help())throw new IllegalStateException("Invalid speaker help projection");
+        }
+        for(Topic t:s.topics()){
+            if(!topicIds.add(key(t.id()))||!Set.of("help","blocker","followup").contains(t.kind())||(!t.speakerId().isEmpty()&&!ids.contains(t.speakerId()))||(t.quick()&&t.speakerId().isEmpty()))throw new IllegalStateException("Invalid topic snapshot");
+            text(t.text(),500,true);text(t.people(),500,false);
+        }
+        for(String q:s.questions())text(q,250,true);
+        if(active>1||s.ended()!=null&&(active!=0||s.paused()||s.activeSince()!=null)||s.ended()==null&&(active==0&&(waiting!=0||s.readyAt()==null||s.paused())||active==1&&s.readyAt()!=null)||((s.activeSince()!=null)!=(active==1&&!s.paused()&&s.ended()==null)))throw new IllegalStateException("Invalid timing snapshot");
+        for(Long time:Arrays.asList(s.activeSince(),s.readyAt(),s.ended()))if(time!=null&&(time<s.started()||s.ended()!=null&&time>s.ended()))throw new IllegalStateException("Invalid snapshot timestamp");
+        return s;
+    }
     /** Every successful command advances the CAS version, including non-control help actions. */
     public static State apply(State prior,String scope,String actor,String commandId,int expected,String type,Map<String,Object> p,long now){
-        scope(scope);key(commandId);text(actor,150,true);if(now<=0)throw new Rejected("Invalid clock");
+        scope(scope);key(commandId);text(actor,150,true);payloadFields(type,p);checked(prior);if(now<=0)throw new Rejected("Invalid clock");
         if((prior==null?0:prior.version())!=expected)throw new Conflict("Stale version; reload");
         if(prior!=null&&!prior.scope().equals(scope))throw new Rejected("Wrong scope");
+        if(prior!=null&&(now<prior.started()||prior.activeSince()!=null&&now<prior.activeSince()||prior.readyAt()!=null&&now<prior.readyAt()||prior.ended()!=null&&now<prior.ended()))throw new Conflict("Server clock moved backwards");
         if(type.equals("start")){
             if(prior!=null&&prior.ended()==null)throw new Conflict("Meeting already open");
             List<Speaker> q=new ArrayList<>();for(Object o:list(p.get("members"),100)){Speaker s=member(o);distinct(q,s);q.add(s);}if(q.isEmpty())throw new Rejected("No speakers");
             List<String> questions=new ArrayList<>();for(Object o:list(p.get("questions"),15))questions.add(text(o,250,true));if(questions.isEmpty())throw new Rejected("No questions");
-            q.set(0,status(q.get(0),"active"));return new State(scope,expected+1,commandId,commandId,text(p.get("name"),150,true),actor,now,null,null,now,false,bool(p.get("reorder")),q,List.of(),questions);
+            q.set(0,status(q.get(0),"active"));return checked(new State(scope,expected+1,commandId,commandId,text(p.get("name"),150,true),actor,now,null,null,now,false,bool(p.get("reorder")),q,List.of(),questions));
         }
         if(prior==null)throw new Rejected("No meeting");
         if(prior.ended()!=null&&!type.equals("resolve"))throw new Rejected("Meeting ended");
@@ -81,6 +121,6 @@ public final class MeetingMachine {
             default -> throw new Rejected("Unknown command");
         }
         flags(q,topics);
-        return new State(scope,expected+1,commandId,prior.meeting(),prior.name(),w.leader,prior.started(),w.ended,w.ready,w.since,w.paused,prior.reorder(),q,topics,prior.questions());
+        return checked(new State(scope,expected+1,commandId,prior.meeting(),prior.name(),w.leader,prior.started(),w.ended,w.ready,w.since,w.paused,prior.reorder(),q,topics,prior.questions()));
     }
 }

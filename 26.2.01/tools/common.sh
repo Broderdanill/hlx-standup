@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source only from child scripts.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
-VERSION=0.10.15
+VERSION=0.10.21
 # This directory is pinned to exactly one SDK. Reject an inherited wrong target.
 SDK_TARGET="$(cat "$ROOT/config/sdk-target.txt")"
 [[ -z "${HS_SDK_TARGET:-}" || "$HS_SDK_TARGET" == "$SDK_TARGET" ]] || {
@@ -19,7 +19,10 @@ export RX_SDK_HOME="${HS_SDK_HOME:-$HOME/bmc/sdk/com.bmc.arsys.rx.sdk-$SDK_TARGE
 MAVEN_REPO="${HS_MAVEN_REPO:-$DEFAULT_MAVEN_REPO}"
 export HS_UPGRADE="${HS_UPGRADE:-1}"
 [[ "$HS_UPGRADE" == 0 || "$HS_UPGRADE" == 1 ]] || { echo "HS_UPGRADE must be 0 or 1" >&2; exit 1; }
-RELEASE_DIR="$ROOT/release/$SDK_TARGET/$VERSION/$([[ "$HS_UPGRADE" == 1 ]] && echo upgrade || echo first-deploy)"
+export HS_RLS_MODE="${HS_RLS_MODE:-legacy}"
+[[ "$HS_RLS_MODE" == legacy || "$HS_RLS_MODE" == strict ]] || { echo 'HS_RLS_MODE must be legacy or strict' >&2; exit 1; }
+RLS_SUFFIX=""; [[ "$HS_RLS_MODE" != strict ]] || RLS_SUFFIX=-strict-rls
+RELEASE_DIR="$ROOT/release/$SDK_TARGET/$VERSION/$([[ "$HS_UPGRADE" == 1 ]] && echo upgrade || echo first-deploy)$RLS_SUFFIX"
 # Keep SDK 26.2.01 isolated from 26.3.01.
 MAVEN=(mvn)
 if [[ "$SDK_TARGET" == 26.2.01 || -n "${HS_MAVEN_REPO:-}" ]]; then
@@ -57,7 +60,7 @@ preflight(){
  info "Deploy target=$HELIX_URL; user=$HELIX_USERNAME"
 }
 # Build trees are generated under a version-specific ignored directory, never copied from previous SDK builds.
-project_path(){ [[ "$1" == app ]] || fail "Only the smart application is built"; printf '%s' "$ROOT/.sdk-build/$SDK_TARGET-$VERSION/smart-app/standup"; }
+project_path(){ [[ "$1" == app ]] || fail "Only the smart application is built"; printf '%s' "$ROOT/.sdk-build/$SDK_TARGET-$VERSION$RLS_SUFFIX/smart-app/standup"; }
 credentials(){
  unset HELIX_PASSWORD
  [[ -t 0 || -r /dev/tty ]] || fail 'Deployment requires a terminal for password prompt'

@@ -1,3 +1,5 @@
+> 0.10.19 adds a strict read-only candidate; see RELEASE-0.10.19.md for actual implemented scope and limitations. The following is the historical target design, not current implementation.
+
 # Helix Standup — RLS implementation specification (not activated in 0.8.4)
 
 **Sandbox release only.** This release adds login-aware members and a directory lookup, not server-side meeting authorization. Do not use real confidential meeting notes or grant broad production access until the server-side design and acceptance tests below are implemented. The current record definitions have empty `securityLabels` arrays and no server command service; client-side checks are not a security boundary.

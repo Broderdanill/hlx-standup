@@ -38,12 +38,14 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     profileKey = '';
     meetings: Meeting[] = [];
     historyId = '';
+    historyFromSettings = false;
     private _tab = 'meeting';
     get tab() { return this._tab; }
     set tab(value: string) {
         if (value === this._tab)
             return;
         if(this._tab==='history' && value!=='history') this.clearHistoryReports();
+        this.historyFromSettings = value === 'history' && this._tab === 'settings';
         this._tab = value;
         this.closeMenu();
         this.resetPageScroll();
@@ -131,6 +133,8 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     showTopic = false;
     showGuest = false;
     showCreate = false;
+    showQuestionAdmin = false;
+    newTemplateName = '';
     showEnd = false;
     showQueueTools = false;
     queueExpanded = false;
@@ -237,12 +241,32 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         const epoch=this.pilotEpoch,scope=this.pilotScope,actor=this.actor;
         this.pilotBusy=true;this.pilotError='';
         try { const r=await firstValueFrom(this.http!.get<unknown>(pilotPath(scope)).pipe(timeout(30000),takeUntil(this.destroyed$)));if(this.pilotEpoch===epoch&&this.actor===actor&&this.isAdministrator)this.pilotState=pilotReply(r,scope); }
-        catch { if(this.pilotEpoch===epoch)this.pilotError=this.tr('Servermotorn kunde inte läsas. Kontrollera deployment och behörigheter.','Unable to read server engine. Check deployment and permissions.'); }
+        catch { if(this.pilotEpoch===epoch){this.pilotState=null;this.pilotError=this.tr('Servermotorn kunde inte läsas. Kontrollera deployment och behörigheter.','Unable to read server engine. Check deployment and permissions.');} }
         finally { if(this.pilotEpoch===epoch){this.pilotBusy=false;this.cdr.markForCheck();} }
     }
-    async pilotCommand(type:string) {
-        if(!this.pilotCanRun||!this.pilotState||this.pilotPending||!['start','next','previous','end'].includes(type))return;
-        const payload=type==='start'?{name:'Synthetic standup',members:[{id:'one',name:'Test 1'},{id:'two',name:'Test 2'},{id:'three',name:'Test 3'}],questions:['Vad har du gjort?','Vad gör du idag?','Behöver du hjälp?'],reorder:true}:{};
+    get pilotCanCommand() { return this.pilotCanRun && !this.pilotPending && !!this.pilotState; }
+    get pilotCanControl() { const s=this.pilotState?.state; return this.pilotCanCommand && !!s && s.ended===null && s.leader===this.actor; }
+    get pilotWaiting() { return (this.pilotState?.state?.speakers||[]).filter(p=>p.status==='waiting'); }
+    async pilotCommand(type:string,id='') {
+        if(!this.pilotCanCommand||!this.pilotState)return;
+        const s=this.pilotState.state; let payload:Record<string,unknown>={};
+        const open=!!s&&s.ended===null;
+        const person=s?.speakers.find(p=>p.id===id);
+        switch(type){
+            case 'start': if(open)return;payload={name:'Synthetic standup',members:[{id:'one',name:'Test 1'},{id:'two',name:'Test 2'},{id:'three',name:'Test 3'}],questions:['Vad har du gjort?','Vad gör du idag?','Behöver du hjälp?'],reorder:true};break;
+            case 'next': if(!this.pilotCanControl||!this.pilotHasActive)return;break;
+            case 'previous': if(!this.pilotCanControl||!this.pilotHasPrevious)return;break;
+            case 'skip': if(!this.pilotCanControl||!this.pilotHasActive||!this.pilotWaiting.length)return;break;
+            case 'pause': if(!this.pilotCanControl||!this.pilotHasActive||s?.paused)return;break;
+            case 'resume': if(!this.pilotCanControl||!s?.paused)return;break;
+            case 'end': if(!this.pilotCanControl)return;break;
+            case 'absent': case 'return': if(!this.pilotCanControl||person?.status!==(type==='absent'?'waiting':'absent'))return;payload={id};break;
+            case 'reorder': if(!this.pilotCanControl||!s?.reorder||this.pilotWaiting.length<2)return;payload={ids:this.pilotWaiting.map(p=>p.id).reverse()};break;
+            case 'add': if(!this.pilotCanControl||!s||s.speakers.length>=100)return;payload={member:{id:this.uid(),name:'Test guest '+(s.speakers.length+1)}};break;
+            case 'topic': if(!open||!person)return;payload={kind:'help',text:'Synthetic help request',speakerId:id,quick:true};break;
+            case 'resolve': {const topic=s?.topics.find(t=>t.id===id);if(!topic)return;payload={id,done:!topic.done};break;}
+            default:return;
+        }
         this.pilotPending={commandId:this.uid(),expectedVersion:this.pilotState.version,type,payload};await this.pilotSend();
     }
     async pilotSend() {
@@ -685,20 +709,21 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         this.polling = true;
         try {
             const [teams, profiles] = await Promise.all([this.page(this.cfg.teamRecord), this.page(this.cfg.profileRecord), this.refreshAdministrator()]);
-            if (g !== this.generation || this.dead || this.tab !== 'home')
+            if (g !== this.generation || this.dead || this.busy || this.tab !== 'home')
                 return;
             this.teams = teams.filter(t => t.enabled === 'Y');
             const keys = new Set(this.teams.map(t => t.key));
             this.profiles = profiles.filter(p => p.enabled === 'Y' && keys.has(p.scope));
             this.connected = true;
             this.lastSync = Date.now();
-            void this.refreshJoins();
-            void this.refreshOverviewStatus();
+            this.resetPollBackoff();
+            await Promise.all([this.refreshJoins(), this.refreshOverviewStatus()]);
         }
         catch (e) {
             if (g === this.generation) {
                 this.connected = false;
                 this.lastSync = Date.now();
+                this.schedulePollRetry();
                 this.fail(e);
             }
         }
@@ -742,8 +767,12 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         }
     }
     showHistory() {
-        if (this.busy)
+        if (this.busy || this.teamAvatarBusy)
             return;
+        if (this.draftDirty) {
+            this.showDialog({ title: this.tr('Osparade ändringar', 'Unsaved changes'), message: this.tr('Kasta osparade ändringar?', 'Discard unsaved changes?'), accept: () => { this.draft = null; this.showHistory(); } });
+            return;
+        }
         this.go('history');
         if (this.tab === 'history') {
             this.historyList = true;
@@ -755,6 +784,15 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             return;
         if (await this.send('end'))
             await this.home();
+    }
+    async backFromPage() {
+        if (this.busy || this.starting || this.personalAvatarBusy || this.teamAvatarBusy) return;
+        const p = this.profile;
+        if (this.tab === 'history' && this.historyFromSettings && p && this.canManage(p) && this.actionable) {
+            await this.openProfile(p, true);
+            return;
+        }
+        await this.home();
     }
     async home() {
         if (this.busy || this.starting || this.personalAvatarBusy)
@@ -1007,6 +1045,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         this.busy = true;
         this.avatarError = '';
         this.avatarReadEpoch++;
+        let saved = false;
         try {
             const old = (await this.readAvatars([actor])).get(actor), base = this.personalAvatarBase;
             if (this.dead || this.actor !== actor || this.readLogin() !== actor || this.cfg.eventRecord !== record)
@@ -1022,6 +1061,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             this.personalAvatarBase = verified;
             this.setOwnAvatar(verified);
             this.avatarRefreshAt = 0;
+            saved = true;
         }
         catch (e: any) {
             this.avatarError = this.errorMessage(e);
@@ -1029,6 +1069,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         finally {
             this.busy = false;
             this.personalAvatarBusy = false;
+            if (saved && !this.dead && this.actor === actor && this.popup === 'personal' && this.cfg.eventRecord === record) this.closePopup();
             this.cdr.markForCheck();
         }
     }
@@ -1811,13 +1852,21 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
                 void this.reload();
                 return;
             }
-            if (!this.loading && !this.polling && this.tab === 'home' && Date.now() - this.lastSync >= 15000) {
+            if (this.backgroundPollDue('home')) {
                 void this.refreshHome();
                 return;
             }
-            if (!this.adminView && this.tab !== 'home' && this.tab !== 'new-team' && this.tab !== 'team-stats' && !this.loading && !this.polling && this.profileKey && Date.now() >= this.retryPollAt && (!this.connected || this.live || Date.now() - this.lastSync >= 10000))
+            if (this.backgroundPollDue('profile'))
                 void this.poll();
         }, 2000);
+    }
+    /** Automatic polling only; explicit reads and commands retain their existing semantics. */
+    private backgroundPollDue(mode: 'home' | 'profile', now = Date.now()): boolean {
+        if (this.dead || this.busy || this.loading || this.polling || this.isHidden || this.adminView || globalThis.document?.hidden || now < this.retryPollAt)
+            return false;
+        if (mode === 'home')
+            return this.tab === 'home' && now - this.lastSync >= 15000;
+        return !['home', 'new-team', 'team-stats'].includes(this.tab) && !!this.profileKey && (!this.connected || !!this.live || now - this.lastSync >= 10000);
     }
     private readLogin(): string {
         try {
@@ -2273,7 +2322,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     format(n: number) { return fmt(n); }
     date(n: number | null) { return n ? new Date(n).toLocaleString(this.cfg?.preferredLanguage === 'en' ? 'en-GB' : 'sv-SE') : ''; }
     initials(n: string) { return n.split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase(); }
-    private dataPage(params: IDataPageParams, preferPost = false): Observable<any> {
+    private dataPage(params: IDataPageParams, preferPost = true): Observable<any> {
         const service = this.pages as unknown as {
             get(x: {
                 params: IDataPageParams;
@@ -2317,7 +2366,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     }
     private legacyRecord(name: string) { return [this.cfg.teamRecord, this.cfg.templateRecord, this.cfg.profileRecord, this.cfg.eventRecord, this.cfg.textRecord].includes(name); }
     /** Bounded native paging. Reject repeated IDs or incomplete pages instead of silently reporting partial data. */
-    private async rawPages(name: string, scope = '', max = 500, preferPost = false): Promise<any[]> {
+    private async rawPages(name: string, scope = '', max = 500, preferPost = true): Promise<any[]> {
         if (!name)
             throw Error('Missing record definition mapping');
         const result: any[] = [], seen = new Set<string>(), started = Date.now(), deadline = started + 45000;
@@ -2407,7 +2456,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         return result;
     }
     private categoryRecord(category: string) { return category === 'AVATAR' ? this.nativeRecord('User Profile') : category === 'PREFERENCE' ? this.nativeRecord('Personal Selection') : category === 'JOIN' ? this.nativeRecord('Membership Request') : this.cfg.eventRecord; }
-    private async page(name: string, scope = '', max = 500, preferPost = false): Promise<Row[]> {
+    private async page(name: string, scope = '', max = 500, preferPost = true): Promise<Row[]> {
         const names = [name];
         if (name === this.cfg.eventRecord) {
             if (scope.includes(`'${F.category}' = "JOIN"`))
@@ -2488,7 +2537,10 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     }
     /** Recheck membership before writes and during polling; not server-side RLS. */
     private async teamEnabled(team: Row, manage = false, forceAdmin = true): Promise<boolean> {
+        const generation=this.generation, actor=this.actor, profileKey=this.profileKey;
+        const valid=()=>!this.dead && generation===this.generation && actor===this.actor && profileKey===this.profileKey;
         const fresh=await this.readCurrentRow(this.cfg.teamRecord,team);
+        if(!valid()) return false;
         if(!fresh || fresh.enabled!=='Y') {
             this.teams=this.teams.filter(t=>t.key!==team.key);
             this.profiles=this.profiles.filter(p=>p.scope!==team.key);
@@ -2498,6 +2550,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         const profile=this.profiles.find(p=>p.scope===team.key&&p.key===this.profileKey);
         if(!profile)return false;
         const current=await this.readCurrentRow(this.cfg.profileRecord,profile);
+        if(!valid()) return false;
         if(!current||current.enabled!=='Y'){this.profiles=this.profiles.filter(p=>p.key!==profile.key);return false;}
         if(!this.sameRow(current,profile))this.profiles=this.profiles.map(p=>p.key===current.key?current:p);
         return manage?await this.verifyManage(current,forceAdmin):this.isMember(current);
@@ -2649,12 +2702,13 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     async poll() {
         if (this.polling || this.loading || this.busy || !this.profileKey)
             return;
-        const g = this.generation, k = this.profileKey;
+        const g = this.generation, k = this.profileKey, actor = this.actor;
+        const valid = () => g === this.generation && k === this.profileKey && actor === this.actor && !this.dead && !this.busy;
         this.polling = true;
         try {
             const team = this.team;
             if (team && !await this.teamEnabled(team, ['settings', 'history'].includes(this.tab), false)) {
-                if (g === this.generation && !this.dead && !this.busy) {
+                if (valid()) {
                     this.draft = null;
                     this.clearHistoryReports();
                     this.tab = 'home';
@@ -2668,8 +2722,9 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
                 }
                 return;
             }
+            if (!valid()) return;
             const m = await this.eventList(k);
-            if (g !== this.generation || this.dead || this.busy)
+            if (!valid())
                 return;
             const previous = this.live?.id;
             this.setMeetings(m);
@@ -2692,7 +2747,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             void this.refreshAvatars();
         }
         catch (e) {
-            if (g === this.generation) {
+            if (valid()) {
                 this.connected = false;
                 this.schedulePollRetry();
                 this.fail(e);
@@ -3043,6 +3098,9 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             return;
         this.resetPanels();
         this.showCreate = false;
+        this.showQuestionAdmin = false;
+        this.newTemplateName = '';
+        this.newTemplatePrompts = '';
         this.tab = 'settings';
         this.draftProfile = this.profile ? clone(this.profile) : undefined;
         this.draftTeam = this.team ? clone(this.team) : undefined;
@@ -3252,9 +3310,10 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             await this.createTeam(this.newName);
             return;
         }
-        if (!this.newName.trim() || !this.actionable || (kind !== 'template' && this.draftDirty))
+        const inputName = kind === 'template' ? this.newTemplateName : this.newName;
+        if (!inputName.trim() || !this.actionable || (kind !== 'template' && this.draftDirty))
             return;
-        const name = this.newName.trim().slice(0, 150), key = this.uid();
+        const name = inputName.trim().slice(0, 150), key = this.uid();
         try {
             let record = '', scope = 'GLOBAL', payload: any;
             switch (kind) {
@@ -3277,12 +3336,16 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             if (kind === 'profile' && (!this.team || this.team.key !== scope || !await this.teamEnabled(this.team, true)))
                 throw Error('Team has been removed or access changed');
             await this.saveRow(record, key, name, kind.toUpperCase(), scope, payload);
-            this.newName = '';
             if (kind === 'profile') {
+                this.newName = '';
                 this.profileKey = key;
                 this.draft = null;
+                this.showCreate = false;
+            } else {
+                this.newTemplateName = '';
+                this.newTemplatePrompts = '';
+                this.showQuestionAdmin = false;
             }
-            this.showCreate = false;
         }
         catch (e) {
             this.fail(e);

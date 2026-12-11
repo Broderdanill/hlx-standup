@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from zipfile import ZipFile
-import sys, io, os, re, json
+import sys, io, os, re, json, runpy
+rls=runpy.run_path(str(Path(__file__).with_name("stage-rls.py")))
+mode=os.environ.get("HS_RLS_MODE","legacy")
+assert mode in ("legacy","strict")
 p=Path(sys.argv[1]);kind=sys.argv[2];version=sys.argv[3]
 assert kind=='app','Only the smart application is supported'
 expected='com.hlx.standup'
@@ -15,13 +18,13 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
   assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
-  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess')), 'Server pilot classes missing'
+  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource')), 'Server pilot classes missing'
   # Validate the actual REST annotation/class references in compiled resources.
   # Do not silently package a legacy javax resource in a Jakarta runtime.
   sdk=(Path(__file__).resolve().parents[1]/'config/sdk-target.txt').read_text().strip()
   expected_ns={'26.2.01':b'javax/ws/rs/','26.3.01':b'jakarta/ws/rs/'}[sdk]
   wrong_ns=b'jakarta/ws/rs/' if sdk=='26.2.01' else b'javax/ws/rs/'
-  for resource in ('PilotResource','AccessResource'):
+  for resource in ('PilotResource','AccessResource','RlsResource'):
    data=j.read('com/hlx/standup/server/'+resource+'.class')
    assert expected_ns+b'Path' in data and expected_ns+b'core/SecurityContext' in data and wrong_ns not in data, ('Wrong REST API namespace',sdk,resource)
   assert any(n.endswith('.js') for n in j.namelist()+names),'No application JavaScript in package'
@@ -32,6 +35,7 @@ with ZipFile(p) as z:
   root=Path(__file__).resolve().parents[1]/'app/definitions'
   upgrade=os.environ.get('HS_UPGRADE','1')=='1'
   seed={str(f.relative_to(root)) for f in root.rglob('*') if f.is_file() and f.suffix in ('.data','.options')}
+  assert mode!='strict' or upgrade, 'Strict mode requires seed-free upgrade'
   if upgrade:
    assert not any(n.endswith(s) for n in names for s in seed), 'Upgrade archive contains demo seed files'
   missing=[str(f.relative_to(root)) for f in root.rglob('*') if f.is_file() and (not upgrade or str(f.relative_to(root)) not in seed) and not any(n.endswith(str(f.relative_to(root))) for n in names)]
@@ -52,6 +56,15 @@ with ZipFile(p) as z:
      d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))
      return {(tuple(x['indexFieldIds']),bool(x['unique']),bool(x.get('ignoreBlankValues',False))) for x in d.get('indexDefinitions',[])}
     assert index_signatures(f.read_text()) <= index_signatures(z.read(matches[0]).decode()), ('Native indexes missing from SDK archive',rel)
+    original=rls['parse'](f.read_text()); actual=rls['parse'](z.read(matches[0]).decode())
+    ordinary=f.stem in {rls['PREFIX']+k for k in rls['KINDS']}
+    if ordinary:
+     probe=rls['parse']((f.parent/'Helix Standup Server Pilot Security.def').read_text())
+     target=rls['strict'](original,probe) if mode=='strict' else original
+     def signature(d):
+      def perms(p):return sorted((x['ownerId']['value'],x['ownerId']['type'],x['type']) for x in p)
+      return (d.get('securityLabels'),perms(d.get('permissions',[])),perms(d.get('fullPermissions',[])),d.get('allowNonAdminToDeleteRecordInstances'),{x['id']:(perms(x.get('permissions',[])),perms(x.get('explicitPermissions',[])),x.get('anyUserAllowedToSubmit')) for x in d['fieldDefinitions']})
+     assert signature(target)==signature(actual),('RLS permission mismatch',mode,rel)
     if f.stem=='Helix Standup Server Pilot Security':
      def security(text):
       d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))

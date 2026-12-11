@@ -12,12 +12,15 @@ python3 "$ROOT/tests/test_definitions.py" || exit 1
 python3 "$ROOT/tests/test_upgrade.py" || exit 1
 python3 "$ROOT/tests/test_aspectj_config.py" || exit 1
 python3 "$ROOT/tests/test_archive_stage.py" || exit 1
+python3 "$ROOT/tests/test_rls_stage.py" || exit 1
+python3 "$ROOT/tests/test_auth_diagnostic.py" || exit 1
 python3 "$ROOT/tools/redact-log.py" --self-test || exit 1
 if [[ "$mode" == preflight ]]; then
  echo '[HS] Preflight tests PASS (Python/package/shell checks only; TypeScript tests not run)'
  exit 0
 fi
-TSC="$ROOT/.sdk-build/$(cat "$ROOT/config/sdk-target.txt")-0.10.15/smart-app/standup/bundle/src/main/webapp/node_modules/.bin/tsc"
+RLS_TEST_SUFFIX=""; [[ "${HS_RLS_MODE:-legacy}" != strict ]] || RLS_TEST_SUFFIX=-strict-rls
+TSC="$ROOT/.sdk-build/$(cat "$ROOT/config/sdk-target.txt")-0.10.21${RLS_TEST_SUFFIX}/smart-app/standup/bundle/src/main/webapp/node_modules/.bin/tsc"
 if [[ ! -x "$TSC" ]];then TSC="$(command -v tsc)";fi
 [[ -n "$TSC" && -x "$TSC" ]] || {
  echo '[HS ERROR] TypeScript compiler missing. Run bash build.sh --all first, then bash test.sh.' >&2

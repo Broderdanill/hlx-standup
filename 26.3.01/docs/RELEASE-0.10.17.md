@@ -1,0 +1,3 @@
+# 0.10.17 — Settings and navigation refinement
+
+Based on 0.10.16. Successful verified personal avatar writes close the dialog; failures keep it open. History entered from settings returns to the selected meeting settings; history entered elsewhere retains overview navigation. Dirty settings use the existing discard confirmation. Meeting creation is separate from question-template creation, now in the Questions card. Membership requests are in the roster card, still scoped to the selected meeting. Statistics pages use the same themed outer border, surface, padding and shadow as settings. No server, schema, association, RLS or archive changes. Server pilot remains disabled for normal meetings. Real SDK build/deployment and visual verification required.

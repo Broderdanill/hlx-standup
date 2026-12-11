@@ -5,9 +5,13 @@ for arg in "$@";do case "$arg" in --all|--app) selection="$arg";; --first-deploy
 [[ -n "$mode" ]] || fail 'Choose --first-deploy, --upgrade or --manual'
 kinds=(app)
 if [[ "$mode" == --first-deploy ]];then export HS_UPGRADE=0;elif [[ "$mode" == --upgrade ]];then export HS_UPGRADE=1; reactor=yes; [[ "$built" != yes ]] || fail 'Upgrade requires a fresh reactor build; omit --built';fi
-RELEASE_DIR="$ROOT/release/$SDK_TARGET/$VERSION/$([[ "$HS_UPGRADE" == 1 ]] && echo upgrade || echo first-deploy)"
+RELEASE_DIR="$ROOT/release/$SDK_TARGET/$VERSION/$([[ "$HS_UPGRADE" == 1 ]] && echo upgrade || echo first-deploy)$RLS_SUFFIX"
+[[ "$HS_RLS_MODE" != strict || "$HS_UPGRADE" == 1 ]] || fail "Strict RLS is upgrade-only"
+# Manual build/import only for strict RLS: avoid accidental loss of normal access.
+[[ "$HS_RLS_MODE" != strict || "$mode" == --manual ]] || fail "Strict RLS requires reviewed manual import in sandbox maintenance; use --manual"
 preflight
 python3 "$ROOT/tools/check-associations.py" || fail 'Association preflight failed; no deploy performed'
+[[ "$HS_RLS_MODE" != legacy ]] || info "Legacy permissions: ordinary records are NOT RLS-protected. Never import over strict RLS."
 unset HELIX_PASSWORD
 if [[ "$built" != yes ]];then bash "$ROOT/tools/build.sh" "$selection" || fail 'Build failed; no deploy performed';fi
 # All-package deployments must pass full offline tests after the local SDK build.

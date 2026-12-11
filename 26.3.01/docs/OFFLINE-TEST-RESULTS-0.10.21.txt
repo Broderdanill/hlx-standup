@@ -1,0 +1,348 @@
+[HS] Association single-key preflight PASS (20 definitions)
+test_admin_and_text (__main__.Definitions.test_admin_and_text) ... ok
+test_association_plan_keys (__main__.Definitions.test_association_plan_keys) ... ok
+test_avatar_template_entity_regression (__main__.Definitions.test_avatar_template_entity_regression) ... ok
+test_container (__main__.Definitions.test_container) ... ok
+test_create_team_only_on_home (__main__.Definitions.test_create_team_only_on_home) ... ok
+test_design_preview_and_record_picker (__main__.Definitions.test_design_preview_and_record_picker) ... ok
+test_index_plan (__main__.Definitions.test_index_plan) ... ok
+test_records (__main__.Definitions.test_records) ... ok
+test_regression_86 (__main__.Definitions.test_regression_86) ... ok
+test_relations (__main__.Definitions.test_relations) ... ok
+test_revision_association_seed_equivalence (__main__.Definitions.test_revision_association_seed_equivalence) ... ok
+test_seeds (__main__.Definitions.test_seeds) ... ok
+test_simplified_ui (__main__.Definitions.test_simplified_ui) ... ok
+test_team_avatar (__main__.Definitions.test_team_avatar) ... ok
+test_ui_source_has_no_definition_files (__main__.Definitions.test_ui_source_has_no_definition_files) ... ok
+test_user_mapping_staging (__main__.Definitions.test_user_mapping_staging) ... ok
+test_views (__main__.Definitions.test_views) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.731s
+
+OK
+test_fresh_accepts_seeds (__main__.Upgrade.test_fresh_accepts_seeds) ... ok
+test_fresh_requires_seeds (__main__.Upgrade.test_fresh_requires_seeds) ... ok
+test_frontend_required (__main__.Upgrade.test_frontend_required) ... ok
+test_legacy_dependency_rejected (__main__.Upgrade.test_legacy_dependency_rejected) ... ok
+test_legacy_rejects_strict (__main__.Upgrade.test_legacy_rejects_strict) ... ok
+test_missing_indexes_rejected (__main__.Upgrade.test_missing_indexes_rejected) ... ok
+test_multi_key_association_rejected (__main__.Upgrade.test_multi_key_association_rejected) ... ok
+test_seed_free_upgrade (__main__.Upgrade.test_seed_free_upgrade) ... ok
+test_server_required (__main__.Upgrade.test_server_required) ... ok
+test_strict_package_accepts_only_strict (__main__.Upgrade.test_strict_package_accepts_only_strict) ... ok
+test_strict_rejects_legacy (__main__.Upgrade.test_strict_rejects_legacy) ... ok
+test_upgrade_rejects_seeds (__main__.Upgrade.test_upgrade_rejects_seeds) ... ok
+test_wrong_rest_namespace_rejected (__main__.Upgrade.test_wrong_rest_namespace_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.800s
+
+OK
+[HS] Strict native read-only RLS staged on 21 record definitions; no seed data
+[HS] Strict native read-only RLS staged on 21 record definitions; no seed data
+test_compiler_and_weaving (__main__.AspectJ.test_compiler_and_weaving) ... ok
+test_idempotent (__main__.AspectJ.test_idempotent) ... ok
+test_override (__main__.AspectJ.test_override) ... ok
+test_reject_old_compiler (__main__.AspectJ.test_reject_old_compiler) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.422s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK
+test_acl_explicit_and_inventory (__main__.Rls.test_acl_explicit_and_inventory) ... ok
+test_all_records_and_no_public_field_access (__main__.Rls.test_all_records_and_no_public_field_access) ... ok
+test_distinct_paths (__main__.Rls.test_distinct_paths) ... ok
+test_no_seed_or_unknown_record (__main__.Rls.test_no_seed_or_unknown_record) ... ok
+test_strict_auto_deploy_rejected_before_sdk (__main__.Rls.test_strict_auto_deploy_rejected_before_sdk) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.096s
+
+OK
+[HS] Strict native read-only RLS staged on 21 record definitions; no seed data
+test_guard_structure (__main__.AuthDiagnostic.test_guard_structure) ... ok
+test_query_contract (__main__.AuthDiagnostic.test_query_contract) ... ok
+test_wrapped_denials (__main__.AuthDiagnostic.test_wrapped_denials) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
+[HS] TypeScript compiler: /opt/nvm/versions/node/v22.16.0/bin/tsc
+Version 5.8.3
+PASS start creates active speaker and immutable snapshot
+PASS shuffle keeps roster and no duplicates
+PASS timer warning at 90, red at 120, overtime continues
+PASS pause and resume exclude paused seconds
+PASS next uses server timestamp and resets next speaker
+PASS two stale next commands only advance once
+PASS simultaneous starts converge to one active session
+PASS independent topics both survive same base revision
+PASS duplicate event ID applied once
+PASS reorder cannot move active speaker
+PASS invalid reorder rejected
+PASS skip moves active to end and preserves elapsed
+PASS nonleader command rejected
+PASS leadership transfer changes valid actor
+PASS absent and return maintain roster
+PASS late guest joins waiting queue
+PASS history preserves topics and resolves after end
+PASS new meeting after end
+PASS replay deterministic under different arrival order
+PASS reject invalid profile and question
+PASS timer off still tracks elapsed without visual warning
+PASS record response shapes and server dates
+PASS standup time freezes on last speaker and stays frozen after end and resolve
+PASS early end freezes meeting and active speaker even with waiting participants
+PASS ending while paused does not add paused seconds to speaker
+PASS late guest after ready reopens clock and final next freezes at new time
+PASS clock cannot move backward across control events
+PASS concurrent quick-help clicks are idempotent, explicit topics are retained
+PASS quick follow-up deduplicates and can be resolved and reflagged
+PASS subsecond intervals accumulate before rounding
+PASS early end leaves unfinished speaker uncompleted
+PASS resolution rejects nonboolean and clears derived help
+PASS previous restores earlier speaker and accumulates both speaking intervals
+PASS previous works from ready summary and rejects first speaker and stale or foreign controls
+PASS previous skips absent and preserves previous help text
+PASS validates inactive IDs and bounded jpeg avatar payload
+PASS clear inline help removes flag without adding duplicate topic
+PASS total meeting clock continues on next and previous; individual time preserved
+PASS takeover requires a logged-in participant and matching revision, preserves clock and queue
+39 core tests PASS
+PASS POST-first transport, missing-method compatibility, no error fallback and background polling gates
+PASS native-shaped seed reads and shared team profiles
+PASS start and second client join
+PASS synchronized speaker transition
+PASS concurrent independent topics persisted
+[HS] Meeting action failed { type: 'next', status: 'unknown' }
+PASS duplicate facilitator transition converges
+PASS pause and resume visible on second client
+PASS transfer control
+PASS reload reconstructs persisted state
+PASS history and post-meeting resolution
+PASS custom prompt settings persist; old session snapshot unchanged
+PASS second profile uses same roster and separate event stream
+PASS unchanged polling retains meeting identity
+PASS selected team, profile, roster and timer consistent
+PASS rejects profile from different team
+PASS settings dirty guard and explicit cancel
+PASS switching team in settings refreshes draft
+PASS role remains stable while actions disabled
+PASS ending meeting shows summary in history
+PASS absent participant counts as handled but not as spoken
+PASS completed meeting phase and final progress with absence
+PASS evaluated login and unresolved keyword fails closed
+PASS no identity prevents writes
+PASS server restores selection in fresh client without browser cache
+PASS independent user selections and profile restore
+PASS preference ignores mismatched Created By
+PASS searchable team picker resets when closed
+PASS dedicated create-team form cancel and close
+PASS create team with real user and default profile, duplicate blocked
+PASS newly created team is restored, preferences excluded from meetings
+PASS frozen duration through ready, end, poll and fresh historical client
+PASS custom draft questions survive changing template
+PASS attendance exclusions reset for the next meeting
+PASS runtime login service ignores view property and fails closed on unavailable session
+PASS ngOnInit uses native service instead of stale expression
+PASS single meeting layout and second client
+PASS synchronized quick flags and explicit resolution
+PASS prompt selection local and reset on speaker change
+[HS] Meeting action failed { type: 'speakerHelp', status: 'unknown' }
+PASS detailed help persists, synchronizes, and retains unsaved text offline
+PASS mapped directory lookup, linked login, meeting-only guest and history selection
+PASS summary excludes absent and unfinished, sorts without mutating and freezes total
+PASS keyboard actions gated by input focus, connection and control
+PASS total neutral meeting clock ignores legacy timer and sound settings
+PASS stable avatar hue and validated optional settings
+PASS mismatched server Created By cannot impersonate leader in projection
+PASS full name, cancel removal, active-meeting guard, archived history and second client refresh
+PASS exact directory fallback for creator
+PASS event child cache and periodic verification
+PASS unchanged cache and invalidation on edited server event
+PASS unchanged settings do not rewrite profile
+PASS home membership, inactive default attendance, personal avatar, navigation lock, previous, peer and history
+PASS home list excludes unrelated users; not an RLS test
+PASS separate admin statistics, shared text override and runtime admin-mode guard (not server authorization)
+PASS personal avatar persisted per login, no team or meeting duplication, second client, clear and conflict guard
+PASS normalized User mapping, native POST, field instance arrays/maps and validation
+PASS repeated server pagination fails promptly instead of looping
+[HS] Directory lookup failed { record: 'ARS:User', loginField: 101, nameField: 8, status: 403 }
+PASS direct AR form alias fallback only for missing definition, no fallback on permission error
+PASS 0.8.7 discovery, no nonmember meeting route, duplicate request, decline, reapply, approve, refresh
+PASS 0.10.19 history origin, dirty confirmation, independent question-template input
+PASS 0.8.8 takeover converges, display name, timer preserved, end to home and selectable history
+PASS 0.8.7 system statistics aggregate by stable team key
+[HS] Meeting action failed { type: 'speakerHelp', status: 'unknown' }
+PASS 0.8.8 remote end during reload and pending action returns viewers home; explicit history remains accessible
+PASS 0.8.9 create modal cancellation, preserved tab and query, duplicate validation, successful team creation
+PASS 0.8.9 Administrator edits nonmember team, ordinary denied, nonmember start blocked, revocation checked before save
+PASS 0.8.9 exact current-login User field 104 fallback and denied lookup fails closed
+PASS 0.8.9 settings locked for Administrator while meeting active; logical removal after meeting
+PASS 0.9.0 overview detects active meeting, opens it directly, then clears status
+PASS 0.9.0 team stats aggregate own team only and deny nonmember route
+[HS] Error: Simulated child write failure
+    at migration.records.create (/tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:101:579)
+    at HlxStandupComponent.nativeCreate (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2909:55)
+    at async Promise.all (index 0)
+    at async HlxStandupComponent.saveRow (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2939:17)
+    at async HlxStandupComponent.migrateLegacy (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:1798:17)
+    at async /tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:101:652
+PASS native migration blocks active meetings, preserves server identity and history, clears legacy only after verification, idempotent and admin-gated
+[HS] Error: Simulated help write failure
+    at migration.records.create (/tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:105:160)
+    at HlxStandupComponent.nativeCreate (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2909:55)
+    at async Promise.all (index 0)
+    at async HlxStandupComponent.saveRow (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2939:17)
+    at async HlxStandupComponent.buildMeetingResults (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:1567:21)
+    at async /tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:105:233
+PASS completed meeting result backfill, help and speaking duration, active guard, interrupted child stage, idempotency, authorization
+PASS checkpoint publication: administrator-only UI, incomplete coverage rejected, full audit retained, suffix replay and idempotency
+PASS native/archive reporting: no event reads in preview, date qualification, copy dedup, conflicting/missing archive failure, coverage audit
+[HS] Meeting report write failed Error: Report write fails
+    at auto.records.create (/tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:142:215)
+    at HlxStandupComponent.nativeCreate (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2909:55)
+    at async HlxStandupComponent.saveRow (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2959:13)
+    at async HlxStandupComponent.persistCompletedReport (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:1384:9)
+    at async HlxStandupComponent.send (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:3085:25)
+    at async /tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:142:278
+PASS automatic reporting after end and non-destructive failure path
+PASS 0.10.4 theme validation and menu actions
+PASS native team avatar save and remove
+PASS self-removal including creator, partial get shape, empty roster, reapplication and administrator recovery
+PASS 0.10.2 missing templates, native restore, description, semantic equality and real conflict
+PASS independent meeting membership, grouped overview, scoped join approval and logical meeting removal
+PASS scale native: 500 meetings / 6000 events, cold 161 requests (387 ms mock), warm 61 requests (132 ms mock)
+PASS scale checkpoint: 6000 historical events excluded by server qualification; new complete stream and full maintenance replay correct; missing tail projection included in statistics
+PASS bounded polling retry and reset
+PASS admin pilot UI: exact retry, no stale receipt, identity reset, no Event writes
+PASS expanded synthetic pilot command admission and payloads
+Mocked runtime integration tests PASS
+PASS POST-first transport, missing-method compatibility, no error fallback and background polling gates
+PASS native-shaped seed reads and shared team profiles
+PASS start and second client join
+PASS synchronized speaker transition
+PASS concurrent independent topics persisted
+[HS] Meeting action failed { type: 'next', status: 'unknown' }
+PASS duplicate facilitator transition converges
+PASS pause and resume visible on second client
+PASS transfer control
+PASS reload reconstructs persisted state
+PASS history and post-meeting resolution
+PASS custom prompt settings persist; old session snapshot unchanged
+PASS second profile uses same roster and separate event stream
+PASS unchanged polling retains meeting identity
+PASS selected team, profile, roster and timer consistent
+PASS rejects profile from different team
+PASS settings dirty guard and explicit cancel
+PASS switching team in settings refreshes draft
+PASS role remains stable while actions disabled
+PASS ending meeting shows summary in history
+PASS absent participant counts as handled but not as spoken
+PASS completed meeting phase and final progress with absence
+PASS evaluated login and unresolved keyword fails closed
+PASS no identity prevents writes
+PASS server restores selection in fresh client without browser cache
+PASS independent user selections and profile restore
+PASS preference ignores mismatched Created By
+PASS searchable team picker resets when closed
+PASS dedicated create-team form cancel and close
+PASS create team with real user and default profile, duplicate blocked
+PASS newly created team is restored, preferences excluded from meetings
+PASS frozen duration through ready, end, poll and fresh historical client
+PASS custom draft questions survive changing template
+PASS attendance exclusions reset for the next meeting
+PASS runtime login service ignores view property and fails closed on unavailable session
+PASS ngOnInit uses native service instead of stale expression
+PASS single meeting layout and second client
+PASS synchronized quick flags and explicit resolution
+PASS prompt selection local and reset on speaker change
+[HS] Meeting action failed { type: 'speakerHelp', status: 'unknown' }
+PASS detailed help persists, synchronizes, and retains unsaved text offline
+PASS mapped directory lookup, linked login, meeting-only guest and history selection
+PASS summary excludes absent and unfinished, sorts without mutating and freezes total
+PASS keyboard actions gated by input focus, connection and control
+PASS total neutral meeting clock ignores legacy timer and sound settings
+PASS stable avatar hue and validated optional settings
+PASS mismatched server Created By cannot impersonate leader in projection
+PASS full name, cancel removal, active-meeting guard, archived history and second client refresh
+PASS exact directory fallback for creator
+PASS event child cache and periodic verification
+PASS unchanged cache and invalidation on edited server event
+PASS unchanged settings do not rewrite profile
+PASS home membership, inactive default attendance, personal avatar, navigation lock, previous, peer and history
+PASS home list excludes unrelated users; not an RLS test
+PASS separate admin statistics, shared text override and runtime admin-mode guard (not server authorization)
+PASS personal avatar persisted per login, no team or meeting duplication, second client, clear and conflict guard
+PASS normalized User mapping, native POST, field instance arrays/maps and validation
+PASS repeated server pagination fails promptly instead of looping
+[HS] Directory lookup failed { record: 'ARS:User', loginField: 101, nameField: 8, status: 403 }
+PASS direct AR form alias fallback only for missing definition, no fallback on permission error
+PASS 0.8.7 discovery, no nonmember meeting route, duplicate request, decline, reapply, approve, refresh
+PASS 0.10.19 history origin, dirty confirmation, independent question-template input
+PASS 0.8.8 takeover converges, display name, timer preserved, end to home and selectable history
+PASS 0.8.7 system statistics aggregate by stable team key
+[HS] Meeting action failed { type: 'speakerHelp', status: 'unknown' }
+PASS 0.8.8 remote end during reload and pending action returns viewers home; explicit history remains accessible
+PASS 0.8.9 create modal cancellation, preserved tab and query, duplicate validation, successful team creation
+PASS 0.8.9 Administrator edits nonmember team, ordinary denied, nonmember start blocked, revocation checked before save
+PASS 0.8.9 exact current-login User field 104 fallback and denied lookup fails closed
+PASS 0.8.9 settings locked for Administrator while meeting active; logical removal after meeting
+PASS 0.9.0 overview detects active meeting, opens it directly, then clears status
+PASS 0.9.0 team stats aggregate own team only and deny nonmember route
+[HS] Error: Simulated child write failure
+    at migration.records.create (/tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:101:579)
+    at HlxStandupComponent.nativeCreate (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2909:55)
+    at async Promise.all (index 0)
+    at async HlxStandupComponent.saveRow (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2939:17)
+    at async HlxStandupComponent.migrateLegacy (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:1798:17)
+    at async /tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:101:652
+PASS native migration blocks active meetings, preserves server identity and history, clears legacy only after verification, idempotent and admin-gated
+[HS] Error: Simulated help write failure
+    at migration.records.create (/tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:105:160)
+    at HlxStandupComponent.nativeCreate (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2909:55)
+    at async Promise.all (index 0)
+    at async HlxStandupComponent.saveRow (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2939:17)
+    at async HlxStandupComponent.buildMeetingResults (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:1567:21)
+    at async /tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:105:233
+PASS completed meeting result backfill, help and speaking duration, active guard, interrupted child stage, idempotency, authorization
+PASS checkpoint publication: administrator-only UI, incomplete coverage rejected, full audit retained, suffix replay and idempotency
+PASS native/archive reporting: no event reads in preview, date qualification, copy dedup, conflicting/missing archive failure, coverage audit
+[HS] Meeting report write failed Error: Report write fails
+    at auto.records.create (/tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:142:215)
+    at HlxStandupComponent.nativeCreate (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2909:55)
+    at async HlxStandupComponent.saveRow (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:2959:13)
+    at async HlxStandupComponent.persistCompletedReport (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:1384:9)
+    at async HlxStandupComponent.send (/tmp/tmp.L71R6nzoN7/view-components/hlx-standup/runtime/hlx-standup.component.js:3085:25)
+    at async /tmp/hs21/Helix-Standup-0.10.21-Dual-SDK/26.3.01/tests/runtime.test.cjs:142:278
+PASS automatic reporting after end and non-destructive failure path
+PASS 0.10.4 theme validation and menu actions
+PASS native team avatar save and remove
+PASS self-removal including creator, partial get shape, empty roster, reapplication and administrator recovery
+PASS 0.10.2 missing templates, native restore, description, semantic equality and real conflict
+PASS independent meeting membership, grouped overview, scoped join approval and logical meeting removal
+PASS scale native: 500 meetings / 6000 events, cold 161 requests (370 ms mock), warm 61 requests (120 ms mock)
+PASS scale checkpoint: 6000 historical events excluded by server qualification; new complete stream and full maintenance replay correct; missing tail projection included in statistics
+PASS bounded polling retry and reset
+PASS admin pilot UI: exact retry, no stale receipt, identity reset, no Event writes
+PASS expanded synthetic pilot command admission and payloads
+Mocked runtime integration tests PASS
+PASS pilot client transport and snapshot invariants
+PASS Java authoritative pilot: 37 checks
+PASS native roster authorization: 9 checks
+test_idempotent (__main__.Sync.test_idempotent) ... ok
+test_namespace (__main__.Sync.test_namespace) ... ok
+test_unknown_activator_rejected (__main__.Sync.test_unknown_activator_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.833s
+
+OK
+[HS] Offline tests complete (SDK shape mocks; not a Helix build)

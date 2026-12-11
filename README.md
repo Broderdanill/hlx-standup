@@ -1,6 +1,6 @@
-# Helix Standup 0.10.15 — Dual SDK, single smart application
+# Helix Standup 0.10.21 — Dual SDK, single smart application
 
-Based on 0.10.14. Corrects ARERR 12074 by using one key per side in all 20 associations, with 12 using Native Revision alone. Preserves AspectJ Java 17 compiler compatibility, SDK-specific REST namespaces and existing weaving configuration. Retains the integrated Administrator-only Java engine test UI, native security-label acceptance record, and read-only server membership diagnostic. Normal Event engine and existing records are unchanged. Production RLS, ordinary server command cutover and archive activation remain outstanding. Sandbox only: do not use confidential production data. Read `26.2.01/docs/RELEASE-0.10.15.md` before upgrading.
+Based on 0.10.20. Changes the shared Java record query to the BMC sample API, adds a read-only synthetic query preflight and stage diagnostics. Default legacy build is NOT production RLS. Strict mode remains manual sandbox-only and read-only for non-admin users. Read `26.3.01/docs/RELEASE-0.10.21.md` and `26.3.01/docs/RELEASE-0.10.19.md` before use.
 
 Install using the included source installer (save ZIP and script in Downloads); preserves .git, releases, old source files and builds. Back up existing data and customized views before deployment.
 
@@ -24,7 +24,7 @@ Alternatively set `HS_MAVEN_REPO` to an already populated, matching SDK reposito
 ( cd /mnt/storage_disk/projects/git/hlx-standup/26.3.01 || exit 1; export HELIX_URL=http://ars.sandbox:8008 HELIX_USERNAME=dice; bash deploy.sh --all --upgrade --reactor )
 ```
 
-One ZIP in `release/<SDK>/0.10.15/upgrade/com.hlx.standup-0.10.15.zip`. First install only if the app does not exist: `HS_UPGRADE=0 bash build.sh --all` or `bash deploy.sh --all --first-deploy`. Existing deployments must use upgrade, which omits seed data. Keep old library installed until both new views work and all legacy dependencies are checked. Do not remove the application. No automatic server removal.
+One ZIP in `release/<SDK>/0.10.21/upgrade/com.hlx.standup-0.10.21.zip`. First install only if the app does not exist: `HS_UPGRADE=0 bash build.sh --all` or `bash deploy.sh --all --first-deploy`. Existing deployments must use upgrade, which omits seed data. Keep old library installed until both new views work and all legacy dependencies are checked. Do not remove the application. No automatic server removal.
 
 ## User mapping
 
@@ -38,3 +38,7 @@ export HS_USER_NAME_FIELD=8
 
 The above is an example, not a bundled External Record. Use the actual definition/field IDs. The staging script only updates the generated dashboard file. If you have customized the server view, export/back up the view before upgrades and verify the actual configuration afterward.
 
+
+## Strict RLS test build
+
+`HS_RLS_MODE=strict HS_UPGRADE=1 bash build.sh --all` in the matching SDK directory. See `docs/RELEASE-0.10.21.md` for migration and verification. This alternative profile is read-only for non-admins and not a production cutover.

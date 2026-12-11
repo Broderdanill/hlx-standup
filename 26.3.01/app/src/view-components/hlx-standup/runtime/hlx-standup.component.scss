@@ -469,3 +469,15 @@
 /* 0.10.12: isolated server test follows the existing design tokens. */
 .hs .hs-pilot-speaker{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,auto) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hs-border);}
 .hs .hs-server-pilot>.hs-actions,.hs .hs-server-pilot .hs-actions{flex-wrap:wrap;margin:12px 0;}
+
+/* 0.10.19: statistics use the same outer surface as settings and meeting pages. */
+.hs .hs-page-body>.hs-stats-page{background:var(--hs-panel);border:1px solid var(--hs-border);border-radius:8px;padding:24px;box-shadow:var(--hs-card-shadow);min-width:0;}
+.hs .hs-settings .hs-question-head{margin:0;gap:8px;flex-wrap:wrap;}
+.hs .hs-settings .hs-question-admin{display:grid;gap:10px;padding:12px;border:1px solid var(--hs-border);border-radius:6px;min-width:0;}
+.hs .hs-settings .hs-member-section>.hs-join-settings{margin:4px 0 0;padding:16px 0 0;border-top:1px solid var(--hs-border);min-width:0;}
+.hs .hs-member-section .hs-join-settings .hs-home-row{margin:0;flex-wrap:wrap;}
+@media(max-width:680px){.hs .hs-page-body>.hs-stats-page{padding:16px;}}
+
+/* Server pilot controls remain compact on narrow screens. */
+.hs .hs-pilot-speaker>.hs-actions{grid-column:1/-1;margin:0;gap:6px;}
+.hs .hs-pilot-topic{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--hs-border);overflow-wrap:anywhere;}
