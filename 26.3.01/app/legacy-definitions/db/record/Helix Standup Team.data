@@ -1,0 +1,44 @@
+begin schema data
+   name           : com.hlx.standup:Helix Standup Team
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping><for
+   data-mapping   : m foreignKeyId="1" formName="com.hlx.standup:Helix Standup Team" mapType="embedded" primaryKeyId="1" /><element name="entryItem"><element da
+   data-mapping   : taType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2_Created_By"><fieldMapping a
+   data-mapping   : rFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" /></element><element dataType="stri
+   data-mapping   : ng" name="f4_Assignee"><fieldMapping arFieldId="4" /></element><element dataType="string" name="f5_Modified_By"><fieldMapping arFieldId="5" 
+   data-mapping   : /></element><element dataType="dateTime" name="f6_Modified_Date"><fieldMapping arFieldId="6" /></element><element dataType="string" name="f7
+   data-mapping   : _Status"><fieldMapping arFieldId="7" /></element><element dataType="string" name="f8_Description"><fieldMapping arFieldId="8" /></element><e
+   data-mapping   : lement dataType="string" name="f16_Notifier_Listening"><fieldMapping arFieldId="16" /></element><element dataType="string" name="f379_ID"><f
+   data-mapping   : ieldMapping arFieldId="379" /></element><element dataType="string" name="f536870913_Key"><fieldMapping arFieldId="536870913" /></element><el
+   data-mapping   : ement dataType="string" name="f536870914_Name"><fieldMapping arFieldId="536870914" /></element><element dataType="string" name="f536870915_C
+   data-mapping   : ategory"><fieldMapping arFieldId="536870915" /></element><element dataType="string" name="f536870916_Scope_Key"><fieldMapping arFieldId="536
+   data-mapping   : 870916" /></element><element dataType="int" name="f536870918_Version"><fieldMapping arFieldId="536870918" /></element><element dataType="str
+   data-mapping   : ing" name="f536870919_Enabled"><fieldMapping arFieldId="536870919" /></element><element dataType="string" name="f536871000_Native_Revision">
+   data-mapping   : <fieldMapping arFieldId="536871000" /></element><element dataType="int" name="f536871001_Child_Count_1"><fieldMapping arFieldId="536871001" 
+   data-mapping   : /></element></element></formMapping></element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><entryItem><f1_Display_ID>00000000000
+   data           : 0001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="tru
+   data           : e" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Descri
+   data           : ption>Team Atlas</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>HHOGOOPBIMIFAAFLKGEIKOKPHNJJOOJH</f3
+   data           : 79_ID><f536870913_Key>ATLAS</f536870913_Key><f536870914_Name>Team Atlas</f536870914_Name><f536870915_Category>TEAM</f536870915_Category><f53
+   data           : 6870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f5368710
+   data           : 00_Native_Revision>SEED-ATLAS</f536871000_Native_Revision><f536871001_Child_Count_1>5</f536871001_Child_Count_1></entryItem><entryItem><f1_D
+   data           : isplay_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_
+   data           : Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New<
+   data           : /f7_Status><f8_Description>Team Orion</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>FGFEOMMNAINCFCN
+   data           : HGJIMJHINHOJKFNPJ</f379_ID><f536870913_Key>ORION</f536870913_Key><f536870914_Name>Team Orion</f536870914_Name><f536870915_Category>TEAM</f53
+   data           : 6870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870
+   data           : 919_Enabled><f536871000_Native_Revision>SEED-ORION</f536871000_Native_Revision><f536871001_Child_Count_1>4</f536871001_Child_Count_1></entry
+   data           : Item><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00<
+   data           : /f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified
+   data           : _Date><f7_Status>New</f7_Status><f8_Description>Team Nova</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f37
+   data           : 9_ID>PAJEDNDONPBJEPNFBKJHAOIBNJIBGPGE</f379_ID><f536870913_Key>NOVA</f536870913_Key><f536870914_Name>Team Nova</f536870914_Name><f536870915_
+   data           : Category>TEAM</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_
+   data           : Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-NOVA</f536871000_Native_Revision><f536871001_Child_Count_1>3</f536871001_Chil
+   data           : d_Count_1></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-2
+   data           : 7T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+0
+   data           : 0:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Team Flux</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifi
+   data           : er_Listening><f379_ID>JJAOMAIAEGCCNEJOKOCJABELIHKFEMIN</f379_ID><f536870913_Key>FLUX</f536870913_Key><f536870914_Name>Team Flux</f536870914_
+   data           : Name><f536870915_Category>TEAM</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Ver
+   data           : sion><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-FLUX</f536871000_Native_Revision><f536871001_Child_Count_1>4
+   data           : </f536871001_Child_Count_1></entryItem></entryList>
+end

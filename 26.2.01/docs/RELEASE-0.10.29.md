@@ -1,0 +1,22 @@
+# 0.10.29 — Native parent ACL lookup and fault-isolated startup
+
+Baseline: 0.10.28, including its admin tabs, text editor, question modal, 21 ordinary records and 40 demo records. Fresh sandbox INSTALL only. No migration or automated uninstall. Both SDK source trees delivered; real 26.2.01/26.3.01 SDK builds and deployment are not executed here.
+
+## Native workflow
+
+Two shared native ON_CREATE Rules at execution order 450 populate the administrator-only `RLS Readers Input` (536871090) if blank, using `getRecordsByQuery` from the existing parent. The existing ON_CREATE View/Edit rules then apply the label at orders 500/520. Empty parent input supplies no new grant; a missing parent may reject creation and must never grant broad access. No elevation (`runAsUser=null`) and no client-supplied ACL. `Key` indexes are unique on Team and Profile in the fresh native definitions, to avoid choosing an arbitrary parent. Category and Enabled filters restrict the lookup to the expected active parent type. The lookup action and outputMap shape were taken from the user-supplied BMC Data Connector 26.3.01 INSTALL package, `db/rule/Set Interval Details.def`. Whether the SDK accepts the new rules and passes the copied value to subsequent label rules is not verified until the sandbox acceptance test passes.
+
+- Team parent (Team ID 536871016): Team Member, Profile, Meeting, Meeting Participant Result, Help.
+- Profile parent (Profile ID 536871017): Event, Meeting Participant, Meeting Question, Meeting Inactive Member, Meeting Reorder Item.
+
+This is **inheritance from the already stored parent ACL, not recomputation of current team membership**. It addresses newly staged roster children where the Team ACL is correct. The native ACL lifecycle for new teams, membership approvals/removals, stale labels, all other child types (Profile Question/Inactive Member, Template Question, Text Value), owners, public discovery, and ordinary writes is not complete. Do not treat this sandbox release as production security. In particular removing a member does not yet revoke that user's existing labels. No field permissions broadened in this release. Existing seed data and association definitions unchanged.
+
+## UI and diagnostics
+
+Startup batches parent/child reads as before. Incomplete native snapshots quarantine the entire affected team rather than interpret missing children as an empty roster or block all teams. Strict decoding is retained for writes, polling, and history. Actual HTTP authorization/network failures are not swallowed and stale team data are cleared on failed reload. A data-specific warning is shown; the general startup error distinguishes 401/403 from network timeout/status 0. Admin tabs and settings retained.
+
+`test-fresh-rls.py`: extra rows reported rather than causing the exact-count early exit; still checks the original seed identity/ACL and initial expected membership. It does not certify extra rows. `diagnose-hlx-startup.py`: read-only, compares Java roster union with current native roster independently, including explicit Profile revision and inherited Team roster; also compares active Team/Profile ACL input with current union. Additional records do not imply a security failure. `test-native-inheritance.py`: requires `--confirm-sandbox --write-tests`; creates unreferenced synthetic Team Member and Meeting Question records against existing seed parents, verifies admin, one/two/no reader cases, direct ID, DataPage, ACL visibility and denial of direct ordinary writes/submits, cleans up exact synthetic keys. No parent commit. Requires pristine seed membership. 
+
+## Offline validation
+
+Both complete `test.sh` suites exited 0 (Python package/definition checks, TypeScript compilation against SDK-shape stubs, core/runtime tests in legacy and native-seed mocks, Java 37 meeting tests, 12 roster tests, 13 identity checks, sync tests). The additional 5 startup/diagnostic/probe-shape tests per SDK ran separately with exit 0 and are now included in `test.sh`. The mock reproduces six missing explicit roster children, quarantines the affected team, retains another team, restores on reload and classifies HTTP 403 as a data access failure. Native Rule execution, real Java REST compilation/deployment against Helix, and the actual browser SDK POST path remain unverified. No full SDK installation artifact is built in this environment; the provided source and installer build the complete fresh deployment package on the workstation.

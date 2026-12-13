@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source only from child scripts.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)" || exit 1
-VERSION=0.10.21
+VERSION=0.10.34
 # This directory is pinned to exactly one SDK. Reject an inherited wrong target.
 SDK_TARGET="$(cat "$ROOT/config/sdk-target.txt")"
 [[ -z "${HS_SDK_TARGET:-}" || "$HS_SDK_TARGET" == "$SDK_TARGET" ]] || {
@@ -17,11 +17,11 @@ SDK_VERSION="$SDK_TARGET-SNAPSHOT"
 export HS_SDK_TARGET="$SDK_TARGET"
 export RX_SDK_HOME="${HS_SDK_HOME:-$HOME/bmc/sdk/com.bmc.arsys.rx.sdk-$SDK_TARGET}"
 MAVEN_REPO="${HS_MAVEN_REPO:-$DEFAULT_MAVEN_REPO}"
-export HS_UPGRADE="${HS_UPGRADE:-1}"
+export HS_UPGRADE="${HS_UPGRADE:-0}"
 [[ "$HS_UPGRADE" == 0 || "$HS_UPGRADE" == 1 ]] || { echo "HS_UPGRADE must be 0 or 1" >&2; exit 1; }
-export HS_RLS_MODE="${HS_RLS_MODE:-legacy}"
-[[ "$HS_RLS_MODE" == legacy || "$HS_RLS_MODE" == strict ]] || { echo 'HS_RLS_MODE must be legacy or strict' >&2; exit 1; }
-RLS_SUFFIX=""; [[ "$HS_RLS_MODE" != strict ]] || RLS_SUFFIX=-strict-rls
+export HS_RLS_MODE="${HS_RLS_MODE:-native}"
+[[ "$HS_RLS_MODE" == legacy || "$HS_RLS_MODE" == strict || "$HS_RLS_MODE" == native ]] || { echo 'HS_RLS_MODE must be legacy, strict or native' >&2; exit 1; }
+RLS_SUFFIX=""; case "$HS_RLS_MODE" in strict) RLS_SUFFIX=-strict-rls;; native) RLS_SUFFIX=-native-rls;; esac
 RELEASE_DIR="$ROOT/release/$SDK_TARGET/$VERSION/$([[ "$HS_UPGRADE" == 1 ]] && echo upgrade || echo first-deploy)$RLS_SUFFIX"
 # Keep SDK 26.2.01 isolated from 26.3.01.
 MAVEN=(mvn)

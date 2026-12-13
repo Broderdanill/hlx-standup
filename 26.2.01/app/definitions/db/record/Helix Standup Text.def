@@ -29,9 +29,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -42,9 +50,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -81,9 +97,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -94,9 +118,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -133,9 +165,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -146,9 +186,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -178,9 +226,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -191,9 +247,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -230,9 +294,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -243,9 +315,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -282,9 +362,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -295,9 +383,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -327,9 +423,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -340,9 +444,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -387,9 +499,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -400,9 +520,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -439,9 +567,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -452,9 +588,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -493,9 +637,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -506,9 +658,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -545,9 +705,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -558,9 +726,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -597,9 +773,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -610,9 +794,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -649,9 +841,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -662,9 +862,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -701,9 +909,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -714,9 +930,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -753,9 +977,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -766,9 +998,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -805,9 +1045,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -818,9 +1066,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -852,9 +1108,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -865,9 +1129,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -904,9 +1176,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -917,9 +1197,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -956,9 +1244,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -969,9 +1265,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -987,10 +1291,70 @@ begin record definition
    definition     :       "defaultValue": null,
    definition     :       "searchDefinition": null,
    definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "RLS Readers Input",
+   definition     :       "tags": null,
+   definition     :       "description": "Administrator-only comma-separated native reader logins. Blank clears all. Never set by client.",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536871090,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 32767,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
    definition     :     }
    definition     :   ],
    definition     :   "recordInstancePrefix": null,
    definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 1,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Administrator"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     },
    definition     :     {
    definition     :       "ownerId": {
    definition     :         "value": 0,
@@ -1000,12 +1364,29 @@ begin record definition
    definition     :       "type": "VISIBLE"
    definition     :     }
    definition     :   ],
-   definition     :   "securityLabels": [],
+   definition     :   "securityLabels": [
+   definition     :     {
+   definition     :       "name": "Standup Readers",
+   definition     :       "id": 60020,
+   definition     :       "parent": null,
+   definition     :       "child": null,
+   definition     :       "securityLabelMapping": null,
+   definition     :       "inherited": false
+   definition     :     }
+   definition     :   ],
    definition     :   "rowSecurityPropagations": null,
    definition     :   "recordTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultRecordType",
    definition     :   "weightedRelevancyFields": null,
    definition     :   "shouldExportData": false,
    definition     :   "fullPermissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 1,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Administrator"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     },
    definition     :     {
    definition     :       "ownerId": {
    definition     :         "value": 0,

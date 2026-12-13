@@ -15,24 +15,48 @@ import static com.hlx.standup.server.PilotStore.*;
 @Path("server-access") @Produces(MediaType.APPLICATION_JSON)
 public class AccessResource implements RestfulResource {
     static final String RECORD=PREFIX+"Security", LABEL="Standup Pilot Readers";
+    /** Resolve the caller from the server expression context, never a request parameter. */
+    static String nativeLogin(SecurityContext ctx){
+        String principal=ctx!=null&&ctx.getUserPrincipal()!=null?ctx.getUserPrincipal().getName():null;
+        String expanded=ServiceLocator.getExpressionService().expandKeywordsInString("$USER$");
+        return NativeIdentity.validated(expanded,principal);
+    }
     static String actor(SecurityContext ctx){
-        if(ctx==null||ctx.getUserPrincipal()==null)throw new WebApplicationException(403);
-        String s=ctx.getUserPrincipal().getName();if(s==null||s.isBlank()||s.length()>150)throw new WebApplicationException(403);return s;
+        final String login;
+        try { login=nativeLogin(ctx); } catch(RuntimeException e) { throw new WebApplicationException(503); }
+        if(login==null)throw new WebApplicationException(403);
+        return login;
     }
     /** Native admin check independent of JAX-RS Principal. Never grants privileges. */
     static void admin(){if(!ServiceLocator.getUserService().isCurrentUserAdmin())throw new WebApplicationException(403);}
-    /** No record access or identity disclosure; diagnostic for the authenticated caller only. */
+    /** No record access; diagnostic returns only the authenticated caller’s candidate identity. */
     @GET @Path("/context") @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser)
     public Map<String,Object> context(@Context SecurityContext context){
         boolean principalPresent=context!=null&&context.getUserPrincipal()!=null;
-        return Map.of("release","0.10.21","nativeAdmin",ServiceLocator.getUserService().isCurrentUserAdmin(),"securityContextPresent",context!=null,"principalPresent",principalPresent);
+        Map<String,Object> result=new LinkedHashMap<>();
+        result.put("release","0.10.34");result.put("nativeAdmin",ServiceLocator.getUserService().isCurrentUserAdmin());
+        result.put("securityContextPresent",context!=null);result.put("principalPresent",principalPresent);
+        try {
+            String login=nativeLogin(context);
+            result.put("identityResolved",login!=null);result.put("nativeLogin",login==null?"":login);
+            result.put("identitySource","ExpressionService:$USER$");
+        } catch(RuntimeException e) {
+            result.put("identityResolved",false);result.put("nativeLogin","");result.put("identitySource","unavailable");
+        }
+        return result;
     }
     static String probe(String k){if(k==null||!k.matches("RLS-[a-f0-9]{32}"))throw new WebApplicationException(400);return k;}
     @GET @Path("/membership/{profile}") @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser) @RxInstanceTransactional(readOnly=true)
     public Map<String,Object> membership(@Context SecurityContext context,@PathParam("profile") String profile){
-        String login=actor(context);boolean allowed;
-        try{allowed=new MembershipReader(new PilotStore()).allowed(login,profile);}catch(RuntimeException e){throw new WebApplicationException(503);}
-        return Map.of("member",allowed,"note","Current native membership only; not a direct API/RLS guarantee");
+        String login=actor(context);
+        Optional<MembershipReader.MeetingAccess> access;
+        try{access=new MembershipReader(new PilotStore()).meetingAccess(login,profile);}
+        catch(RuntimeException e){throw new WebApplicationException(503);}
+        String note="Current native membership only; not a direct API/RLS guarantee";
+        if(access.isEmpty())return Map.of("member",false,"note",note);
+        var current=access.get();
+        return Map.of("member",true,"note",note,"team",current.team(),
+                "teamRevision",current.teamRevision(),"profileRevision",current.profileRevision());
     }
     /** Read-only admin preflight: same query path as create/cleanup, no writes. */
     @GET @Path("/probe-query/{key}") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)
@@ -54,10 +78,10 @@ public class AccessResource implements RestfulResource {
         return Map.of("id",saved.get(0).getId(),"key",k,"record",RECORD);
     }
     @GET @Path("/probe/{key}") @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser) @RxInstanceTransactional(readOnly=true)
-    public Map<String,Object> read(@Context SecurityContext context,@PathParam("key") String k){
+    public Response read(@Context SecurityContext context,@PathParam("key") String k){
         probe(k);var rows=new PilotStore().queryName(RECORD,eq(KEY,k),2,0,ID,true);
-        if(rows.size()!=1||!k.equals(field(rows.get(0),KEY))||!"RLS_PROBE".equals(field(rows.get(0),CAT)))throw new WebApplicationException(404);
-        return Map.of("key",k,"id",rows.get(0).getId());
+        if(rows.size()!=1||!k.equals(field(rows.get(0),KEY))||!"RLS_PROBE".equals(field(rows.get(0),CAT)))return Response.status(404).build();
+        return Response.ok(Map.of("key",k,"id",rows.get(0).getId())).build();
     }
     /** Revoke the synthetic user's read label without deleting the synthetic row. */
     @POST @Path("/probe/{key}/revoke") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=false,rollbackFor=Exception.class)
@@ -74,6 +98,44 @@ public class AccessResource implements RestfulResource {
     public void cleanup(@Context SecurityContext context,@PathParam("key") String k){
         admin();probe(k);var rows=new PilotStore().queryName(RECORD,eq(KEY,k),2,0,ID,true);
         if(rows.isEmpty())return;if(rows.size()!=1||!k.equals(field(rows.get(0),KEY))||!"RLS_PROBE".equals(field(rows.get(0),CAT)))throw new WebApplicationException(409);
+        ServiceLocator.getRecordService().deleteRecordInstance(RECORD,rows.get(0).getId());
+    }
+    /** Test transport ONLY: never sets or removes ACLs. Native record-event Rules do that.
+     * Restricted to synthetic records and administrators; no production writes. */
+    private static final String WORKFLOW_CATEGORY="NATIVE_RULE_PROBE";
+    private static String workflowReader(Map<String,Object> body){
+        if(body==null||!body.keySet().equals(Set.of("reader","enabled"))||!(body.get("reader") instanceof String login)||login.isBlank()||login.length()>150||login.chars().anyMatch(c->c<32)||!(body.get("enabled") instanceof Boolean))throw new WebApplicationException(400);
+        var user=ServiceLocator.getUserService().getUser(login);if(user==null||!login.equals(user.getLoginName()))throw new WebApplicationException(400);
+        return login;
+    }
+    private static List<com.bmc.arsys.rx.services.record.domain.RecordInstance> workflowRows(String k){
+        probe(k);var rows=new PilotStore().queryName(RECORD,eq(KEY,k),2,0,ID,true);
+        if(rows.size()>1||rows.stream().anyMatch(row->!k.equals(field(row,KEY))||!WORKFLOW_CATEGORY.equals(field(row,CAT))))throw new WebApplicationException(409);
+        return rows;
+    }
+    @POST @Path("/workflow-probe/{key}") @Consumes(MediaType.APPLICATION_JSON) @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=false,rollbackFor=Exception.class)
+    public Map<String,Object> createWorkflowProbe(@PathParam("key") String k,Map<String,Object> body){
+        admin();String login=workflowReader(body);if(!Boolean.TRUE.equals(body.get("enabled")))throw new WebApplicationException(400);
+        if(!workflowRows(k).isEmpty())throw new WebApplicationException(409);
+        var service=ServiceLocator.getRecordService();var row=service.buildRecordInstance(RECORD);
+        put(row,KEY,k,NAME,login,CAT,WORKFLOW_CATEGORY,SCOPE,k,REV,k,VERSION,1,ENABLED,"Y",8,"Synthetic native Rule test only");
+        // No permitted-user/group/role setters. The ON_CREATE Rule must grant access.
+        service.createRecordInstance(row);
+        var saved=workflowRows(k);if(saved.size()!=1)throw new IllegalStateException("Workflow probe readback missing");
+        return Map.of("id",saved.get(0).getId(),"key",k,"record",RECORD);
+    }
+    @PUT @Path("/workflow-probe/{key}") @Consumes(MediaType.APPLICATION_JSON) @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=false,rollbackFor=Exception.class)
+    public Map<String,Object> updateWorkflowProbe(@PathParam("key") String k,Map<String,Object> body){
+        admin();String login=workflowReader(body);var rows=workflowRows(k);if(rows.size()!=1)throw new WebApplicationException(404);
+        var row=rows.get(0);put(row,NAME,login,ENABLED,Boolean.TRUE.equals(body.get("enabled"))?"Y":"N");
+        // Preserve the retrieved record; update business fields only. ON_UPDATE Rule owns ACLs.
+        ServiceLocator.getRecordService().updateRecordInstance(row);
+        var saved=workflowRows(k);if(saved.size()!=1||!row.getId().equals(saved.get(0).getId()))throw new IllegalStateException("Workflow probe readback missing");
+        return Map.of("id",row.getId(),"key",k);
+    }
+    @DELETE @Path("/workflow-probe/{key}") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=false,rollbackFor=Exception.class)
+    public void cleanupWorkflowProbe(@PathParam("key") String k){
+        admin();var rows=workflowRows(k);if(rows.isEmpty())return;
         ServiceLocator.getRecordService().deleteRecordInstance(RECORD,rows.get(0).getId());
     }
 }

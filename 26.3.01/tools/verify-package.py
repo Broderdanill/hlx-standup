@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from zipfile import ZipFile
-import sys, io, os, re, json, runpy
+import sys, io, os, re, json, runpy, tempfile, shutil
 rls=runpy.run_path(str(Path(__file__).with_name("stage-rls.py")))
-mode=os.environ.get("HS_RLS_MODE","legacy")
-assert mode in ("legacy","strict")
+mode=os.environ.get("HS_RLS_MODE","native")
+assert mode in ("legacy","strict","native")
 p=Path(sys.argv[1]);kind=sys.argv[2];version=sys.argv[3]
 assert kind=='app','Only the smart application is supported'
 expected='com.hlx.standup'
@@ -18,7 +18,7 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
   assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
-  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource')), 'Server pilot classes missing'
+  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService')), 'Server pilot classes missing'
   # Validate the actual REST annotation/class references in compiled resources.
   # Do not silently package a legacy javax resource in a Jakarta runtime.
   sdk=(Path(__file__).resolve().parents[1]/'config/sdk-target.txt').read_text().strip()
@@ -32,10 +32,19 @@ with ZipFile(p) as z:
   assert meta,'Application frontend manifest absent from package'
   assert any('com-hlx-standup-app-meeting' in json.dumps(json.loads(a.read(n)).get('viewComponents',[])) for a,n in meta),'Application component missing in frontend manifest'
  if kind=='app':
-  root=Path(__file__).resolve().parents[1]/'app/definitions'
-  upgrade=os.environ.get('HS_UPGRADE','1')=='1'
+  root=Path(__file__).resolve().parents[1]/'app/legacy-definitions'
+  upgrade=os.environ.get('HS_UPGRADE','0')=='1'
   seed={str(f.relative_to(root)) for f in root.rglob('*') if f.is_file() and f.suffix in ('.data','.options')}
   assert mode!='strict' or upgrade, 'Strict mode requires seed-free upgrade'
+  if mode=='native' and not upgrade:
+   root=Path(__file__).resolve().parents[1]/'app/definitions'
+   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==21, 'Missing native workflow definitions in source'
+   assert sum(1 for _ in (root/'db/record').glob('*.data'))==6, 'Missing native seed data in source'
+  elif mode=='native':
+   staged=tempfile.TemporaryDirectory();target=Path(staged.name)/'definitions';shutil.copytree(root,target)
+   for f in (target/'db/record').iterdir():
+    if f.suffix in ('.data','.options'):f.unlink()
+   runpy.run_path(str(Path(__file__).with_name('stage-native-rls.py')))['stage'](target/'db');root=target
   if upgrade:
    assert not any(n.endswith(s) for n in names for s in seed), 'Upgrade archive contains demo seed files'
   missing=[str(f.relative_to(root)) for f in root.rglob('*') if f.is_file() and (not upgrade or str(f.relative_to(root)) not in seed) and not any(n.endswith(str(f.relative_to(root))) for n in names)]
@@ -44,6 +53,18 @@ with ZipFile(p) as z:
    if not f.is_file() or (upgrade and str(f.relative_to(root)) in seed):continue
    rel=str(f.relative_to(root)); matches=[n for n in names if n==rel or n.endswith('/'+rel)]
    assert len(matches)==1,('Ambiguous definition path',rel)
+   if mode=='native' and f.parent.name=='container':
+    actual=z.read(matches[0]).decode();expected=set(re.findall(r'value\s+: 4\\\d+\\(com\.hlx\.standup:RLS - Ordinary [^\\]+)\\',f.read_text()));assert len(expected)==(42 if upgrade else 13) and all(x+'\\' in actual for x in expected),'Missing native rule container registration'
+   if mode=='native' and not upgrade and f.suffix in ('.data','.options'):
+    fresh=runpy.run_path(str(Path(__file__).with_name('stage-fresh-rls.py')))
+    if f.suffix=='.data':
+     assert fresh['seed_signature'](f.read_text())==fresh['seed_signature'](z.read(matches[0]).decode()), ('Native seed data changed',rel)
+    else:
+     assert fresh['options_signature'](f.read_text())==fresh['options_signature'](z.read(matches[0]).decode()), ('Native seed options changed',rel)
+   if f.suffix=='.def' and f.parent.name=='rule':
+    def rule_signature(text):
+     d=rls['parse'](text);t=d['triggerEvent'];return (d['name'],d['guid'],d['scope'],d['isEnabled'],d['recordDefinitionNames'],t['resourceType'],t.get('eventTypes'),t.get('executionOrder'),t.get('poolNumber'),t.get('timeCriteria'),d['qualification']['expression'],[(a['actionTypeName'],a['inputMap'],a.get('outputMap'),a.get('runAsUser')) for a in d['actions']])
+    assert rule_signature(f.read_text())==rule_signature(z.read(matches[0]).decode()), ('Native rule changed in SDK archive',rel)
    if f.suffix=='.def' and f.parent.name=='association':
     def assoc(text):
      d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))
@@ -58,7 +79,7 @@ with ZipFile(p) as z:
     assert index_signatures(f.read_text()) <= index_signatures(z.read(matches[0]).decode()), ('Native indexes missing from SDK archive',rel)
     original=rls['parse'](f.read_text()); actual=rls['parse'](z.read(matches[0]).decode())
     ordinary=f.stem in {rls['PREFIX']+k for k in rls['KINDS']}
-    if ordinary:
+    if ordinary or f.stem=='Helix Standup Directory':
      probe=rls['parse']((f.parent/'Helix Standup Server Pilot Security.def').read_text())
      target=rls['strict'](original,probe) if mode=='strict' else original
      def signature(d):

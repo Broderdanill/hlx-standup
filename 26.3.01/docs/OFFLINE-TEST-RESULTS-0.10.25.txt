@@ -1,0 +1,2 @@
+0.10.25 / 26.3.01
+Native stage and synthetic archive verification: PASS (4 native stage tests, 16 package tests). Python/shell preflight stages completed in full test run; TypeScript compile against SDK-shape stubs and first runtime scenario suite reached the final team-wide management PASS. Full test.sh run was interrupted by container time limit; completion not claimed. Java core and server sync tests executed separately: PASS. No real BMC SDK compilation, import or live native RLS acceptance performed here.

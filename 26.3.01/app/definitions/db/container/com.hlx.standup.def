@@ -1,7 +1,7 @@
 begin container
    name           : com.hlx.standup
    type           : 2
-   num-references : 256
+   num-references : 325
    timestamp      : 1794830000
    owner          : com.hlx
    last-changed   : ARSERVER
@@ -1286,5 +1286,350 @@ reference {
    type           : 2
    datatype       : 0
    object         : com.hlx.standup:Helix Standup Server Pilot Security
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\45\com.hlx.standup:RLS - Native rule probe grant\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\46\com.hlx.standup:RLS - Native rule probe revoke\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\43\com.hlx.standup:RLS - Ordinary View replace\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\53\com.hlx.standup:RLS - Ordinary View replace on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\41\com.hlx.standup:RLS - Ordinary View clear\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\51\com.hlx.standup:RLS - Ordinary View clear on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\43\com.hlx.standup:RLS - Ordinary Edit replace\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\53\com.hlx.standup:RLS - Ordinary Edit replace on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\41\com.hlx.standup:RLS - Ordinary Edit clear\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\51\com.hlx.standup:RLS - Ordinary Edit clear on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\53\com.hlx.standup:RLS - Ordinary inherit Team on create\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\56\com.hlx.standup:RLS - Ordinary inherit Profile on create\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\57\com.hlx.standup:RLS - Ordinary recalculate Team on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\60\com.hlx.standup:RLS - Ordinary recalculate Profile on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\60\com.hlx.standup:RLS - Ordinary recalculate Profile on create\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\39\com.hlx.standup:Helix Standup Directory\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\45\com.hlx.standup:Directory - publish on create\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\45\com.hlx.standup:Directory - publish on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\44\com.hlx.standup:Directory - remove on delete\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\47\com.hlx.standup:Membership - validate on create\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\45\com.hlx.standup:Helix Standup Meeting Command\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\42\com.hlx.standup:Meeting Command - validate\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\41\com.hlx.standup:Meeting Command - execute\
 }
 end

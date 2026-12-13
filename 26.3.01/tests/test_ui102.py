@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import re, shutil,sys
 r=Path(__file__).resolve().parents[1];rt=r/'app/src/view-components/hlx-standup/runtime'
 css=(rt/'hlx-standup.component.scss').read_text().replace(':host','.fixture-host');source=(rt/'hlx-standup.component.html').read_text();home=source[source.index('<section class="hs-home hs-panel"'):source.index('<section class="hs-start')];nav=source[source.index('<div class="hs-page-nav">'):source.index('<div class="hs-page-body">')]
-assert nav.index('hs-theme-button')<nav.index('hs-create-action');assert 'hs-create-action' not in home;assert 'Mina team' in home and 'Sök team' in home;assert home.count('teamDescription(p)')==4 and home.count('teamMemberCount(p)')==2
+assert nav.index('hs-theme-button')<nav.index('hs-create-action');assert 'hs-create-action' not in home;assert 'Mina team' in home and 'Sök team' in home;assert 'catalogGroups;trackBy:trackGroup' in home and 'catalogMember(choice)' in home;assert 'teamDescription(' not in home[home.index('<div class="hs-catalog hs-home-tab-panel"'):] and 'teamMemberCount(' not in home[home.index('<div class="hs-catalog hs-home-tab-panel"'):]
 team=re.search(r'<span class="context-icon hs-team-symbol">(.*?)</span>',home).group(1);stat,gear=re.findall(r'<svg class="hs-settings-icon".*?</svg>',home)[:2]
 navhtml='<div class="hs-page-nav"><span class="hs-brand">Helix Standup</span><span class="hs-nav-spacer"></span><button class="quiet hs-profile-button"><span class="avatar">DY</span><span>Min profil</span></button><button class="quiet hs-info-button">ⓘ</button><button class="quiet hs-theme-button">☾</button><button class="primary hs-create-action">Skapa team <span class="hs-plus">+</span></button></div>'
 def card(name,desc,count,catalog):

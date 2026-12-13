@@ -1,0 +1,64 @@
+begin rule definition
+   name           : com.hlx.standup:RLS - Native rule probe grant
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:RLS - Native rule probe grant",
+   definition     :   "tags": null,
+   definition     :   "description": "Synthetic admin-only native rule test; ordinary records and existing RLS_PROBE are excluded. Replace the readers with the requested test login.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDDBBE5E8AF9155D11B86489EA3D6A",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE",
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 500
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Server Pilot Security"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "(${ruleContext.536870915} = \"NATIVE_RULE_PROBE\") AND (${ruleContext.536870919} = \"Y\")"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Set Security Label",
+   definition     :       "actionTypeName": "setSecurityLabel",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "securityLabel",
+   definition     :           "expression": "\"Standup Pilot Readers\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "userNames",
+   definition     :           "expression": "${ruleContext.536870914}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "appendExistingValues",
+   definition     :           "expression": "\"false\""
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

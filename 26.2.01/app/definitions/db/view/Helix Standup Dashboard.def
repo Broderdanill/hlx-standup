@@ -91,6 +91,7 @@ begin view definition
    definition     :             "fullPage": "true",
    definition     :             "reportingMode": "events",
    definition     :             "replayCheckpoints": "false",
+   definition     :             "meetingCommandQueue": "true",
    definition     :             "autoMeetingResults": "true",
    definition     :             "meetingArchiveRecord": "",
    definition     :             "participantArchiveRecord": "",

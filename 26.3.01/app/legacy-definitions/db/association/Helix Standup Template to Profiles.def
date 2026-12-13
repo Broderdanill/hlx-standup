@@ -1,0 +1,35 @@
+begin association definition
+   name           : com.hlx.standup:Helix Standup Template to Profiles
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1796900000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Template to Profiles",
+   definition     :   "tags": null,
+   definition     :   "description": "Helix Standup native relation; no automatic deletion.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "52e668b4-afe8-5dbe-8577-8f1195b9f66c",
+   definition     :   "nodeAId": "com.hlx.standup:Helix Standup Template",
+   definition     :   "nodeBId": "com.hlx.standup:Helix Standup Profile",
+   definition     :   "nodeAName": "Has",
+   definition     :   "nodeBName": "Belongs to",
+   definition     :   "shouldCascadeDelete": false,
+   definition     :   "cardinality": "ONE_TO_MANY",
+   definition     :   "nodeAKeys": [
+   definition     :     536870913
+   definition     :   ],
+   definition     :   "nodeBKeys": [
+   definition     :     536871004
+   definition     :   ],
+   definition     :   "isEnabled": true,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "nodeAModality": "OPTIONAL",
+   definition     :   "enforceReferentialIntegrity": false
+   definition     : }
+end

@@ -13,6 +13,9 @@ public class RosterAccessTest {
   if(allows("alice","T","P1","P1","r1",2,List.of(a.get(0),a.get(0))))throw new AssertionError("duplicate");n++;
   if(!allows("alice","T","","T","r3",1,List.of(new Member(0,"1","alice","T","r3","T",""))))throw new AssertionError("legacy native team inheritance");n++;
   if(allows("alice","T","P1","P1","r1",1,List.of(new Member(0,"1","alice","P1","r1","other","P1"))))throw new AssertionError("wrong team");n++;
+  if(!readers("T","P1","P1","r1",2,a).orElseThrow().equals(Set.of("alice","bob")))throw new AssertionError("reader set");n++;
+  if(readers("T","P1","P1","r1",3,a).isPresent())throw new AssertionError("corrupt set");n++;
+  if(!readers("T","P1","P1","r1",0,List.of()).orElseThrow().isEmpty())throw new AssertionError("valid empty roster");n++;
   System.out.println("PASS native roster authorization: "+n+" checks");
  }
 }

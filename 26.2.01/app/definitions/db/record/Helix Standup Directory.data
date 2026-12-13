@@ -1,0 +1,65 @@
+begin schema data
+   name           : com.hlx.standup:Helix Standup Directory
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping
+   data-mapping   : ><form foreignKeyId="1" formName="com.hlx.standup:Helix Standup Directory" mapType="embedded" primaryKeyId="1" /><element name="entryIt
+   data-mapping   : em"><element dataType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2_Created
+   data-mapping   : _By"><fieldMapping arFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" /></elemen
+   data-mapping   : t><element dataType="string" name="f4_Assignee"><fieldMapping arFieldId="4" /></element><element dataType="string" name="f5_Modified_By
+   data-mapping   : "><fieldMapping arFieldId="5" /></element><element dataType="dateTime" name="f6_Modified_Date"><fieldMapping arFieldId="6" /></element>
+   data-mapping   : <element dataType="string" name="f7_Status"><fieldMapping arFieldId="7" /></element><element dataType="string" name="f8_Description"><f
+   data-mapping   : ieldMapping arFieldId="8" /></element><element dataType="string" name="f16_Notifier_Listening"><fieldMapping arFieldId="16" /></element
+   data-mapping   : ><element dataType="string" name="f379_ID"><fieldMapping arFieldId="379" /></element><element dataType="string" name="f536870913_Key"><
+   data-mapping   : fieldMapping arFieldId="536870913" /></element><element dataType="string" name="f536870914_Name"><fieldMapping arFieldId="536870914" />
+   data-mapping   : </element><element dataType="string" name="f536870915_Category"><fieldMapping arFieldId="536870915" /></element><element dataType="stri
+   data-mapping   : ng" name="f536870916_Scope_Key"><fieldMapping arFieldId="536870916" /></element><element dataType="string" name="f536870919_Enabled"><f
+   data-mapping   : ieldMapping arFieldId="536870919" /></element></element></formMapping></element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><entryItem><f1_Display_ID>000000
+   data           : 000000001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xs
+   data           : i:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_St
+   data           : atus><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>AKOBIHFNAHE
+   data           : LFNLLLOKNEGMDAKOPDHO</f379_ID><f536870913_Key>ATLAS</f536870913_Key><f536870914_Name>Team Atlas</f536870914_Name><f536870915_Category>T
+   data           : EAM</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entr
+   data           : yItem><f1_Display_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_C
+   data           : reated_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified
+   data           : _Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Lis
+   data           : tening><f379_ID>AJKNFLJEIJNGFLOBLIJKHBEBMIPPCEG</f379_ID><f536870913_Key>ORION</f536870913_Key><f536870914_Name>Team Orion</f536870914_
+   data           : Name><f536870915_Category>TEAM</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870919_Enabled>Y</f53687091
+   data           : 9_Enabled></entryItem><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026
+   data           : -11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T
+   data           : 09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>Not 
+   data           : Listening</f16_Notifier_Listening><f379_ID>CAEPIMPOBMIEFIOALHPLKHKPLJHIKGN</f379_ID><f536870913_Key>NOVA</f536870913_Key><f536870914_Na
+   data           : me>Team Nova</f536870914_Name><f536870915_Category>TEAM</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f53687
+   data           : 0919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created
+   data           : _By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_
+   data           : Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><f1
+   data           : 6_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>JLGBONBPMMPGFIIOLIPIKAFELBDKKDC</f379_ID><f536870913_Key>FLUX</f536
+   data           : 870913_Key><f536870914_Name>Team Flux</f536870914_Name><f536870915_Category>TEAM</f536870915_Category><f536870916_Scope_Key>GLOBAL</f53
+   data           : 6870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000005</f1_Display_ID><f2_Cr
+   data           : eated_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>
+   data           : Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory 
+   data           : entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>MLENPLNGLECEFGHPLAFCNEDJKKHNNBP</f379_ID><
+   data           : f536870913_Key>ATLAS-DAILY</f536870913_Key><f536870914_Name>Morgonstandup</f536870914_Name><f536870915_Category>PROFILE</f536870915_Cat
+   data           : egory><f536870916_Scope_Key>ATLAS</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID
+   data           : >000000000000006</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assi
+   data           : gnee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New
+   data           : </f7_Status><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>LOJK
+   data           : HFALMFKCFELOJCCADLHGOCECMLP</f379_ID><f536870913_Key>ORION-DAILY</f536870913_Key><f536870914_Name>Morgonstandup</f536870914_Name><f5368
+   data           : 70915_Category>PROFILE</f536870915_Category><f536870916_Scope_Key>ORION</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled
+   data           : ></entryItem><entryItem><f1_Display_ID>000000000000007</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09
+   data           : :00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+
+   data           : 00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening
+   data           : </f16_Notifier_Listening><f379_ID>KKCJAPLKKALEFIJPLEOGHILICFMNHJO</f379_ID><f536870913_Key>NOVA-DAILY</f536870913_Key><f536870914_Name>
+   data           : Morgonstandup</f536870914_Name><f536870915_Category>PROFILE</f536870915_Category><f536870916_Scope_Key>NOVA</f536870916_Scope_Key><f536
+   data           : 870919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000008</f1_Display_ID><f2_Created_By>Demo</f2_Creat
+   data           : ed_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f
+   data           : 6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><
+   data           : f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>MEFDEADDNOGGFMJLKPAAHGEJBNBIAFE</f379_ID><f536870913_Key>FLUX-DAI
+   data           : LY</f536870913_Key><f536870914_Name>Morgonstandup</f536870914_Name><f536870915_Category>PROFILE</f536870915_Category><f536870916_Scope_
+   data           : Key>FLUX</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000009</f1_Disp
+   data           : lay_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5
+   data           : _Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Descripti
+   data           : on>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>ODJDNPHCELFAFHLGLBKNLDBNHBEHB
+   data           : BG</f379_ID><f536870913_Key>ATLAS-SPRINT</f536870913_Key><f536870914_Name>Sprintavstämning</f536870914_Name><f536870915_Category>PROFIL
+   data           : E</f536870915_Category><f536870916_Scope_Key>ATLAS</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem></entryL
+   data           : ist>
+end

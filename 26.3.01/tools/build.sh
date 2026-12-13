@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || exit 1
 case "${1:---all}" in --all|--app) kinds=(app);; *) fail 'Usage: build.sh [--all|--app] (single smart application)';; esac
-[[ "$HS_RLS_MODE" != strict || "$HS_UPGRADE" == 1 ]] || fail "Strict RLS is upgrade-only; no seeds"
+[[ "$HS_RLS_MODE" != strict || "$HS_UPGRADE" == 1 ]] || fail "Strict RLS is upgrade-only; use native mode for full install"
 preflight
 python3 "$ROOT/tools/check-associations.py" || fail 'Association preflight failed'
 mkdir -p "$RELEASE_DIR" || exit 1
@@ -50,13 +50,23 @@ for kind in "${kinds[@]}"; do
   node "$ROOT/tools/check-angular-template.mjs" "$web" --if-available || fail 'Angular template syntax check failed'
   dest="$p/package/src/main/definitions"
   mkdir -p "$dest" || exit 1
-  cp -a "$ROOT/app/definitions/." "$dest/" || fail 'App definition staging failed'
+  # Clean only the generated definitions tree so stale seed/rule files cannot leak across builds.
+  [[ "$dest" == "$p/package/src/main/definitions" && ! -L "$dest" ]] || fail 'Unsafe generated definitions path'
+  rm -rf -- "$dest" || fail 'Cannot reset generated definitions'
+  mkdir -p "$dest" || exit 1
+  if [[ "$HS_RLS_MODE" == native && "$HS_UPGRADE" == 0 ]];then
+   python3 "$ROOT/tools/stage-fresh-rls.py" --check || fail 'Fresh native definitions out of sync'
+   cp -a "$ROOT/app/definitions/." "$dest/" || fail 'Native definition staging failed'
+  else
+   cp -a "$ROOT/app/legacy-definitions/." "$dest/" || fail 'App definition staging failed'
+  fi
   python3 "$ROOT/tools/configure-view-mapping.py" "$dest" || fail 'User mapping staging failed'
   if [[ "$HS_UPGRADE" == 1 ]];then
    find "$dest/db/record" -type f \( -name '*.data' -o -name '*.options' \) -delete || fail 'Could not omit demo seed files'
    info 'Upgrade package: seed files omitted'
   fi
   if [[ "$HS_RLS_MODE" == strict ]];then python3 "$ROOT/tools/stage-rls.py" "$dest/db" || fail "Strict RLS staging failed";fi
+  if [[ "$HS_RLS_MODE" == native && "$HS_UPGRADE" == 1 ]];then python3 "$ROOT/tools/stage-native-rls.py" "$dest/db" || fail "Native RLS staging failed";fi
 
  (cd "$p" && "${MAVEN[@]}" -B clean install) || fail "$kind Maven build failed"
  node "$ROOT/tools/check-angular-template.mjs" "$web" || fail 'Angular template syntax check failed; no release produced'

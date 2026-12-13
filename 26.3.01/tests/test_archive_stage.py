@@ -4,7 +4,7 @@ R=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('archive_stage',R/'tools/stage-archive-policy.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class ArchiveStage(unittest.TestCase):
  def test_review_only(self):
-  db=R/'app/definitions/db'
+  db=R/'app/legacy-definitions/db'
   with tempfile.TemporaryDirectory() as t:
    out=Path(t)/'review';m.stage(db,out)
    self.assertEqual(len(list(out.glob('*.def'))),3)

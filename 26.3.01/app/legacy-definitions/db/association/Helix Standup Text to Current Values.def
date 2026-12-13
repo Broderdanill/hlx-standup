@@ -1,0 +1,35 @@
+begin association definition
+   name           : com.hlx.standup:Helix Standup Text to Current Values
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1796900000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Text to Current Values",
+   definition     :   "tags": null,
+   definition     :   "description": "Helix Standup native relation; no automatic deletion.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "d31e136b-b33b-5fb3-a86a-ed3b25834a37",
+   definition     :   "nodeAId": "com.hlx.standup:Helix Standup Text",
+   definition     :   "nodeBId": "com.hlx.standup:Helix Standup Text Value",
+   definition     :   "nodeAName": "Has",
+   definition     :   "nodeBName": "Belongs to",
+   definition     :   "shouldCascadeDelete": false,
+   definition     :   "cardinality": "ONE_TO_MANY",
+   definition     :   "nodeAKeys": [
+   definition     :     536871000
+   definition     :   ],
+   definition     :   "nodeBKeys": [
+   definition     :     536871000
+   definition     :   ],
+   definition     :   "isEnabled": true,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "nodeAModality": "OPTIONAL",
+   definition     :   "enforceReferentialIntegrity": false
+   definition     : }
+end

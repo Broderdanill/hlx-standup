@@ -1,97 +1,108 @@
 begin schema data
    name           : com.hlx.standup:Helix Standup Template Question
-   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping><for
-   data-mapping   : m foreignKeyId="1" formName="com.hlx.standup:Helix Standup Template Question" mapType="embedded" primaryKeyId="1" /><element name="entryItem
-   data-mapping   : "><element dataType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2_Created_By"><f
-   data-mapping   : ieldMapping arFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" /></element><element d
-   data-mapping   : ataType="string" name="f5_Modified_By"><fieldMapping arFieldId="5" /></element><element dataType="dateTime" name="f6_Modified_Date"><fieldMa
-   data-mapping   : pping arFieldId="6" /></element><element dataType="string" name="f7_Status"><fieldMapping arFieldId="7" /></element><element dataType="strin
-   data-mapping   : g" name="f8_Description"><fieldMapping arFieldId="8" /></element><element dataType="string" name="f16_Notifier_Listening"><fieldMapping arFi
-   data-mapping   : eldId="16" /></element><element dataType="string" name="f379_ID"><fieldMapping arFieldId="379" /></element><element dataType="string" name="
-   data-mapping   : f536870913_Key"><fieldMapping arFieldId="536870913" /></element><element dataType="string" name="f536870914_Name"><fieldMapping arFieldId="5
-   data-mapping   : 36870914" /></element><element dataType="string" name="f536870915_Category"><fieldMapping arFieldId="536870915" /></element><element dataTyp
-   data-mapping   : e="string" name="f536870916_Scope_Key"><fieldMapping arFieldId="536870916" /></element><element dataType="int" name="f536870918_Version"><fi
-   data-mapping   : eldMapping arFieldId="536870918" /></element><element dataType="string" name="f536870919_Enabled"><fieldMapping arFieldId="536870919" /></el
-   data-mapping   : ement><element dataType="string" name="f536871000_Native_Revision"><fieldMapping arFieldId="536871000" /></element><element dataType="int" n
-   data-mapping   : ame="f536871040_Position"><fieldMapping arFieldId="536871040" /></element><element dataType="string" name="f536871041_Question"><fieldMappin
-   data-mapping   : g arFieldId="536871041" /></element><element dataType="string" name="f536871004_template_ID"><fieldMapping arFieldId="536871004" /></element
-   data-mapping   : ></element></formMapping></element></arDocMapping>
-   data           : <?xml version="1.0" encoding="utf-8"?><entryList><entryItem><f1_Display_ID>000000000000001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By
-   data           : ><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:0
-   data           : 0</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listening</f16_N
-   data           : otifier_Listening><f379_ID>ODBINOLPFOOKFFGBJACGCNBDKFEHBEHB</f379_ID><f536870913_Key>ODBINOLPFOOKFFGBJACGCNBDKFEHBEHB</f536870913_Key><f5368
-   data           : 70914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>STANDARD</f536870916_Sc
-   data           : ope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-STANDARD</f5368
-   data           : 71000_Native_Revision><f536871040_Position>0</f536871040_Position><f536871041_Question>Vad gjorde jag igår?</f536871041_Question><f536871004
-   data           : _template_ID>STANDARD</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_C
-   data           : reated_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:0
-   data           : 0:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listeni
-   data           : ng</f16_Notifier_Listening><f379_ID>BJCHHNPPIHFCFPEBKDGGEBEPHNCMMJCN</f379_ID><f536870913_Key>BJCHHNPPIHFCFPEBKDGGEBEPHNCMMJCN</f536870913_K
-   data           : ey><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>STANDARD</f536
-   data           : 870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-STANDA
-   data           : RD</f536871000_Native_Revision><f536871040_Position>1</f536871040_Position><f536871041_Question>Vad ska jag göra idag?</f536871041_Question>
-   data           : <f536871004_template_ID>STANDARD</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By
-   data           : >Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026
-   data           : -11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>
-   data           : Not Listening</f16_Notifier_Listening><f379_ID>OBLNMJNCBIJNFKIBLPCHEFCPIGLDDMLB</f379_ID><f536870913_Key>OBLNMJNCBIJNFKIBLPCHEFCPIGLDDMLB</f
-   data           : 536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>STA
-   data           : NDARD</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>
-   data           : SEED-STANDARD</f536871000_Native_Revision><f536871040_Position>2</f536871040_Position><f536871041_Question>Behöver jag hjälp eller har jag b
-   data           : lockers?</f536871041_Question><f536871004_template_ID>STANDARD</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>000000000000004
-   data           : </f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modi
-   data           : fied_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Descri
-   data           : ption><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>ILENCHGMFJLFFGKNLPIPLLFPMOGFKKGF</f379_ID><f536870913_Key>ILENC
-   data           : HGMFJLFFGKNLPIPLLFPMOGFKKGF</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Cate
-   data           : gory><f536870916_Scope_Key>SHORT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><
-   data           : f536871000_Native_Revision>SEED-SHORT</f536871000_Native_Revision><f536871040_Position>0</f536871040_Position><f536871041_Question>Vad är vi
-   data           : ktigast idag?</f536871041_Question><f536871004_template_ID>SHORT</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>0000000000000
-   data           : 05</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Mo
-   data           : dified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Desc
-   data           : ription><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>HMDPMHANJBHNFIPILILOFFHBGIBFGHHL</f379_ID><f536870913_Key>HMD
-   data           : PMHANJBHNFIPILILOFFHBGIBFGHHL</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Ca
-   data           : tegory><f536870916_Scope_Key>SHORT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled
-   data           : ><f536871000_Native_Revision>SEED-SHORT</f536871000_Native_Revision><f536871040_Position>1</f536871040_Position><f536871041_Question>Behöver
-   data           :  jag hjälp?</f536871041_Question><f536871004_template_ID>SHORT</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>000000000000006
-   data           : </f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modi
-   data           : fied_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Descri
-   data           : ption><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>CNLFJEFOMGJJFDIJIDJLHEIAAIHCFBAK</f379_ID><f536870913_Key>CNLFJ
-   data           : EFOMGJJFDIJIDJLHEIAAIHCFBAK</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Cate
-   data           : gory><f536870916_Scope_Key>SUPPORT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled
-   data           : ><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f536871040_Position>0</f536871040_Position><f536871041_Question>Ärend
-   data           : en sedan sist</f536871041_Question><f536871004_template_ID>SUPPORT</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>00000000000
-   data           : 0007</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_
-   data           : Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_De
-   data           : scription><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>OJCFKNIGICOLFPENJDADDFLDFDMMBCAN</f379_ID><f536870913_Key>O
-   data           : JCFKNIGICOLFPENJDADDFLDFDMMBCAN</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_
-   data           : Category><f536870916_Scope_Key>SUPPORT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Ena
-   data           : bled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f536871040_Position>1</f536871040_Position><f536871041_Question>P
-   data           : rioriteringar idag</f536871041_Question><f536871004_template_ID>SUPPORT</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>000000
-   data           : 000000008</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo
-   data           : </f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</
-   data           : f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>MKHDBIMEIAOCFOLBJEFHFLHJAOGGDOFK</f379_ID><f536870913_
-   data           : Key>MKHDBIMEIAOCFOLBJEFHFLHJAOGGDOFK</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f53687
-   data           : 0915_Category><f536870916_Scope_Key>SUPPORT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f53687091
-   data           : 9_Enabled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f536871040_Position>2</f536871040_Position><f536871041_Quest
-   data           : ion>Hinder och hjälp</f536871041_Question><f536871004_template_ID>SUPPORT</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>0000
-   data           : 00000000009</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>De
-   data           : mo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question
-   data           : </f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>OGLGEOMOLCIHFCNNKBOBACJFKNKBAKKO</f379_ID><f53687091
-   data           : 3_Key>OGLGEOMOLCIHFCNNKBOBACJFKNKBAKKO</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536
-   data           : 870915_Category><f536870916_Scope_Key>SPRINT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f5368709
-   data           : 19_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871040_Position>0</f536871040_Position><f536871041_Quest
-   data           : ion>Framsteg mot sprintmålet</f536871041_Question><f536871004_template_ID>SPRINT</f536871004_template_ID></entryItem><entryItem><f1_Display_
-   data           : ID>000000000000010</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modifie
-   data           : d_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Q
-   data           : uestion</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>EGNAKIBHFAHFFOEDJABKBGEGADAJGHBI</f379_ID><f5
-   data           : 36870913_Key>EGNAKIBHFAHFFOEDJABKBGEGADAJGHBI</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIV
-   data           : E</f536870915_Category><f536870916_Scope_Key>SPRINT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f
-   data           : 536870919_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871040_Position>1</f536871040_Position><f53687104
-   data           : 1_Question>Nästa steg</f536871041_Question><f536871004_template_ID>SPRINT</f536871004_template_ID></entryItem><entryItem><f1_Display_ID>0000
-   data           : 00000000011</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>De
-   data           : mo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question
-   data           : </f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>AJLBFONGOPNCFHPLICJCKKLAKIJJGGNM</f379_ID><f53687091
-   data           : 3_Key>AJLBFONGOPNCFHPLICJCKKLAKIJJGGNM</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536
-   data           : 870915_Category><f536870916_Scope_Key>SPRINT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f5368709
-   data           : 19_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871040_Position>2</f536871040_Position><f536871041_Quest
-   data           : ion>Risker och blockers</f536871041_Question><f536871004_template_ID>SPRINT</f536871004_template_ID></entryItem></entryList>
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping
+   data-mapping   : ><form foreignKeyId="1" formName="com.hlx.standup:Helix Standup Template Question" mapType="embedded" primaryKeyId="1" /><element name=
+   data-mapping   : "entryItem"><element dataType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2
+   data-mapping   : _Created_By"><fieldMapping arFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" />
+   data-mapping   : </element><element dataType="string" name="f5_Modified_By"><fieldMapping arFieldId="5" /></element><element dataType="dateTime" name="f
+   data-mapping   : 6_Modified_Date"><fieldMapping arFieldId="6" /></element><element dataType="string" name="f7_Status"><fieldMapping arFieldId="7" /></el
+   data-mapping   : ement><element dataType="string" name="f8_Description"><fieldMapping arFieldId="8" /></element><element dataType="string" name="f16_Not
+   data-mapping   : ifier_Listening"><fieldMapping arFieldId="16" /></element><element dataType="string" name="f379_ID"><fieldMapping arFieldId="379" /></e
+   data-mapping   : lement><element dataType="string" name="f536870913_Key"><fieldMapping arFieldId="536870913" /></element><element dataType="string" name
+   data-mapping   : ="f536870914_Name"><fieldMapping arFieldId="536870914" /></element><element dataType="string" name="f536870915_Category"><fieldMapping 
+   data-mapping   : arFieldId="536870915" /></element><element dataType="string" name="f536870916_Scope_Key"><fieldMapping arFieldId="536870916" /></elemen
+   data-mapping   : t><element dataType="int" name="f536870918_Version"><fieldMapping arFieldId="536870918" /></element><element dataType="string" name="f5
+   data-mapping   : 36870919_Enabled"><fieldMapping arFieldId="536870919" /></element><element dataType="string" name="f536871000_Native_Revision"><fieldMa
+   data-mapping   : pping arFieldId="536871000" /></element><element dataType="int" name="f536871040_Position"><fieldMapping arFieldId="536871040" /></elem
+   data-mapping   : ent><element dataType="string" name="f536871041_Question"><fieldMapping arFieldId="536871041" /></element><element dataType="string" na
+   data-mapping   : me="f536871004_template_ID"><fieldMapping arFieldId="536871004" /></element><element dataType="string" name="f536871090_RLS_Readers_Inp
+   data-mapping   : ut"><fieldMapping arFieldId="536871090" /></element></element></formMapping></element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList><entryItem><f1_Display_ID>000000000000001</f1_Display_ID><f2_Created_By>Demo</f2_Creat
+   data           : ed_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:
+   data           : 00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not L
+   data           : istening</f16_Notifier_Listening><f379_ID>ODBINOLPFOOKFFGBJACGCNBDKFEHBEHB</f379_ID><f536870913_Key>ODBINOLPFOOKFFGBJACGCNBDKFEHBEHB</f
+   data           : 536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Ke
+   data           : y>STANDARD</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native
+   data           : _Revision>SEED-STANDARD</f536871000_Native_Revision><f536871040_Position>0</f536871040_Position><f536871041_Question>Vad gjorde jag igå
+   data           : r?</f536871041_Question><f536871004_template_ID>STANDARD</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f5
+   data           : 36871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_
+   data           : Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:0
+   data           : 0</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listening</
+   data           : f16_Notifier_Listening><f379_ID>BJCHHNPPIHFCFPEBKDGGEBEPHNCMMJCN</f379_ID><f536870913_Key>BJCHHNPPIHFCFPEBKDGGEBEPHNCMMJCN</f536870913_
+   data           : Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>STANDARD
+   data           : </f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>
+   data           : SEED-STANDARD</f536871000_Native_Revision><f536871040_Position>1</f536871040_Position><f536871041_Question>Vad ska jag göra idag?</f536
+   data           : 871041_Question><f536871004_template_ID>STANDARD</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090
+   data           : _RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_
+   data           : Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Mo
+   data           : dified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listening</f16_Noti
+   data           : fier_Listening><f379_ID>OBLNMJNCBIJNFKIBLPCHEFCPIGLDDMLB</f379_ID><f536870913_Key>OBLNMJNCBIJNFKIBLPCHEFCPIGLDDMLB</f536870913_Key><f53
+   data           : 6870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>STANDARD</f53687
+   data           : 0916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-STA
+   data           : NDARD</f536871000_Native_Revision><f536871040_Position>2</f536871040_Position><f536871041_Question>Behöver jag hjälp eller har jag bloc
+   data           : kers?</f536871041_Question><f536871004_template_ID>STANDARD</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2<
+   data           : /f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><
+   data           : f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+0
+   data           : 0:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listenin
+   data           : g</f16_Notifier_Listening><f379_ID>ILENCHGMFJLFFGKNLPIPLLFPMOGFKKGF</f379_ID><f536870913_Key>ILENCHGMFJLFFGKNLPIPLLFPMOGFKKGF</f5368709
+   data           : 13_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>SHORT
+   data           : </f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>
+   data           : SEED-SHORT</f536871000_Native_Revision><f536871040_Position>0</f536871040_Position><f536871041_Question>Vad är viktigast idag?</f536871
+   data           : 041_Question><f536871004_template_ID>SHORT</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_R
+   data           : eaders_Input></entryItem><entryItem><f1_Display_ID>000000000000005</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2
+   data           : 026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified
+   data           : _Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_L
+   data           : istening><f379_ID>HMDPMHANJBHNFIPILILOFFHBGIBFGHHL</f379_ID><f536870913_Key>HMDPMHANJBHNFIPILILOFFHBGIBFGHHL</f536870913_Key><f53687091
+   data           : 4_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>SHORT</f536870916_Scop
+   data           : e_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SHORT</f5368
+   data           : 71000_Native_Revision><f536871040_Position>1</f536871040_Position><f536871041_Question>Behöver jag hjälp?</f536871041_Question><f536871
+   data           : 004_template_ID>SHORT</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryI
+   data           : tem><entryItem><f1_Display_ID>000000000000006</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00
+   data           : :00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New<
+   data           : /f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>CNL
+   data           : FJEFOMGJJFDIJIDJLHEIAAIHCFBAK</f379_ID><f536870913_Key>CNLFJEFOMGJJFDIJIDJLHEIAAIHCFBAK</f536870913_Key><f536870914_Name>Template Quest
+   data           : ion</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>SUPPORT</f536870916_Scope_Key><f536870918_V
+   data           : ersion>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revi
+   data           : sion><f536871040_Position>0</f536871040_Position><f536871041_Question>Ärenden sedan sist</f536871041_Question><f536871004_template_ID>S
+   data           : UPPORT</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem>
+   data           : <f1_Display_ID>000000000000007</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created
+   data           : _Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_
+   data           : Description>Template Question</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>OJCFKNIGICOLFPENJD
+   data           : ADDFLDFDMMBCAN</f379_ID><f536870913_Key>OJCFKNIGICOLFPENJDADDFLDFDMMBCAN</f536870913_Key><f536870914_Name>Template Question</f536870914
+   data           : _Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>SUPPORT</f536870916_Scope_Key><f536870918_Version>1</f5368
+   data           : 70918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f53687104
+   data           : 0_Position>1</f536871040_Position><f536871041_Question>Prioriteringar idag</f536871041_Question><f536871004_template_ID>SUPPORT</f53687
+   data           : 1004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID
+   data           : >000000000000008</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modi
+   data           : fied_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Te
+   data           : mplate Question</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>MKHDBIMEIAOCFOLBJEFHFLHJAOGGDOFK
+   data           : </f379_ID><f536870913_Key>MKHDBIMEIAOCFOLBJEFHFLHJAOGGDOFK</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870
+   data           : 915_Category>NATIVE</f536870915_Category><f536870916_Scope_Key>SUPPORT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version>
+   data           : <f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f536871040_Position>2</
+   data           : f536871040_Position><f536871041_Question>Hinder och hjälp</f536871041_Question><f536871004_template_ID>SUPPORT</f536871004_template_ID>
+   data           : <f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000000000000009<
+   data           : /f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_
+   data           : Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</
+   data           : f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>OGLGEOMOLCIHFCNNKBOBACJFKNKBAKKO</f379_ID><f53687
+   data           : 0913_Key>OGLGEOMOLCIHFCNNKBOBACJFKNKBAKKO</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATI
+   data           : VE</f536870915_Category><f536870916_Scope_Key>SPRINT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enable
+   data           : d>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871040_Position>0</f536871040_Position
+   data           : ><f536871041_Question>Framsteg mot sprintmålet</f536871041_Question><f536871004_template_ID>SPRINT</f536871004_template_ID><f536871090_
+   data           : RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000000000000010</f1_Display_
+   data           : ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By>
+   data           : <f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Descripti
+   data           : on><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>EGNAKIBHFAHFFOEDJABKBGEGADAJGHBI</f379_ID><f536870913_Key>EGN
+   data           : AKIBHFAHFFOEDJABKBGEGADAJGHBI</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f5368709
+   data           : 15_Category><f536870916_Scope_Key>SPRINT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870
+   data           : 919_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871040_Position>1</f536871040_Position><f536871041
+   data           : _Question>Nästa steg</f536871041_Question><f536871004_template_ID>SPRINT</f536871004_template_ID><f536871090_RLS_Readers_Input>test_use
+   data           : r,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000000000000011</f1_Display_ID><f2_Created_By>Demo</f2
+   data           : _Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-
+   data           : 27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Template Question</f8_Description><f16_Notifier_Listening
+   data           : >Not Listening</f16_Notifier_Listening><f379_ID>AJLBFONGOPNCFHPLICJCKKLAKIJJGGNM</f379_ID><f536870913_Key>AJLBFONGOPNCFHPLICJCKKLAKIJJG
+   data           : GNM</f536870913_Key><f536870914_Name>Template Question</f536870914_Name><f536870915_Category>NATIVE</f536870915_Category><f536870916_Sc
+   data           : ope_Key>SPRINT</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Na
+   data           : tive_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871040_Position>2</f536871040_Position><f536871041_Question>Risker och block
+   data           : ers</f536871041_Question><f536871004_template_ID>SPRINT</f536871004_template_ID><f536871090_RLS_Readers_Input>test_user,test_user2</f53
+   data           : 6871090_RLS_Readers_Input></entryItem></entryList>
 end

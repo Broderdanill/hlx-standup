@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Three-account RLS acceptance test. Only synthetic RLS probe rows are created, updated and deleted.
 Read-only checks on optional existing native Profile IDs. RX login hotfix: independent cookie sessions; no server-side logout (sessions expire by policy). No authentication response body or credential headers printed. Selected error messages are redacted; review before sharing.
+0.10.34 test hotfix: exact wrapped 404 is accepted only for custom probe reads.
 A green result is specific to the tested record/server, NOT a certification of production RLS.
 """
 import argparse, getpass, json, os, sys, http.cookiejar, re, urllib.parse as u, urllib.request as req, urllib.error, uuid
@@ -89,13 +90,24 @@ def diagnose():
  found=list(walk(obj))[:12]
  for k,v in found:print('DIAG: '+k+'='+redact(v),file=sys.stderr)
  if not found:print('DIAG: No recognized error fields in JSON response; body omitted.',file=sys.stderr)
-def denied(code, body, allowed=(401,403,404)):
- # Helix sometimes wraps JAX-RS 403 as ARERR 8790. Do not accept generic HTTP 500.
- if code in allowed:return True
- if code!=500 or 403 not in allowed:return False
+def denied(code, body, allowed=(403,404), *, custom_probe_read=False):
+ # Authenticated sessions must not pass a denial test merely because login expired (401).
+ # Accept only exact Helix wrappers, and wrapped 404 only on our known custom GET.
+ if code in allowed and code in (403,404):return True
+ if code!=500:return False
  try:obj=json.loads(body)
  except (ValueError,UnicodeError):return False
- return isinstance(obj,list) and len(obj)==1 and isinstance(obj[0],dict) and obj[0].get('messageNumber')==8790 and obj[0].get('appendedText')=='HTTP 403 Forbidden'
+ if not (isinstance(obj,list) and len(obj)==1 and isinstance(obj[0],dict)):
+  return False
+ row=obj[0]
+ if row.get('messageType')!='ERROR' or row.get('messageNumber')!=8790:return False
+ if 403 in allowed and row.get('appendedText')=='HTTP 403 Forbidden':
+  print('DIAG: ARERR 8790 wraps HTTP 403 (expected denial)',flush=True)
+  return True
+ if custom_probe_read and 404 in allowed and row.get('appendedText')=='HTTP 404 Not Found':
+  print('DIAG: ARERR 8790 wraps HTTP 404 (custom probe read; expected denial)',flush=True)
+  return True
+ return False
 def check(condition,label):
  if not condition:
   diagnose();raise RuntimeError('FAIL: '+label)
@@ -137,11 +149,12 @@ try:
   print('PASS: authentication only; no records modified')
   raise SystemExit(0)
  # Read-only self-context control; a failure stops before any mutation.
- for token,who,expected in [(admin,'Admin',True),(member,'Member',False),(outsider,'Outsider',False)]:
+ for token,who,expected,expected_login in [(admin,'Admin',True,a.admin),(member,'Member',False,a.member),(outsider,'Outsider',False,a.outsider)]:
   code,b=call('/api/com.hlx.standup/server-access/context',token)
   check(code==200,who+' can access own server context')
-  ctx=json.loads(b);check(ctx.get('release')=='0.10.21' and ctx.get('nativeAdmin') is expected,who+' native admin status matches expected')
-  print('CONTEXT '+who+': '+json.dumps({k:ctx.get(k) for k in ('nativeAdmin','securityContextPresent','principalPresent')}),flush=True)
+  ctx=json.loads(b);check(ctx.get('release')=='0.10.34' and ctx.get('nativeAdmin') is expected,who+' native admin status matches expected')
+  print('CONTEXT '+who+': '+json.dumps({k:ctx.get(k) for k in ('nativeAdmin','securityContextPresent','principalPresent','identityResolved','nativeLogin','identitySource')}),flush=True)
+  check(ctx.get('identityResolved') is True and ctx.get('nativeLogin')==expected_login and ctx.get('identitySource')=='ExpressionService:$USER$',who+' native login matches authenticated account')
  # Positive control: prove administrator endpoint is deployed and accessible.
  code,b=call('/api/com.hlx.standup/server-pilot/security-audit',admin)
  check(code==200,'Administrator can access server security audit')
@@ -151,7 +164,7 @@ try:
  check('Standup Pilot Readers' in (rows_audit[0].get('labels') or []),'Native pilot security label exists')
  # Both normal test accounts must be denied administrator-only resource access.
  for token in (member,outsider):
-  code,b=call('/api/com.hlx.standup/server-pilot/security-audit',token);check(denied(code,b,(401,403)),'Normal account is not administrator')
+  code,b=call('/api/com.hlx.standup/server-pilot/security-audit',token);check(denied(code,b,(403,)),'Normal account is not administrator')
  if a.context_only:
   print('PASS: context and audit only; no records modified')
   raise SystemExit(0)
@@ -171,7 +184,10 @@ try:
  def rows(token):
   q=u.urlencode({'dataPageType':'com.bmc.arsys.rx.application.record.datapage.RecordInstanceDataPageQuery','recorddefinition':record,'queryExpression':f"'536870913' = \"{key}\"",'propertySelection':'379,536870913,8','pageSize':'10','startIndex':'0'})
   code,b=call('/api/rx/application/datapage?'+q,token)
-  return code,json.loads(b).get('data',[]) if code==200 else [],b
+  if code!=200:return code,[],b
+  obj=json.loads(b)
+  check(isinstance(obj,dict) and isinstance(obj.get('data'),list),'Native DataPage response contains a data list')
+  return code,obj['data'],b
  def allow(token,who):
   code,b=call(native,token);check(code==200,who+' can read native by ID');obj=json.loads(b);check(obj.get('id')==rid or str(obj.get('fieldInstances',{}).get('379',{}).get('value'))==rid,who+' reads correct record ID')
   code,rr,_=rows(token);check(code==200 and len(rr)==1,who+' can find probe in native data page')
@@ -179,14 +195,14 @@ try:
  def deny(token,who):
   code,b=call(native,token);check(denied(code,b),who+' denied native ID read')
   code,rr,b=rows(token);check(denied(code,b) or code==200 and not rr,who+' denied native query')
-  code,b=call(path,token);check(denied(code,b),who+' denied custom resource read')
+  code,b=call(path,token);check(denied(code,b,custom_probe_read=True),who+' denied custom resource read')
  original=allow(admin,'Admin');allow(member,'Member');deny(outsider,'Outsider')
  # Positive control: same native PUT route and a valid full record body. Only synthetic data.
  original['fieldInstances']['8']['value']='Administrator write control';code,_=call(native,admin,original,method='PUT');check(200<=code<300,'Admin can write same native record')
  code,b=call(native,admin);check(code==200 and json.loads(b)['fieldInstances']['8']['value']=='Administrator write control','Admin write persisted')
- m=allow(member,'Member after admin write');m['fieldInstances']['8']['value']='Unprivileged write attempt';code,b=call(native,member,m,method='PUT');check(denied(code,b,(401,403,404)),'Member denied direct write')
+ m=allow(member,'Member after admin write');m['fieldInstances']['8']['value']='Unprivileged write attempt';code,b=call(native,member,m,method='PUT');check(denied(code,b,(403,404)),'Member denied direct write')
  code,b=call(native,admin);check(code==200 and json.loads(b)['fieldInstances']['8']['value']=='Administrator write control','Read-only probe remained unchanged')
- code,b=call(path+'/revoke',member,{});check(denied(code,b,(401,403)),'Member denied ACL change')
+ code,b=call(path+'/revoke',member,{});check(denied(code,b,(403,)),'Member denied ACL change')
  code,_=call(path+'/revoke',admin,{});check(200<=code<300,'Admin revokes user label without deleting row');allow(admin,'Admin after revocation');deny(member,'Former member');deny(outsider,'Outsider after revocation')
  if a.profile:
   endpoint='/api/com.hlx.standup/server-access/membership/'+u.quote(a.profile,safe='')

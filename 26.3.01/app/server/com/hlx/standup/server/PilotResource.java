@@ -21,8 +21,7 @@ import static com.hlx.standup.server.MeetingMachine.*;
 public class PilotResource implements RestfulResource {
     private static String requireAdmin(SecurityContext ctx){
         AccessResource.admin();
-        if(ctx==null||ctx.getUserPrincipal()==null)throw new WebApplicationException(403);
-        String actor=ctx.getUserPrincipal().getName();if(actor==null||actor.isBlank()||actor.length()>150)throw new WebApplicationException(403);return actor;
+        return AccessResource.actor(ctx);
     }
     @GET @Path("/{scope}") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)
     public Map<String,Object> get(@Context SecurityContext context,@PathParam("scope") String scope){
@@ -56,9 +55,10 @@ public class PilotResource implements RestfulResource {
     public Map<String,Object> rollbackProbe(@Context SecurityContext context,@PathParam("scope") String scope) {
         String actor=requireAdmin(context);
         if(scope==null||!scope.matches("PILOT-rollback-[A-Za-z0-9_-]{1,40}"))throw new WebApplicationException(400);
-        PilotStore store=new PilotStore();if(store.latest(scope)!=null)throw new WebApplicationException(409);
-        String id=UUID.randomUUID().toString();
+        PilotStore store=new PilotStore();if(store.latest(scope)!=null)throw new WebApplicationException(400);
+        String id=key(scope+"-receipt");if(store.receipt(id)!=null)throw new WebApplicationException(400);
         State next=apply(null,scope,actor,id,0,"start",Map.of("name","Rollback probe","members",List.of(Map.of("id","synthetic","name","Synthetic")),"questions",List.of("Rollback?"),"reorder",false),System.currentTimeMillis());
+        next=checked(new State(next.scope(),next.version(),next.revision(),next.meeting(),next.name(),next.leader(),next.started(),next.ended(),next.readyAt(),next.activeSince(),next.paused(),next.reorder(),next.speakers(),List.of(new Topic(id,"followup","Synthetic rollback topic","","","",false,false,false)),next.questions()));
         store.append(next,"start","","ROLLBACK_PROBE");
         if(!next.equals(store.read(store.receipt(id))))throw new IllegalStateException("Probe readback mismatch");
         // Explicit exception after successful write/readback; transaction must roll back.

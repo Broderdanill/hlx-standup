@@ -13,7 +13,7 @@ class Tree(HTMLParser):
  def handle_endtag(self,tag):
   assert self.stack and self.stack[-1][0]==tag,(tag,self.stack[-5:]);self.stack.pop()
 t=Tree();t.feed(source);assert not t.stack
-for child,parent in [('hs-join-settings','hs-member-section'),('hs-question-head','hs-question-section'),('hs-question-admin','hs-question-section')]:
+for child,parent in [('hs-join-settings','hs-member-section'),('hs-question-head','hs-question-section'),('hs-question-admin','hs-question-modal')]:
  n=[x for x in t.nodes if child in x[0]];assert len(n)==1;assert any(parent in c for c in n[0][1]),(child,parent)
 assert len([x for x in t.nodes if 'hs-stats-page' in x[0]])==2
 assert 'backFromPage()' in source and 'Tillbaka till inställningar' in source

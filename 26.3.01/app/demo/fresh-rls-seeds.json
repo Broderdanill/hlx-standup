@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "accounts": [
+    "test_user",
+    "test_user2"
+  ],
+  "teams": {
+    "ATLAS": [
+      "test_user"
+    ],
+    "ORION": [
+      "test_user2"
+    ],
+    "NOVA": [
+      "test_user",
+      "test_user2"
+    ],
+    "FLUX": []
+  },
+  "rows": [
+    {
+      "kind": "Profile",
+      "id": "JLNHPHDHFDMPIOEAGABFPNLALLNLEHLG",
+      "key": "ATLAS-DAILY",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Profile",
+      "id": "GKLOHLMKDIJEHEHOAFFGLDGILIEPLPMC",
+      "key": "ATLAS-SPRINT",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Profile",
+      "id": "AEJDJAPGNOILNNLMKLIHEPGDPBNIBFFG",
+      "key": "FLUX-DAILY",
+      "scope": "FLUX",
+      "readers": []
+    },
+    {
+      "kind": "Profile",
+      "id": "KFKJAMGHNCJPNBGFBGOPHAKAINAGBBDG",
+      "key": "NOVA-DAILY",
+      "scope": "NOVA",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Profile",
+      "id": "KJBEBCEBKPDDKHJBBDELHIKPJNHIBJJL",
+      "key": "ORION-DAILY",
+      "scope": "ORION",
+      "readers": [
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team",
+      "id": "HHOGOOPBIMIFAAFLKGEIKOKPHNJJOOJH",
+      "key": "ATLAS",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Team",
+      "id": "JJAOMAIAEGCCNEJOKOCJABELIHKFEMIN",
+      "key": "FLUX",
+      "scope": "GLOBAL",
+      "readers": []
+    },
+    {
+      "kind": "Team",
+      "id": "PAJEDNDONPBJEPNFBKJHAOIBNJIBGPGE",
+      "key": "NOVA",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team",
+      "id": "FGFEOMMNAINCFCNHGJIMJHINHOJKFNPJ",
+      "key": "ORION",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "BDGLKIFNHBANFDNCLEHDLCNNFMGPANJC",
+      "key": "BDGLKIFNHBANFDNCLEHDLCNNFMGPANJC",
+      "scope": "FLUX",
+      "readers": []
+    },
+    {
+      "kind": "Team Member",
+      "id": "BGLGILJAFFHKFABDKBHHEHLPGBEFALDA",
+      "key": "BGLGILJAFFHKFABDKBHHEHLPGBEFALDA",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "DKKKICKADOHMFAAGIGNJLONPIBIOABBK",
+      "key": "DKKKICKADOHMFAAGIGNJLONPIBIOABBK",
+      "scope": "NOVA",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "FICDHLJLKAPDFHIIJKAMGDGFKHGLLEOD",
+      "key": "FICDHLJLKAPDFHIIJKAMGDGFKHGLLEOD",
+      "scope": "FLUX",
+      "readers": []
+    },
+    {
+      "kind": "Team Member",
+      "id": "GIKKPFPKHPPBFIIEJICJCGPLFHCOJJIG",
+      "key": "GIKKPFPKHPPBFIIEJICJCGPLFHCOJJIG",
+      "scope": "ORION",
+      "readers": [
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "GOAKDIIIGKMGFDNOKEMDNLEIADOHBGLF",
+      "key": "GOAKDIIIGKMGFDNOKEMDNLEIADOHBGLF",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "HBFJLBJIDLHPFPLCIINIALIKAAGPILKL",
+      "key": "HBFJLBJIDLHPFPLCIINIALIKAAGPILKL",
+      "scope": "NOVA",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "HNHKDBMNHOMNFMEEJPNLCBLMPDHDPAAC",
+      "key": "HNHKDBMNHOMNFMEEJPNLCBLMPDHDPAAC",
+      "scope": "ORION",
+      "readers": [
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "IAKGNAKMGOEMFECGIOBOEDNOHNKEEFEE",
+      "key": "IAKGNAKMGOEMFECGIOBOEDNOHNKEEFEE",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "IOJLIGJOLMBEFJGKINIABMLGDIBPCPLN",
+      "key": "IOJLIGJOLMBEFJGKINIABMLGDIBPCPLN",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "JAGLDBCIMFAFFGGOKBOCACGOLGHIJMJM",
+      "key": "JAGLDBCIMFAFFGGOKBOCACGOLGHIJMJM",
+      "scope": "ORION",
+      "readers": [
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "KPEFDJPKOJHGFKLJILMLKEKBPCNDGAAK",
+      "key": "KPEFDJPKOJHGFKLJILMLKEKBPCNDGAAK",
+      "scope": "ATLAS",
+      "readers": [
+        "test_user"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "LIGFENILAODHFMLNLGMIIAGMMJBPCCAP",
+      "key": "LIGFENILAODHFMLNLGMIIAGMMJBPCCAP",
+      "scope": "NOVA",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "LIKGDOBHGDCNFNIAJGOLJAONHNIKPEHC",
+      "key": "LIKGDOBHGDCNFNIAJGOLJAONHNIKPEHC",
+      "scope": "ORION",
+      "readers": [
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Team Member",
+      "id": "LJOIJNFBHEGFFKKMIHNHLJIJKDIGNCLB",
+      "key": "LJOIJNFBHEGFFKKMIHNHLJIJKDIGNCLB",
+      "scope": "FLUX",
+      "readers": []
+    },
+    {
+      "kind": "Team Member",
+      "id": "NKOBJFDLDENEFPPMLPAMHELPOGDNEEAI",
+      "key": "NKOBJFDLDENEFPPMLPAMHELPOGDNEEAI",
+      "scope": "FLUX",
+      "readers": []
+    },
+    {
+      "kind": "Template",
+      "id": "GCKCHAHFFPKELFNKACOBBJADPHJFPAHJ",
+      "key": "SHORT",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template",
+      "id": "EDJBIDKBDDFEAHJAFFLKJMGOGKKGECCF",
+      "key": "SPRINT",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template",
+      "id": "BCPOIOFBMLEMJFHCJIGAJGJIMLKNCBCM",
+      "key": "STANDARD",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template",
+      "id": "HPANOICBKMOGEFIBMKPCNOADHANNNBOB",
+      "key": "SUPPORT",
+      "scope": "GLOBAL",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "AJLBFONGOPNCFHPLICJCKKLAKIJJGGNM",
+      "key": "AJLBFONGOPNCFHPLICJCKKLAKIJJGGNM",
+      "scope": "SPRINT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "BJCHHNPPIHFCFPEBKDGGEBEPHNCMMJCN",
+      "key": "BJCHHNPPIHFCFPEBKDGGEBEPHNCMMJCN",
+      "scope": "STANDARD",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "CNLFJEFOMGJJFDIJIDJLHEIAAIHCFBAK",
+      "key": "CNLFJEFOMGJJFDIJIDJLHEIAAIHCFBAK",
+      "scope": "SUPPORT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "EGNAKIBHFAHFFOEDJABKBGEGADAJGHBI",
+      "key": "EGNAKIBHFAHFFOEDJABKBGEGADAJGHBI",
+      "scope": "SPRINT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "HMDPMHANJBHNFIPILILOFFHBGIBFGHHL",
+      "key": "HMDPMHANJBHNFIPILILOFFHBGIBFGHHL",
+      "scope": "SHORT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "ILENCHGMFJLFFGKNLPIPLLFPMOGFKKGF",
+      "key": "ILENCHGMFJLFFGKNLPIPLLFPMOGFKKGF",
+      "scope": "SHORT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "MKHDBIMEIAOCFOLBJEFHFLHJAOGGDOFK",
+      "key": "MKHDBIMEIAOCFOLBJEFHFLHJAOGGDOFK",
+      "scope": "SUPPORT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "OBLNMJNCBIJNFKIBLPCHEFCPIGLDDMLB",
+      "key": "OBLNMJNCBIJNFKIBLPCHEFCPIGLDDMLB",
+      "scope": "STANDARD",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "ODBINOLPFOOKFFGBJACGCNBDKFEHBEHB",
+      "key": "ODBINOLPFOOKFFGBJACGCNBDKFEHBEHB",
+      "scope": "STANDARD",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "OGLGEOMOLCIHFCNNKBOBACJFKNKBAKKO",
+      "key": "OGLGEOMOLCIHFCNNKBOBACJFKNKBAKKO",
+      "scope": "SPRINT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    },
+    {
+      "kind": "Template Question",
+      "id": "OJCFKNIGICOLFPENJDADDFLDFDMMBCAN",
+      "key": "OJCFKNIGICOLFPENJDADDFLDFDMMBCAN",
+      "scope": "SUPPORT",
+      "readers": [
+        "test_user",
+        "test_user2"
+      ]
+    }
+  ]
+}

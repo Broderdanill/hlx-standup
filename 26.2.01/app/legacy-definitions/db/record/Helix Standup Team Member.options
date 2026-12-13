@@ -1,0 +1,4 @@
+IgnoreRuleExecution=false
+DuplicateDataActionType=MERGE
+Name=com.hlx.standup\:Helix Standup Team Member
+ImportOrder=0

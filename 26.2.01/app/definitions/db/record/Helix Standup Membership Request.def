@@ -29,17 +29,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 60020,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -58,17 +58,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 60020,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -113,9 +113,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -134,9 +142,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -181,9 +197,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -202,9 +226,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -242,9 +274,25 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -255,9 +303,25 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -294,9 +358,25 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -307,9 +387,25 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -346,9 +442,25 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -359,9 +471,25 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -391,11 +519,19 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
    definition     :           },
    definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         },
    definition     :         {
    definition     :           "ownerId": {
@@ -412,11 +548,19 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
    definition     :           },
    definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         },
    definition     :         {
    definition     :           "ownerId": {
@@ -467,9 +611,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -488,9 +640,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -535,9 +695,17 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -556,9 +724,17 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 4,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Assignee"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         },
@@ -605,9 +781,25 @@ begin record definition
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -618,9 +810,25 @@ begin record definition
    definition     :       "explicitPermissions": [
    definition     :         {
    definition     :           "ownerId": {
-   definition     :             "value": 0,
+   definition     :             "value": 1,
    definition     :             "type": "GROUP",
-   definition     :             "name": "Public"
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -640,7 +848,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": true
+   definition     :       "anyUserAllowedToSubmit": false
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -654,11 +862,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536870913,
    definition     :       "fieldOption": "REQUIRED",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -674,7 +932,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -688,11 +946,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536870914,
    definition     :       "fieldOption": "REQUIRED",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -708,7 +1016,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -722,11 +1030,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536870915,
    definition     :       "fieldOption": "REQUIRED",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -742,7 +1100,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -756,11 +1114,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536870916,
    definition     :       "fieldOption": "REQUIRED",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -776,7 +1184,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.IntegerFieldDefinition",
@@ -790,11 +1198,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536870918,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.IntegerFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -805,7 +1263,7 @@ begin record definition
    definition     :       "maxValue": 2147483647,
    definition     :       "defaultValue": null,
    definition     :       "searchDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -819,11 +1277,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536870919,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -839,7 +1347,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -853,11 +1361,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536871000,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -873,7 +1431,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -887,11 +1445,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536871014,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -907,7 +1515,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -921,11 +1529,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536871038,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -941,7 +1599,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -955,11 +1613,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536871018,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -975,7 +1683,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -989,11 +1697,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536871016,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -1009,7 +1767,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -1023,11 +1781,61 @@ begin record definition
    definition     :       "internal": false,
    definition     :       "id": 536871017,
    definition     :       "fieldOption": "OPTIONAL",
-   definition     :       "permissions": [],
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
    definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
    definition     :       "isInherited": false,
-   definition     :       "explicitPermissions": [],
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 3,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Submitter"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
    definition     :       "overlayDescriptor": null,
    definition     :       "fieldMapping": null,
    definition     :       "allowPermissionsOverlay": false,
@@ -1043,17 +1851,112 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": true
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "RLS Readers Input",
+   definition     :       "tags": null,
+   definition     :       "description": "Administrator-only comma-separated native reader logins. Blank clears all. Never set by client.",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536871090,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 32767,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
    definition     :       "anyUserAllowedToSubmit": false
    definition     :     }
    definition     :   ],
    definition     :   "recordInstancePrefix": null,
-   definition     :   "permissions": [],
-   definition     :   "securityLabels": [],
+   definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 1,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Administrator"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     },
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 0,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Public"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     }
+   definition     :   ],
+   definition     :   "securityLabels": [
+   definition     :     {
+   definition     :       "name": "Standup Readers",
+   definition     :       "id": 60020,
+   definition     :       "parent": null,
+   definition     :       "child": null,
+   definition     :       "securityLabelMapping": null,
+   definition     :       "inherited": false
+   definition     :     }
+   definition     :   ],
    definition     :   "rowSecurityPropagations": null,
    definition     :   "recordTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultRecordType",
    definition     :   "weightedRelevancyFields": null,
    definition     :   "shouldExportData": true,
-   definition     :   "fullPermissions": [],
+   definition     :   "fullPermissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 1,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Administrator"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     },
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 0,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Public"
+   definition     :       },
+   definition     :       "type": "VISIBLE"
+   definition     :     }
+   definition     :   ],
    definition     :   "overlayDescriptor": null,
    definition     :   "allowPermissionsOverlay": false,
    definition     :   "allowOtherPropertiesOverlay": false,
@@ -1094,6 +1997,14 @@ begin record definition
    definition     :         536870915,
    definition     :         2,
    definition     :         1
+   definition     :       ],
+   definition     :       "ignoreBlankValues": false
+   definition     :     },
+   definition     :     {
+   definition     :       "indexName": "HS_JOIN_KEY_IX",
+   definition     :       "unique": true,
+   definition     :       "indexFieldIds": [
+   definition     :         536870913
    definition     :       ],
    definition     :       "ignoreBlankValues": false
    definition     :     }

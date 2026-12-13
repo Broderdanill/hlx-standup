@@ -1,44 +1,48 @@
 begin schema data
    name           : com.hlx.standup:Helix Standup Template
-   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping><for
-   data-mapping   : m foreignKeyId="1" formName="com.hlx.standup:Helix Standup Template" mapType="embedded" primaryKeyId="1" /><element name="entryItem"><elemen
-   data-mapping   : t dataType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2_Created_By"><fieldMappi
-   data-mapping   : ng arFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" /></element><element dataType="
-   data-mapping   : string" name="f4_Assignee"><fieldMapping arFieldId="4" /></element><element dataType="string" name="f5_Modified_By"><fieldMapping arFieldId=
-   data-mapping   : "5" /></element><element dataType="dateTime" name="f6_Modified_Date"><fieldMapping arFieldId="6" /></element><element dataType="string" name
-   data-mapping   : ="f7_Status"><fieldMapping arFieldId="7" /></element><element dataType="string" name="f8_Description"><fieldMapping arFieldId="8" /></elemen
-   data-mapping   : t><element dataType="string" name="f16_Notifier_Listening"><fieldMapping arFieldId="16" /></element><element dataType="string" name="f379_ID
-   data-mapping   : "><fieldMapping arFieldId="379" /></element><element dataType="string" name="f536870913_Key"><fieldMapping arFieldId="536870913" /></element
-   data-mapping   : ><element dataType="string" name="f536870914_Name"><fieldMapping arFieldId="536870914" /></element><element dataType="string" name="f5368709
-   data-mapping   : 15_Category"><fieldMapping arFieldId="536870915" /></element><element dataType="string" name="f536870916_Scope_Key"><fieldMapping arFieldId=
-   data-mapping   : "536870916" /></element><element dataType="int" name="f536870918_Version"><fieldMapping arFieldId="536870918" /></element><element dataType=
-   data-mapping   : "string" name="f536870919_Enabled"><fieldMapping arFieldId="536870919" /></element><element dataType="string" name="f536871000_Native_Revisi
-   data-mapping   : on"><fieldMapping arFieldId="536871000" /></element><element dataType="int" name="f536871001_Child_Count_1"><fieldMapping arFieldId="5368710
-   data-mapping   : 01" /></element></element></formMapping></element></arDocMapping>
-   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><entryItem><f1_Display_ID>00000000000
-   data           : 0001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="tru
-   data           : e" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Descri
-   data           : ption>Standard</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>BCPOIOFBMLEMJFHCJIGAJGJIMLKNCBCM</f379
-   data           : _ID><f536870913_Key>STANDARD</f536870913_Key><f536870914_Name>Standard</f536870914_Name><f536870915_Category>TEMPLATE</f536870915_Category><
-   data           : f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f5368
-   data           : 71000_Native_Revision>SEED-STANDARD</f536871000_Native_Revision><f536871001_Child_Count_1>3</f536871001_Child_Count_1></entryItem><entryItem
-   data           : ><f1_Display_ID>000000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Dat
-   data           : e><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Statu
-   data           : s>New</f7_Status><f8_Description>Kort standup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>GCKCHAH
-   data           : FFPKELFNKACOBBJADPHJFPAHJ</f379_ID><f536870913_Key>SHORT</f536870913_Key><f536870914_Name>Kort standup</f536870914_Name><f536870915_Category
-   data           : >TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enab
-   data           : led>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SHORT</f536871000_Native_Revision><f536871001_Child_Count_1>2</f536871001_Child_C
-   data           : ount_1></entryItem><entryItem><f1_Display_ID>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T0
-   data           : 9:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:0
-   data           : 0</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Support</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Li
-   data           : stening><f379_ID>HPANOICBKMOGEFIBMKPCNOADHANNNBOB</f379_ID><f536870913_Key>SUPPORT</f536870913_Key><f536870914_Name>Support</f536870914_Name
-   data           : ><f536870915_Category>TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Ver
-   data           : sion><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f536871001_Child_Count_
-   data           : 1>3</f536871001_Child_Count_1></entryItem><entryItem><f1_Display_ID>000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Cr
-   data           : eated_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2
-   data           : 026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Sprintfokus</f8_Description><f16_Notifier_Listening>Not
-   data           :  Listening</f16_Notifier_Listening><f379_ID>EDJBIDKBDDFEAHJAFFLKJMGOGKKGECCF</f379_ID><f536870913_Key>SPRINT</f536870913_Key><f536870914_Nam
-   data           : e>Sprintfokus</f536870914_Name><f536870915_Category>TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f53687
-   data           : 0918_Version>1</f536870918_Version><f536870919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revi
-   data           : sion><f536871001_Child_Count_1>3</f536871001_Child_Count_1></entryItem></entryList>
+   data-mapping   : <?xml version="1.0" encoding="utf-8"?><arDocMapping xmlns="urn:remedy:schemas:ars" version="1.0"><element name="entryList"><formMapping
+   data-mapping   : ><form foreignKeyId="1" formName="com.hlx.standup:Helix Standup Template" mapType="embedded" primaryKeyId="1" /><element name="entryIte
+   data-mapping   : m"><element dataType="string" name="f1_Display_ID"><fieldMapping arFieldId="1" /></element><element dataType="string" name="f2_Created_
+   data-mapping   : By"><fieldMapping arFieldId="2" /></element><element dataType="dateTime" name="f3_Created_Date"><fieldMapping arFieldId="3" /></element
+   data-mapping   : ><element dataType="string" name="f4_Assignee"><fieldMapping arFieldId="4" /></element><element dataType="string" name="f5_Modified_By"
+   data-mapping   : ><fieldMapping arFieldId="5" /></element><element dataType="dateTime" name="f6_Modified_Date"><fieldMapping arFieldId="6" /></element><
+   data-mapping   : element dataType="string" name="f7_Status"><fieldMapping arFieldId="7" /></element><element dataType="string" name="f8_Description"><fi
+   data-mapping   : eldMapping arFieldId="8" /></element><element dataType="string" name="f16_Notifier_Listening"><fieldMapping arFieldId="16" /></element>
+   data-mapping   : <element dataType="string" name="f379_ID"><fieldMapping arFieldId="379" /></element><element dataType="string" name="f536870913_Key"><f
+   data-mapping   : ieldMapping arFieldId="536870913" /></element><element dataType="string" name="f536870914_Name"><fieldMapping arFieldId="536870914" /><
+   data-mapping   : /element><element dataType="string" name="f536870915_Category"><fieldMapping arFieldId="536870915" /></element><element dataType="strin
+   data-mapping   : g" name="f536870916_Scope_Key"><fieldMapping arFieldId="536870916" /></element><element dataType="int" name="f536870918_Version"><field
+   data-mapping   : Mapping arFieldId="536870918" /></element><element dataType="string" name="f536870919_Enabled"><fieldMapping arFieldId="536870919" /></
+   data-mapping   : element><element dataType="string" name="f536871000_Native_Revision"><fieldMapping arFieldId="536871000" /></element><element dataType=
+   data-mapping   : "int" name="f536871001_Child_Count_1"><fieldMapping arFieldId="536871001" /></element><element dataType="string" name="f536871090_RLS_R
+   data-mapping   : eaders_Input"><fieldMapping arFieldId="536871090" /></element></element></formMapping></element></arDocMapping>
+   data           : <?xml version="1.0" encoding="utf-8"?><entryList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><entryItem><f1_Display_ID>000000
+   data           : 000000001</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xs
+   data           : i:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_St
+   data           : atus><f8_Description>Standard</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>BCPOIOFBMLEMJFHCJI
+   data           : GAJGJIMLKNCBCM</f379_ID><f536870913_Key>STANDARD</f536870913_Key><f536870914_Name>Standard</f536870914_Name><f536870915_Category>TEMPLA
+   data           : TE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_Enable
+   data           : d>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-STANDARD</f536871000_Native_Revision><f536871001_Child_Count_1>3</f536871001_C
+   data           : hild_Count_1><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID>000
+   data           : 000000000002</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee
+   data           :  xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7
+   data           : _Status><f8_Description>Kort standup</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>GCKCHAHFFPK
+   data           : ELFNKACOBBJADPHJFPAHJ</f379_ID><f536870913_Key>SHORT</f536870913_Key><f536870914_Name>Kort standup</f536870914_Name><f536870915_Categor
+   data           : y>TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f53687091
+   data           : 9_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SHORT</f536871000_Native_Revision><f536871001_Child_Count_1>2</f536871
+   data           : 001_Child_Count_1><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_I
+   data           : D>000000000000003</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Ass
+   data           : ignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>Ne
+   data           : w</f7_Status><f8_Description>Support</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>HPANOICBKMO
+   data           : GEFIBMKPCNOADHANNNBOB</f379_ID><f536870913_Key>SUPPORT</f536870913_Key><f536870914_Name>Support</f536870914_Name><f536870915_Category>T
+   data           : EMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f536870919_E
+   data           : nabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SUPPORT</f536871000_Native_Revision><f536871001_Child_Count_1>3</f5368710
+   data           : 01_Child_Count_1><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem><entryItem><f1_Display_ID
+   data           : >000000000000004</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assi
+   data           : gnee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New
+   data           : </f7_Status><f8_Description>Sprintfokus</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>EDJBIDKB
+   data           : DDFEAHJAFFLKJMGOGKKGECCF</f379_ID><f536870913_Key>SPRINT</f536870913_Key><f536870914_Name>Sprintfokus</f536870914_Name><f536870915_Cate
+   data           : gory>TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870918_Version>1</f536870918_Version><f53687
+   data           : 0919_Enabled>Y</f536870919_Enabled><f536871000_Native_Revision>SEED-SPRINT</f536871000_Native_Revision><f536871001_Child_Count_1>3</f53
+   data           : 6871001_Child_Count_1><f536871090_RLS_Readers_Input>test_user,test_user2</f536871090_RLS_Readers_Input></entryItem></entryList>
 end

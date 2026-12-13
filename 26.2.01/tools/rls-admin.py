@@ -3,7 +3,7 @@
 Export all ordinary rows, explicitly review each ACL, validate exact inventory, apply in batches.
 No automatic identity inference or public fallback. Verify native IS reads; AR REST checks require actual AR form mapping and are manual.
 """
-import argparse, getpass, json, os, sys, urllib.parse as u, urllib.request as req, urllib.error
+import argparse, getpass, json, os, sys, http.cookiejar, re, urllib.parse as u, urllib.request as req, urllib.error
 from pathlib import Path
 from importlib.machinery import SourceFileLoader
 from importlib.util import spec_from_loader, module_from_spec
@@ -16,29 +16,40 @@ class NoRedirect(req.HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs):return None
 class Client:
  def __init__(self,url):
-  self.base=url.rstrip('/');self.opener=req.build_opener(NoRedirect());self.tokens=[]
+  self.base=url.rstrip('/');self.sessions=[]
   if not (self.base.startswith('https://') or self.base=='http://ars.sandbox:8008'):raise ValueError('HTTPS required except known sandbox')
  def call(self,path,token=None,data=None,method=None):
-  h={'Accept':'application/json','X-Requested-By':'HelixStandupRLS'};body=None
-  if token:h['Authorization']='AR-JWT '+token
-  if data is not None:
-   if isinstance(data,bytes):body=data;h['Content-Type']='application/x-www-form-urlencoded'
-   else:body=json.dumps(data).encode();h['Content-Type']='application/json'
+  h={'Accept':'application/json','X-Requested-By':'XMLHttpRequest'};body=None
+  opener,jar,raw=token
+  if raw and not any(c.name=='AR-JWT' and c.value==raw for c in jar):h['Cookie']='AR-JWT='+raw
+  if data is not None:body=json.dumps(data).encode();h['Content-Type']='application/json;charset=UTF-8'
   try:
-   with self.opener.open(req.Request(self.base+path,data=body,headers=h,method=method),timeout=120) as f:return f.status,f.read(8_000_000)
+   with opener.open(req.Request(self.base+path,data=body,headers=h,method=method),timeout=120) as f:return f.status,f.read(8_000_000)
   except urllib.error.HTTPError as e:return e.code,e.read(10000)
  def login(self,login):
-  code,b=self.call('/api/jwt/login',data=u.urlencode({'username':login,'password':getpass.getpass('Password for '+login+': ')}).encode());token=b.decode().strip()
-  if code!=200 or not token or any(x.isspace() for x in token):raise RuntimeError('Login failed: HTTP '+str(code))
-  self.tokens.append(token);return token
+  jar=http.cookiejar.CookieJar();opener=req.build_opener(req.ProxyHandler({}),NoRedirect(),req.HTTPCookieProcessor(jar));session=(opener,jar,None)
+  code,b=self.call('/api/rx/authentication/loginrequest',session,{'userName':login,'password':getpass.getpass('Password for '+login+': '),'locale':'en-us'},method='POST')
+  if not 200<=code<300:raise RuntimeError('Login failed: HTTP '+str(code))
+  cookies=[x.value for x in jar if x.name=='AR-JWT' and x.value]
+  if cookies:
+   if len(set(cookies))!=1:raise RuntimeError('Ambiguous AR-JWT cookies')
+  else:
+   raw=b.decode().strip()
+   if raw.startswith('"'):raw=json.loads(raw)
+   if not isinstance(raw,str) or not re.fullmatch(r'[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+',raw):raise RuntimeError('No valid RX session cookie or JWT')
+   session=(opener,jar,raw)
+  self.sessions.append(session)
+  context=self.get('/api/com.hlx.standup/server-access/context',session)
+  if context.get('nativeLogin')!=login or context.get('identityResolved') is not True:raise RuntimeError('Native identity mismatch')
+  return session
  def get(self,path,token):
   code,b=self.call(path,token)
   if code!=200:raise RuntimeError('GET failed: HTTP '+str(code)+' '+path.split('?')[0])
   return json.loads(b)
  def close(self):
-  for token in self.tokens:
-   try:self.call('/api/jwt/logout',token,method='POST')
-   except Exception:pass
+  # RX logout semantics not verified; discard local credentials, server timeout applies.
+  for _,jar,_ in self.sessions:jar.clear()
+  self.sessions.clear()
 
 def validate(rows,reviewed=True):
  if not isinstance(rows,list):raise ValueError('Invalid rows')
@@ -72,14 +83,14 @@ def exact(plan,current,compare_modified=True):
  fields=FIELDS if compare_modified else FIELDS-{'modified'}
  if set(a)!=set(b) or any(any(a[k][f]!=b[k][f] for f in fields) for k in a):raise ValueError('Inventory changed; export and review again. No automatic remapping.')
 
-def check_metadata(c,token):
+def check_metadata(c,token,native=False):
  s=c.get(ENDPOINT+'/status',token)
- if s.get('strictMetadata') is not True or s.get('definitions')!={k:True for k in KINDS}:raise RuntimeError('Strict RLS definition audit failed; no label writes')
+ if s.get('nativeWorkflowMetadata' if native else 'strictMetadata') is not True or s.get('nativeDefinitions' if native else 'definitions')!={k:True for k in KINDS}:raise RuntimeError('Strict RLS definition audit failed; no label writes')
 
 def verify(c,admin,rows,login,token):
  # Native API only; no custom read endpoint and no assumptions from visible UI.
  code,_=c.call(ENDPOINT+'/status',token)
- if code not in (401,403):raise RuntimeError('Test account is not denied administrator endpoint')
+ if code !=403:raise RuntimeError('Test account is not denied administrator endpoint')
  counts=[0,0]
  for r in rows:
   expected=login in r['readers'];name=PREFIX+r['kind'];rid=r['id'];path='/api/rx/application/record/recordinstance/'+u.quote(name,safe='')+'/'+u.quote(rid,safe='')
@@ -90,7 +101,7 @@ def verify(c,admin,rows,login,token):
    if status!=200:raise RuntimeError('Expected access denied: '+r['kind']+' HTTP '+str(status))
    obj=json.loads(body);rawid=obj.get('id') or obj.get('fieldInstances',{}).get('379',{}).get('value')
    if str(rawid)!=rid:raise RuntimeError('Unexpected native ID')
-  elif status not in (401,403,404):raise RuntimeError('Unexpected read status (possible exposure): '+r['kind']+' HTTP '+str(status))
+  elif status not in (403,404):raise RuntimeError('Unexpected read status (possible exposure): '+r['kind']+' HTTP '+str(status))
   # Independent DataPage check: never count HTTP 500 or malformed responses as a denial.
   if not all(x.isalnum() or x in '_-' for x in rid):raise ValueError('Unsafe native ID in plan')
   query=u.urlencode({'dataPageType':'com.bmc.arsys.rx.application.record.datapage.RecordInstanceDataPageQuery','recorddefinition':name,'queryExpression':f"'379' = \"{rid}\"",'propertySelection':'379','pageSize':'2','startIndex':'0'})
@@ -99,13 +110,13 @@ def verify(c,admin,rows,login,token):
   status,b=c.call('/api/rx/application/datapage?'+query,token)
   if expected:
    if status!=200 or len(json.loads(b).get('data',[]))!=1:raise RuntimeError('Expected DataPage access missing: '+r['kind'])
-  elif not (status in (401,403,404) or status==200 and json.loads(b).get('data')==[]):raise RuntimeError('Unexpected DataPage response (possible exposure): '+r['kind'])
+  elif not (status in (403,404) or status==200 and json.loads(b).get('data')==[]):raise RuntimeError('Unexpected DataPage response (possible exposure): '+r['kind'])
   counts[0 if expected else 1]+=1
  print('PASS native ID/DataPage reads:',counts[0],'allowed,',counts[1],'denied for',login)
  if not all(counts):print('NOTE: this account did not exercise both positive and negative access cases')
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['export','apply','verify']);p.add_argument('--plan',required=True,type=Path);p.add_argument('--url',default=os.getenv('HELIX_URL','http://ars.sandbox:8008'));p.add_argument('--admin',default=os.getenv('HELIX_USERNAME','dice'));p.add_argument('--user',action='append',default=[]);p.add_argument('--confirm-sandbox',action='store_true');p.add_argument('--confirm-maintenance',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=['export','apply','verify']);p.add_argument('--plan',required=True,type=Path);p.add_argument('--url',default=os.getenv('HELIX_URL','http://ars.sandbox:8008'));p.add_argument('--admin',default=os.getenv('HELIX_USERNAME','dice'));p.add_argument('--user',action='append',default=[]);p.add_argument('--native-workflow',action='store_true',help='Use native Rules and protected ACL input; requires native-mode sandbox package');p.add_argument('--confirm-sandbox',action='store_true');p.add_argument('--confirm-maintenance',action='store_true');a=p.parse_args()
  if not a.confirm_sandbox or not a.confirm_maintenance:p.error('Both --confirm-sandbox and --confirm-maintenance required; stop all normal writers and back up data')
  if a.action=='verify' and (not a.user or len({x.casefold() for x in [a.admin,*a.user]})!=len(a.user)+1):p.error('Specify distinct non-admin test users with --user')
  c=Client(a.url)
@@ -117,12 +128,13 @@ def main():
    print('Exported',len(rows),'rows. Explicitly replace every readers:null. Review access across all associated rows and historical revisions. Do not share the plan publicly.');return
   plan=json.loads(a.plan.read_text())
   if plan.get('schema')!=1 or plan.get('url')!=c.base:raise ValueError('Plan schema or target mismatch')
-  rows=plan['rows'];validate(rows);check_metadata(c,token);exact(rows,inventory(c,token),a.action=='apply')
+  rows=plan['rows'];validate(rows);check_metadata(c,token,a.native_workflow);exact(rows,inventory(c,token),a.action=='apply')
   if a.action=='apply':
+   if a.native_workflow and any(',' in x or x.strip()!=x for r in rows for x in r['readers']):raise ValueError('Native comma-separated reader list cannot represent this login safely')
    if input('Type APPLY to replace reader labels on all reviewed rows: ')!='APPLY':raise ValueError('Cancelled')
    for pos in range(0,len(rows),100):
-    batch=rows[pos:pos+100];status,b=c.call(ENDPOINT+'/apply',token,{'rows':batch})
-    if status!=200 or json.loads(b).get('updated')!=len(batch):raise RuntimeError('Batch failed at row '+str(pos)+' HTTP '+str(status)+'. Earlier batches may have committed; keep maintenance active, export fresh inventory and review.')
+    batch=rows[pos:pos+100];status,b=c.call(ENDPOINT+'/apply',token,{'rows':batch,'nativeWorkflow':True} if a.native_workflow else {'rows':batch})
+    if status!=200 or json.loads(b).get('updated')!=len(batch) or (a.native_workflow and json.loads(b).get('nativeWorkflow') is not True):raise RuntimeError('Batch failed at row '+str(pos)+' HTTP '+str(status)+'. Earlier batches may have committed; keep maintenance active, export fresh inventory and review.')
     print('Applied',pos+len(batch),'/',len(rows),flush=True)
    print('Label updates complete. Do not reopen access until native read/write and revocation tests pass.')
   else:

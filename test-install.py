@@ -11,6 +11,13 @@ class Install(unittest.TestCase):
    z=d/'26.2.01/release/26.2.01/0.7.1/old.zip';z.parent.mkdir(parents=True);z.write_bytes(b'old');b=d/'26.3.01/.sdk-build/keep';b.parent.mkdir();b.write_text('build');(d/'.gitignore').write_text('old ignore');
    self.run_install(d)
    self.assertEqual(z.read_bytes(),b'old');self.assertEqual(b.read_text(),'build');self.assertEqual((d/'.git/config').read_text(),'keep');self.assertEqual((d/'unknown').read_text(),'keep');self.assertTrue(any(x.joinpath('.gitignore').is_file() for x in d.parent.glob('repo-source-backup-*')))
+ def test_retired_rules_backed_up(self):
+  with tempfile.TemporaryDirectory() as t:
+   d=pathlib.Path(t)/'repo';self.run_install(d)
+   namespace={};import ast
+   tree=ast.parse((R/'install.py').read_text());retired=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='retired')
+   old=d/retired[0];old.write_text('old rule');extra=old.parent/'custom.def';extra.write_text('keep');self.run_install(d)
+   self.assertFalse(old.exists());self.assertEqual(extra.read_text(),'keep');self.assertTrue(any((x/retired[0]).is_file() for x in d.parent.glob('repo-source-backup-*')))
  def test_unknown_sdk_rejected(self):
   with tempfile.TemporaryDirectory() as t:
    d=pathlib.Path(t)/'repo';(d/'26.2.01').mkdir(parents=True);(d/'26.2.01/unrelated').write_text('keep');self.run_install(d,False);self.assertFalse((d/'26.3.01').exists())
@@ -23,5 +30,5 @@ class Install(unittest.TestCase):
  def test_release_paths(self):
   for sdk in ['26.2.01','26.3.01']:
    for mode,folder in [('0','first-deploy'),('1','upgrade')]:
-    env={**os.environ,'HS_SDK_TARGET':sdk,'HS_UPGRADE':mode};p=subprocess.run(['bash','-c','source "$1" && printf "%s" "$RELEASE_DIR"','bash',str(R/sdk/'tools/common.sh')],env=env,capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr);self.assertEqual(p.stdout,str(R/sdk/'release'/sdk/'0.10.21'/folder))
+    env={**os.environ,'HS_SDK_TARGET':sdk,'HS_UPGRADE':mode,'HS_RLS_MODE':'legacy'};p=subprocess.run(['bash','-c','source "$1" && printf "%s" "$RELEASE_DIR"','bash',str(R/sdk/'tools/common.sh')],env=env,capture_output=True,text=True);self.assertEqual(p.returncode,0,p.stderr);self.assertEqual(p.stdout,str(R/sdk/'release'/sdk/'0.10.34'/folder))
 if __name__=='__main__':unittest.main(verbosity=2)

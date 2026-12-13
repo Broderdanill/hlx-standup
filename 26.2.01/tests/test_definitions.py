@@ -1,6 +1,6 @@
 import json,re,unittest,xml.etree.ElementTree as ET
 from pathlib import Path
-R=Path(__file__).resolve().parents[1]; DB=R/'app/definitions/db'; NS='com.hlx.standup:'
+R=Path(__file__).resolve().parents[1]; DB=R/'app/legacy-definitions/db'; NS='com.hlx.standup:'
 def read(p):return json.loads('\n'.join(re.findall(r'^   definition     : (.*)$',p.read_text(),re.M)))
 def parts(p,k):return ''.join(re.findall(r'^   '+k+r'\s+: (.*)$',p.read_text(),re.M)).replace('\x01','\n')
 class Definitions(unittest.TestCase):
@@ -52,7 +52,7 @@ class Definitions(unittest.TestCase):
  def test_admin_and_text(self):
   a=read(DB/'view/Helix Standup Administration.def');v=read(DB/'view/Helix Standup Dashboard.def');t=read(DB/'record/Helix Standup Text.def');shell=read(DB/'view/BMC Modern Shell.def');self.assertEqual(a['permissions'][0]['ownerId']['value'],1);self.assertEqual(a['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']['mode'],'admin');self.assertEqual(v['componentDefinitions'][0]['componentDefinitions'][0]['propertiesByName']['textRecord'],t['name']);self.assertEqual(shell['componentDefinitions'][0]['componentDefinitions'][1]['propertiesByName']['viewDefinitionName'],a['guid']);self.assertEqual(t['permissions'][0]['type'],'VISIBLE');self.assertTrue(all(f['permissions'][0]['type']=='VIEW' and not f['anyUserAllowedToSubmit'] for f in t['fieldDefinitions']))
  def test_container(self):
-  p=DB/'container/com.hlx.standup.def';s=p.read_text();refs=re.findall(r'reference \{.*?\n\}',s,re.S);self.assertEqual(len(refs),256);self.assertIn('num-references : 256',s);self.assertNotIn('kanban',s.lower());names=[x.stem for x in (DB/'record').glob('*.def')]+[x.stem for x in (DB/'view').glob('*.def')]+[x.stem for x in (DB/'association').glob('*.def')];self.assertEqual({m.group(2) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)},{NS+x for x in names});self.assertTrue(all(int(m.group(1))==len(m.group(2)) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)))
+  p=DB/'container/com.hlx.standup.def';s=p.read_text();refs=re.findall(r'reference \{.*?\n\}',s,re.S);self.assertEqual(len(refs),262);self.assertIn('num-references : 262',s);self.assertNotIn('kanban',s.lower());names=[x.stem for x in (DB/'record').glob('*.def')]+[x.stem for x in (DB/'view').glob('*.def')]+[x.stem for x in (DB/'association').glob('*.def')]+[x.stem for x in (DB/'rule').glob('*.def')];self.assertEqual({m.group(2) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)},{NS+x for x in names});self.assertTrue(all(int(m.group(1))==len(m.group(2)) for m in re.finditer(r'4\\(\d+)\\(com\.hlx\.standup:[^\\]+)\\',s)))
  def test_simplified_ui(self):
   rt=R/'app/src/view-components/hlx-standup/runtime';h=(rt/'hlx-standup.component.html').read_text();ts=(rt/'hlx-standup.component.ts').read_text()
   for token in ['timerState','timerVisible','d.timer','d.warning','d.limit','toggleSound','Presentera','Fokusläge']:
@@ -99,7 +99,7 @@ class Definitions(unittest.TestCase):
  def test_user_mapping_staging(self):
   import tempfile,subprocess,sys,os,shutil
   with tempfile.TemporaryDirectory() as d:
-   staged=Path(d)/'definitions';shutil.copytree(R/'app/definitions',staged)
+   staged=Path(d)/'definitions';shutil.copytree(R/'app/legacy-definitions',staged)
    env={**os.environ,'HS_USER_RECORD':'com.example:Directory','HS_USER_LOGIN_FIELD':'123','HS_USER_NAME_FIELD':'456'}
    cmd=[sys.executable,str(R/'tools/configure-view-mapping.py'),str(staged)]
    subprocess.run(cmd,env=env,check=True,capture_output=True)
@@ -118,7 +118,9 @@ class Definitions(unittest.TestCase):
   settings=h.split('class="hs-settings"',1)[1].split('class="hs-popup-backdrop"',1)[0]
   self.assertNotIn('(click)="openCreateTeam()"',settings)
   self.assertIn("(click)=\"create('profile')\"",settings)
-  self.assertIn("(click)=\"create('template')\"",settings)
+  self.assertIn("(ngSubmit)=\"create('template')\"",h)
+  self.assertIn("(click)=\"openQuestionAdmin()\"",settings)
+  self.assertNotIn("Ändringar gäller kommande möten.",settings)
  def test_ui_source_has_no_definition_files(self):
   self.assertFalse(list((R/'app/src').rglob('*.def')));self.assertFalse(list((R/'app/src').rglob('*.data')));self.assertNotIn('com.hlx.standup:HS',(R/'app/src/view-components/hlx-standup/runtime/hlx-standup.component.ts').read_text())
 if __name__=='__main__':unittest.main(verbosity=2)

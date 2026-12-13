@@ -1,0 +1,9 @@
+# 0.10.22 — Native caller identity candidate
+
+The 0.10.21 isolated native RLS probe passed on the user's 26.3.01 server, including immediate revocation. This is not a production RLS acceptance result.
+
+This release uses `ExpressionService.expandKeywordsInString("$USER$")` as the candidate server-side identity in membership diagnostics and administrator-only meeting pilot commands. The SDK signature was supplied from 26.3.01; runtime behavior and 26.2.01 compatibility are not verified. A blank, unexpanded, malformed or conflicting identity is rejected. No identity supplied by the browser is accepted. Admin-only annotations and native admin checks remain unchanged. No general privilege elevation. No changes to native definitions, production writes, labels, or archive policy. Strict mode remains an isolated read-only sandbox profile for non-admins.
+
+After a normal upgrade, run `python3 tools/test-rls-pilot.py --member test_user --outsider test_user2 --context-only --confirm-sandbox`. The test must confirm the exact login of each of the three distinct authenticated accounts before any write tests. If expansion fails or returns a service identity, do not enable RLS or continue to meeting commands; collect the context output. No passwords or tokens should be shared. Then run the same command without `--context-only` to recheck the complete synthetic RLS acceptance test, including the verified 0.10.21 hotfix. The custom read-only endpoint now returns an explicit 404 Response; wrapped 404 remains supported only in that known read path. No transaction exception handling was changed.
+
+Next gate: verify the authoritative server meeting pilot, concurrency/rollback, trustworthy membership source and automatic ACL lifecycle before using strict RLS for real records. This version does not claim complete RLS.

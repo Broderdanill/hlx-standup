@@ -14,6 +14,13 @@ for resource in ('PilotResource','AccessResource','RlsResource'):
         if len(m)!=1:raise SystemExit('Unknown SDK activator register method')
         s=s[:m[0].end()]+'\n        '+line+s[m[0].end():]
     if s.count(line)!=1:raise SystemExit('Duplicate resource registration: '+resource)
+for service in ('TeamAclService','DirectoryService','MeetingCommandService'):
+    line='registerService(new com.hlx.standup.server.'+service+'());'
+    if line not in s:
+        m=list(re.finditer(r'protected\s+void\s+register\s*\(\s*\)\s*\{',s))
+        if len(m)!=1:raise SystemExit('Unknown SDK activator register method')
+        s=s[:m[0].end()]+'\n        '+line+s[m[0].end():]
+    if s.count(line)!=1:raise SystemExit('Duplicate service registration: '+service)
 # Validate the source namespace before touching the generated Java files.
 expected={'26.2.01':'javax','26.3.01':'jakarta'}[(root/'config/sdk-target.txt').read_text().strip()]
 for name in ('PilotResource','AccessResource','RlsResource'):
