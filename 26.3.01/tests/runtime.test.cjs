@@ -34,6 +34,15 @@ function client(actor,legacy=true){const c=new C(pages,records(actor),{markForCh
    writes.length=0;c.readPrivateScopes=async()=>({t:{rows:[],failed:[]},p:{rows:[],failed:[]}});await assert.rejects(c.createNativeTeamBootstrap(key,'New team','','test_user'));assert.equal(writes.length,3,'incomplete private readback must never publish catalog');
    console.log('PASS ordinary native team bootstrap narrow fields, order, and fail-closed readback');
  }
+ // The retirement readback uses the Directory schema, never generic native version/revision fields.
+ {const c=client('retire-admin',false);c.administrator=true;c.refreshAdministrator=async()=>{};c.readCurrentRow=async()=>old;
+   const old={id:'TEAM-ID',key:'RETIRE-TEAM',category:'TEAM',scope:'GLOBAL',enabled:'Y',version:1,nativeRevision:'REV',name:'Retire',payload:{members:[]}};
+   let saved=0;c.records={get:()=>obs(new Rec('team',{[F.id]:old.id,[F.key]:old.key,[F.version]:1,[N.rev]:'REV'})),save:r=>{saved++;assert.equal(r.v[F.enabled],'N');return obs(r.v);}};
+   c.rawPages=async (record,q,max,post,fields,window)=>{if(record==='team')return [{[F.id]:old.id,[F.key]:old.key,[F.category]:'TEAM',[F.scope]:'GLOBAL',[F.enabled]:'N'}];assert.equal(record,c.nativeRecord('Directory'));assert.deepEqual(fields,[F.id,F.key,F.category,F.scope,F.enabled]);assert(!fields.includes(F.version));assert.equal(window,1);return [];};
+   await c.retireNativeSettingsRow('team',old);assert.equal(saved,1);
+   c.records.save=()=>{throw {status:403};};await assert.rejects(c.retireNativeSettingsRow('team',old),/403/);assert.equal(saved,1);
+   console.log('PASS retirement directory schema and no retry on HTTP 403');
+ }
  // A dismissed toast does not clear an authoritative error field.
  {const c=client('toast-user',false);c.error='Test error';const m=c.toastMessages.find(x=>x.key==='error');assert.equal(m.text,'Test error');c.dismissToast(m.key,m.text);assert.equal(c.error,'Test error');assert(!c.toastMessages.some(x=>x.key==='error'));c.fail(Error('Team has been removed or access changed'));assert(c.toastMessages.some(x=>x.key==='error'));c.applyIdentity('new-user');assert.equal(c.dismissedToasts.size,0);console.log('PASS toast dismissal preserves error state and resets on user change');}
  // Real installed mapping selects the bounded private overview path; no server or SDK is needed for this fixture.
@@ -215,6 +224,17 @@ function client(actor,legacy=true){const c=new C(pages,records(actor),{markForCh
     open();ui.draftDescription='Must not save';ui.draftMembers+='\nNew guest';await ui.saveSettings();assert(ui.error.includes('medlemslistor'),ui.error);assert.equal(changes.length,6);assert.equal(saved.team.payload.description,'Ordinary settings');
     ui.administrator=true;open();ui.setCustomQuestions(true);ui.draftPrompts='Administrator custom?';await ui.saveSettings();assert(!ui.error,ui.error);assert.equal(changes.length,7);assert.deepEqual(saved.profile.payload.customPrompts,['Administrator custom?']);assert.equal(saved.profile.payload.template,'');assert.equal(saved.profile.nativeRevision,p0.nativeRevision);assert.equal(creates,0);assert.equal(ui.tab,'home');
     console.log('PASS full saveSettings: ordinary and admin custom mode, edit/reorder, template return, no child or revision writes');
+    // Installed native process: normal member settings are no longer disabled.
+    ui.administrator=false;ui.directProcess={execute:()=>obs({})};open();assert(!ui.nativeSettingsMemberLimited);let rosterCommand;
+    ui.publishConfiguration=async(type,t,pr,name,roster)=>{rosterCommand={type,t,pr,name,roster};return 'HSCFG-test';};
+    ui.draftMembers+='\nNew guest';await ui.saveSettings();assert(!ui.error,ui.error);assert.equal(rosterCommand.type,'replace-roster');assert(rosterCommand.roster.members.some(m=>m.name==='New guest'));assert.equal(changes.length,7);assert.equal(creates,0);assert.equal(ui.tab,'home');
+    console.log('PASS ordinary member roster changes use configuration command, not protected child writes');
+    open();ui.newName='Second meeting';ui.popup='create-meeting';ui.creatorName=async()=>{throw Error('Legacy user lookup invoked');};ui.rememberSelection=async()=>{};
+    await ui.create('profile');assert(!ui.error,ui.error);assert.equal(rosterCommand.type,'create-profile');assert.equal(rosterCommand.name,'Second meeting');assert.equal(ui.profileKey,'HSCFG-test');assert.equal(ui.popup,null);
+    ui.teamKey=t0.key;ui.profileKey=p0.key;await ui.retireNativeSettingsRow('profile',p0);assert.equal(rosterCommand.type,'retire-profile');
+    console.log('PASS ordinary meeting creation and retirement route to configuration command');
+
+
 
 
 
@@ -259,6 +279,14 @@ function client(actor,legacy=true){const c=new C(pages,records(actor),{markForCh
   receiptActor='leader';receiptKey='OTHER';await assert.rejects(call,/identity differs/);assert.equal(creates,5);
   receiptKey='REQ';duplicate=true;await assert.rejects(call,/Invalid meeting command receipt/);assert.equal(creates,6);assert.equal(launches,6);
   console.log('PASS command receipt: one submit and launch, bounded polling, exact event revision, reject foreign and duplicate receipts');
+  let cfgFields,cfgCreates=0,cfgLaunches=0,cfgReceiptActor='leader';
+  sync.nativeCreate=async(record,fields)=>{cfgCreates++;assert.equal(record,nativeName('Configuration Command'));cfgFields=new Map(fields);for(const owned of [N.status,N.rev,F.version,F.enabled,536871090])assert(!cfgFields.has(owned));};
+  sync.directProcess={execute(p){cfgLaunches++;assert.equal(p.processDefinitionName,'com.hlx.standup:Helix Standup Process configuration command');assert.deepEqual(p.actionProcessInputParams,{'Command Key':cfgFields.get(F.key)});throw {status:500};}};
+  sync.dataPage=()=>obs({data:[{[F.key]:cfgFields.get(F.key),[F.by]:cfgReceiptActor,[F.scope]:cfgFields.get(F.scope),[F.category]:'CONFIG',[N.team]:cfgFields.get(N.team),[N.profile]:cfgFields.get(N.profile),[N.type]:cfgFields.get(N.type),[N.status]:'done',[N.rev]:cfgFields.get(F.key)}]});
+  assert.equal(await sync.publishConfiguration('create-profile',sync.team,sync.profile,'New meeting'),cfgFields.get(F.key));assert.equal(cfgCreates,1);assert.equal(cfgLaunches,1);assert.equal(cfgFields.get(N.text),'New meeting');
+  cfgReceiptActor='outsider';await assert.rejects(()=>sync.publishConfiguration('create-profile',sync.team,sync.profile,'Wrong receipt'),/kunde inte verifieras|could not be verified/);assert.equal(cfgCreates,2);assert.equal(cfgLaunches,2);
+  console.log('PASS configuration command receipt: single submission/launch, protected fields omitted and foreign receipt rejected');
+
  }
  if(process.env.HS_NATIVE_SEEDS==='1'){
   const list=db[nativeName('Team Member')], i=list.findIndex(x=>x[F.scope]==='ATLAS');assert(i>=0);const removed=list.splice(i,1)[0];
@@ -463,7 +491,7 @@ function client(actor,legacy=true){const c=new C(pages,records(actor),{markForCh
  // 0.10.9: actual independent memberships, team cards and request selection (not the permissive legacy mock).
  const multi=client('multi-owner',false);multi.cfg.autoMeetingResults='true';await multi.reload();await multi.createTeam('Multiple meetings');const first=multi.profile;
  multi.draftLinkedMembers.push({id:'alpha-only',name:'Alpha',login:'alpha-only'});await multi.saveSettings();assert.equal(multi.tab,'home');
- await multi.openProfile(multi.profiles.find(p=>p.key===first.key),true);multi.newName='Second meeting';await multi.create('profile');const second=multi.profile;assert(second.key!==first.key);assert.equal(multi.members.length,1);assert.equal(multi.members[0].login,'multi-owner');
+ await multi.openProfile(multi.profiles.find(p=>p.key===first.key),true);multi.openCreateMeeting();assert.equal(multi.popup,'create-meeting');multi.newName='Discard';multi.closePopup();assert.equal(multi.newName,'');multi.openCreateMeeting();multi.newName='Second meeting';await multi.submitCreateMeeting();assert.equal(multi.popup,null);const second=multi.profile;assert(second.key!==first.key);assert.equal(multi.members.length,1);assert.equal(multi.members[0].login,'multi-owner');
  await multi.home();assert.equal(multi.homeCards.filter(p=>p.scope===first.scope).length,1);assert.equal(multi.overviewChoices(first,'start').length,2);await multi.chooseOverview(first,'start');assert(multi.choiceOpen(first,'start'));await multi.selectOverview(second,'start');assert.equal(multi.profileKey,second.key);assert.equal(multi.tab,'meeting');
  const alpha=client('alpha-only',false);await alpha.reload();assert(alpha.isMember(first));assert(alpha.isMember(second));assert(!alpha.isMeetingMember(second));assert(alpha.canManage(second));assert.equal(alpha.homeCards.filter(p=>p.scope===first.scope).length,1);assert.equal(alpha.catalogGroups.filter(p=>p.key===first.scope).length,1);assert.equal(alpha.overviewChoices(first,'start').length,2);assert.equal(alpha.overviewChoices(first,'join').length,0);await alpha.home();await alpha.openProfile(second);assert.equal(alpha.tab,'meeting');await alpha.home();
  const outsider=client('multi-applicant',false);await outsider.reload();assert.equal(outsider.catalogGroups.find(p=>p.key===first.scope).profiles.length,2);await outsider.requestJoin(second);assert(outsider.joinPending(second));assert(!outsider.joinPending(first));

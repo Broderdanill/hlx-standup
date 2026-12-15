@@ -27,8 +27,8 @@ def main():
         sessions={}
         for u in (a.admin,a.member,a.other):
             sessions[u]=c.login(u);ctx=c.get(ACCESS+'/context',sessions[u]);admin=u==a.admin
-            if ctx.get('nativeAdmin') is not admin or ctx.get('release')!='0.10.67' or ctx.get('nativeLogin')!=u or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected role or release')
-            print('Context:',u,'release=0.10.67 administrator='+str(admin))
+            if ctx.get('nativeAdmin') is not admin or ctx.get('release')!='0.10.69' or ctx.get('nativeLogin')!=u or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected role or release')
+            print('Context:',u,'release=0.10.69 administrator='+str(admin))
         s=T['Suite'](c,sessions,a.admin);other_allowed=a.profile=='NOVA-DAILY'
         for u,expected in [(a.member,True),(a.other,other_allowed)]:
             if c.get(ACCESS+'/membership/'+a.profile,sessions[u]).get('member') is not expected:raise RuntimeError('Unexpected seed membership')

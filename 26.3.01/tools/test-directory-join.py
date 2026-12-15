@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Directory/requests acceptance for 0.10.67. Read-only unless --write-tests.
+"""Directory/requests acceptance for 0.10.69. Read-only unless --write-tests.
 Writes only a new isolated HSQA team/meeting, requests and roster. No existing team changes.
 Run in disposable sandbox with no concurrent writers. Does not certify browser rendering.
 """
@@ -101,7 +101,7 @@ def main():
     try:
         sessions={u:c.login(u) for u in [args.admin,*accounts]};s=T['Suite'](c,sessions,args.admin)
         for login,session in sessions.items():
-            ctx=c.get(T['ACCESS']+'/context',session);need(ctx.get('release')=='0.10.67' and ctx.get('nativeLogin')==login and ctx.get('nativeAdmin') is (login==args.admin),'Incorrect version or identity')
+            ctx=c.get(T['ACCESS']+'/context',session);need(ctx.get('release')=='0.10.69' and ctx.get('nativeLogin')==login and ctx.get('nativeAdmin') is (login==args.admin),'Incorrect version or identity')
         A['check_metadata'](c,sessions[args.admin],native=True);s.section('Catalog discovery and private seed isolation',lambda:read_seeds(s,accounts))
         if args.write_tests:
             if any(x['status']!='PASS' for x in s.results):s.result('Write tests','BLOCKED','Read checks failed; no writes')

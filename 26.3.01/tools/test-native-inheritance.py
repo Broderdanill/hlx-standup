@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""0.10.67 acceptance: native parent ACL inheritance on ordinary record creation.
+"""0.10.69 acceptance: native parent ACL inheritance on ordinary record creation.
 Read-only by default. With --write-tests, creates only unique synthetic, unreferenced child revisions in a confirmed sandbox. Stop other writers during the test.
 No ACL is supplied on create. Does not publish parent revisions or change membership.
 """
@@ -14,7 +14,7 @@ KEY,NAME,CAT,SCOPE,VER,ENABLED,REV,ACL,TEAM,PROFILE=(T[k] for k in ('KEY','NAME'
 def check_context(c,sessions,admin):
     for login,session in sessions.items():
         x=c.get(T['ACCESS']+'/context',session)
-        if x.get('release')!='0.10.67' or x.get('nativeAdmin') is not (login==admin) or x.get('nativeLogin')!=login or x.get('identityResolved') is not True:raise RuntimeError('Wrong release or identity')
+        if x.get('release')!='0.10.69' or x.get('nativeAdmin') is not (login==admin) or x.get('nativeLogin')!=login or x.get('identityResolved') is not True:raise RuntimeError('Wrong release or identity')
 
 def fields(kind,team,profile):
     k=T['fresh_key']();name='Synthetic native inheritance';f=T['common'](k,name,'NATIVE',profile if kind=='Team Member' else k)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""0.10.67 server transaction acceptance test, RX login variant.
+"""0.10.69 server transaction acceptance test, RX login variant.
 Sandbox only. Creates isolated PILOT records; successful and failed test scopes may remain.
 Does not mutate normal meetings, memberships, ACLs or definitions.
 No logout call: sessions expire according to Helix policy.
@@ -149,7 +149,7 @@ try:
  for session,login_name,admin_expected in ((admin,a.admin,True),(user,a.user,False)):
   code,b=request('/api/com.hlx.standup/server-access/context',session)
   assert_(code==200,'Context available for '+login_name);ctx=obj(b)
-  assert_(ctx.get('release')=='0.10.67' and ctx.get('nativeAdmin') is admin_expected and ctx.get('identityResolved') is True and ctx.get('nativeLogin')==login_name and ctx.get('identitySource')=='ExpressionService:$USER$','Correct verified 0.10.67 context for '+login_name)
+  assert_(ctx.get('release')=='0.10.69' and ctx.get('nativeAdmin') is admin_expected and ctx.get('identityResolved') is True and ctx.get('nativeLogin')==login_name and ctx.get('identitySource')=='ExpressionService:$USER$','Correct verified 0.10.69 context for '+login_name)
  scope='PILOT-'+uuid.uuid4().hex;path='/api/com.hlx.standup/server-pilot/'+scope
  print('Synthetic scope (retained for diagnostics): '+scope,flush=True)
  def command(t,ver,payload=None):return {'commandId':uuid.uuid4().hex,'expectedVersion':ver,'type':t,'payload':payload or {}}

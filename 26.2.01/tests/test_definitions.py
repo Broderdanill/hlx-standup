@@ -117,7 +117,9 @@ class Definitions(unittest.TestCase):
   self.assertIn("*ngIf=\"!adminView&&tab==='home'\" class=\"primary hs-create-action\" (click)=\"openCreateTeam()\"",h)
   settings=h.split('class="hs-settings"',1)[1].split('class="hs-popup-backdrop"',1)[0]
   self.assertNotIn('(click)="openCreateTeam()"',settings)
-  self.assertIn("(click)=\"create('profile')\"",settings)
+  self.assertIn('(click)="openCreateMeeting()"',settings)
+  self.assertIn('(ngSubmit)="submitCreateMeeting()"',h)
+  self.assertNotIn('>+ Standup<',h)
   self.assertIn("(click)=\"createTemplate()\"",h)
   self.assertNotIn("(click)=\"openQuestionAdmin()\"",settings)
   self.assertNotIn("Ändringar gäller kommande möten.",settings)

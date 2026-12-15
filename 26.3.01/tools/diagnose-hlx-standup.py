@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused 0.10.67 membership diagnosis, plus optional actual Name write/restore.
+"""Focused 0.10.69 membership diagnosis, plus optional actual Name write/restore.
 Run from SDK root. Default GET only. --write-test requires exclusive sandbox access.
 Never print JWTs, passwords, raw response bodies, avatar values or member names.
 """
@@ -133,7 +133,7 @@ def main():
     try:
         sessions={u:c.login(u) for u in [a.admin,*accounts]};s=Checks(c,sessions)
         for u in sessions:
-            ctx=c.get(ACCESS+'/context',sessions[u]);assert ctx.get('release')=='0.10.67' and ctx.get('nativeLogin')==u and ctx.get('identityResolved') is True and ctx.get('nativeAdmin') is (u==a.admin),'Wrong release or identity'
+            ctx=c.get(ACCESS+'/context',sessions[u]);assert ctx.get('release')=='0.10.69' and ctx.get('nativeLogin')==u and ctx.get('identityResolved') is True and ctx.get('nativeAdmin') is (u==a.admin),'Wrong release or identity'
         profiles=[r for r in seed['rows'] if r['kind']=='Profile']
         for team in ('ATLAS','ORION','NOVA'):
             ps=[r['key'] for r in profiles if r['scope']==team]

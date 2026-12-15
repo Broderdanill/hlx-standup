@@ -321,7 +321,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     navigationLocked = false;
     homeQuery = '';
     homeTab: 'own' | 'catalog' = 'own';
-    popup: 'personal' | 'about' | 'create-team' | null = null;
+    popup: 'personal' | 'about' | 'create-team' | 'create-meeting' | null = null;
     private popupReturnFocus?: HTMLElement;
     historyList = false;
     avatarError = '';
@@ -427,8 +427,8 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         this.setHomeTab(e.key === 'Home' ? 'own' : e.key === 'End' ? 'catalog' : this.homeTab === 'own' ? 'catalog' : 'own');
         this.hsHostRef?.nativeElement.querySelector<HTMLElement>('#hs-tab-' + this.homeTab)?.focus();
     }
-    private openPopup(kind: 'personal' | 'about' | 'create-team') {
-        if (!(this.tab === 'home' || kind === 'create-team' && this.tab === 'settings' && !this.draftDirty && !this.live) || this.adminView || this.dialog || this.busy || this.loading || this.popup && this.popup !== kind)
+    private openPopup(kind: 'personal' | 'about' | 'create-team' | 'create-meeting') {
+        if (!(this.tab === 'home' && kind !== 'create-meeting' || (kind === 'create-team' || kind === 'create-meeting') && this.tab === 'settings' && !this.draftDirty && !this.live) || this.adminView || this.dialog || this.busy || this.loading || this.popup && this.popup !== kind)
             return false;
         if (!this.popup) {
             this.popupReturnFocus = typeof document !== 'undefined' ? document.activeElement as HTMLElement : undefined;
@@ -449,6 +449,16 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         if (typeof requestAnimationFrame !== 'undefined')
             requestAnimationFrame(() => this.hsHostRef?.nativeElement.querySelector<HTMLInputElement>('.hs-create-team-modal input')?.focus());
     }
+    openCreateMeeting() {
+        if (!this.actionable || this.popup || !this.team || !this.profile || !this.canManage(this.profile) || this.draftDirty || this.live || !this.openPopup('create-meeting')) return;
+        this.newName = '';
+        if (typeof requestAnimationFrame !== 'undefined')
+            requestAnimationFrame(() => this.hsHostRef?.nativeElement.querySelector<HTMLInputElement>('.hs-create-meeting-modal input')?.focus());
+    }
+    async submitCreateMeeting() {
+        if (this.popup !== 'create-meeting') return;
+        await this.create('profile');
+    }
     async submitCreateTeam() {
         if (this.popup !== 'create-team')
             return;
@@ -462,6 +472,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             this.createTeamDescription = '';
             this.error = '';
         }
+        if (this.popup === 'create-meeting') this.newName = '';
         this.popup = null;
         this.personalAvatarRequest++;
         this.cdr.markForCheck();
@@ -659,7 +670,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     }
     get isAdministrator() { return !!this.actor && this.administrator && this.readLogin() === this.actor; }
     // UI/business restriction only. Native Record permissions remain authoritative.
-    get nativeSettingsMemberLimited() { return this.nativeMeetingWorkflow && !this.isAdministrator; }
+    get nativeSettingsMemberLimited() { return this.nativeMeetingWorkflow && !this.isAdministrator && !this.directProcess; }
     get adminActiveSettings() { return this.nativeMeetingWorkflow && this.isAdministrator; }
     get settingsLocked() { return !!this.live && !this.adminActiveSettings; }
     canManage(p: Row) { return this.nativeMeetingWorkflow ? this.isMember(p) : this.isMember(p) || this.isAdministrator && !!this.teamFor(p); }
@@ -2485,7 +2496,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             prompts: string[];
         };
     }[] { const existing = this.templates; const keys = new Set(existing.map(t => t.key)); return [...existing, ...this.defaultTemplates.filter(t => !keys.has(t.key)).map(t => ({ key: t.key, name: t.name, payload: { prompts: t.prompts } }))]; }
-    get selectableMeetingTemplates() { return this.nativeSettingsMemberLimited ? this.templates.filter(t=>t.enabled==='Y') : this.availableTemplates; }
+    get selectableMeetingTemplates() { return this.nativeMeetingWorkflow && !this.isAdministrator ? this.templates.filter(t=>t.enabled==='Y') : this.availableTemplates; }
     templateBusy = false;
     templateMessage = '';
     templateEditBase: Row | null = null;
@@ -3158,7 +3169,7 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             return this.tr('Möteskommandot sparades men har inte kvitterats av Helix. Ladda om sidan och kontrollera mötet innan du försöker igen.', 'The meeting command was saved but Helix has not confirmed it. Reload and check the meeting before retrying.');
         if (raw.startsWith('Meeting command rejected'))
             return this.tr('Helix nekade möteskommandot. Kontrollera medlemskap och aktuell mötesstatus.', 'Helix rejected the meeting command. Check membership and current meeting state.');
-        if (e?.status===403 || e?.statusCode===403)
+        if (e?.status===403 || e?.statusCode===403 || raw.includes('HTTP 403'))
             return this.tr('Helix nekade åtgärden (HTTP 403). Kontrollera behörigheten på servern.', 'Helix denied the action (HTTP 403). Check server permissions.');
         if (this.cfg?.preferredLanguage === 'en')
             return raw;
@@ -3538,6 +3549,37 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             case 'speakerHelp': return [[N.speakerId,p.speakerId],[N.previousId,p.previousId||''],[N.previousText,p.previousText||''],[N.text,p.text]];
             default: throw Error('Unknown meeting command');
         }
+    }
+    /** The process only receives a private admitted request key. It checks the
+     * current user again before the fixed protected configuration task runs. */
+    private async publishConfiguration(type:'create-profile'|'replace-roster'|'retire-profile'|'retire-team',team:Row,profile:Row,name='',roster?:{members:Member[],inactive:string[]|null}):Promise<string> {
+        if(!this.directProcess||!team.nativeRevision||!profile.nativeRevision||profile.scope!==team.key)throw Error('Native configuration process unavailable');
+        const id='HSCFG-'+this.uid(), actor=this.actor,generation=this.generation, record=this.nativeRecord('Configuration Command'),label='Standup configuration command';
+        const session=()=>{if(this.dead||this.actor!==actor||this.readLogin()!==actor||this.generation!==generation)throw Error('Session changed');};
+        const fields:[number,any][]=[[2,actor],[8,label],[F.key,id],[F.name,label],[F.category,'CONFIG'],[F.scope,team.key],[N.team,team.key],[N.profile,profile.key],[N.type,type],[536871055,profile.nativeRevision],[536871058,team.nativeRevision]];
+        if(type==='create-profile')fields.push([N.text,name]);
+        if(type==='replace-roster'&&roster)fields.push([536871091,JSON.stringify({members:roster.members.map(m=>({id:m.id,name:m.name,...(m.login?{login:m.login}:{})})),inactive:roster.inactive})]);
+        let phase='submit';
+        try {
+            session();await this.nativeCreate(record,fields);
+            session();phase='launch';
+            // Launch once, then use the immutable request's private receipt. A
+            // transport failure must not trigger another process or submission.
+            const uncertain=(e:unknown)=>console.warn('[HS] Configuration diagnostic',{phase:'process-response-uncertain',command:id,status:(e as any)?.status??null});
+            try{void firstValueFrom(this.directProcess.execute({processDefinitionName:'com.hlx.standup:Helix Standup Process configuration command',waitForProcessCompletion:true,actionProcessInputParams:{'Command Key':id}}).pipe(timeout(120000),takeUntil(this.destroyed$))).catch(uncertain);}catch(e){uncertain(e);}
+            phase='receipt';const deadline=Date.now()+120000;
+            const queryExpression=scopeQuery(id).replace(String(F.scope),String(F.key));
+            const params={recorddefinition:record,queryExpression,propertySelection:[F.id,F.by,F.key,F.scope,F.category,N.team,N.profile,N.type,N.status,N.rev],pageSize:2,startIndex:0} as unknown as IDataPageParams;
+            for(let attempt=0;attempt<120&&Date.now()<deadline;attempt++){
+                session();const receipt=await firstValueFrom(this.dataPage(params,true).pipe(timeout(Math.max(1,Math.min(5000,deadline-Date.now()))),takeUntil(this.destroyed$)));session();
+                if(!Array.isArray(receipt?.data)||receipt.data.length>1)throw Error('Invalid configuration receipt');
+                if(receipt.data.length===1){const row=receipt.data[0];if(val(row,F.key)!==id||val(row,F.by)!==actor||val(row,F.scope)!==team.key||val(row,F.category)!=='CONFIG'||val(row,N.team)!==team.key||val(row,N.profile)!==profile.key||val(row,N.type)!==type||val(row,N.rev)!==id)throw Error('Configuration receipt identity differs');
+                    if(val(row,N.status)==='done')return id;
+                    if(val(row,N.status)!=='pending')throw Error('Configuration command not admitted');}
+                if(attempt<119)await this.waitMeetingReceipt();
+            }
+            throw Error('Configuration command not confirmed');
+        }catch(e){console.warn('[HS] Configuration diagnostic',{phase,command:id,type,status:(e as any)?.status??null});throw Error(this.tr('Konfigurationsändringen kunde inte verifieras. Ladda om och kontrollera innan du försöker igen.','Configuration change could not be verified. Reload and verify before retrying.'));}
     }
     private async publishMeetingCommand(id: string, meeting: string, type: string, base: string, payload: any) {
         const profile = this.profile;
@@ -3989,20 +4031,25 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
             if(this.nativeMeetingWorkflow)await this.refreshAdministrator(true);
             settingsPhase='settings-plan';
             const scalarOnly=sameNative('PROFILE',{...old.payload,template:p.template,customPrompts:p.customPrompts,random:p.random,reorder:p.reorder},p);
-            const memberEdit=this.nativeMeetingWorkflow&&(!this.isAdministrator||scalarOnly) ? this.memberSettingsChanges(team,old,teamPayload,p,name) : undefined;
+            const ordinaryRosterChange=this.nativeMeetingWorkflow&&!this.isAdministrator&&!scalarOnly&&!!this.directProcess;
+            // Scalar fields still use the ordinary native Change permission. Roster
+            // revision publication is separate; never send protected ACL fields.
+            const scalarProfile=ordinaryRosterChange?{...p,members:old.payload.members,inactiveMemberIds:old.payload.inactiveMemberIds}:p;
+            const memberEdit=this.nativeMeetingWorkflow&&(!this.isAdministrator||scalarOnly) ? this.memberSettingsChanges(team,old,teamPayload,scalarProfile,name) : undefined;
             let profileSaved=false;
             try {
                 if(memberEdit) {
                     if(memberEdit.teamFields.length) {
                         settingsPhase='team-scalar-save';await this.saveEditableSettingsRow(this.cfg.teamRecord,team,memberEdit.expectedTeam,memberEdit.teamFields);profileSaved=true;
                     }
-                    if(memberEdit.profileFields.length){settingsPhase='profile-scalar-save';await this.saveEditableSettingsRow(this.cfg.profileRecord,old,memberEdit.expectedProfile,memberEdit.profileFields);}
+                    if(memberEdit.profileFields.length){settingsPhase='profile-scalar-save';await this.saveEditableSettingsRow(this.cfg.profileRecord,old,memberEdit.expectedProfile,memberEdit.profileFields);profileSaved=true;}
+                    if(ordinaryRosterChange){settingsPhase='native-roster-command';await this.publishConfiguration('replace-roster',team,old,'',{members,inactive:p.inactiveMemberIds??null});}
                 } else {
                     if(teamChanged) { settingsPhase='team-revision-save';await this.saveRow(this.cfg.teamRecord,team.key,team.name,'TEAM','GLOBAL',teamPayload,team);profileSaved=true; }
                     if(profileChanged){settingsPhase='profile-revision-save';await this.saveRow(this.cfg.profileRecord,old.key,name,'PROFILE',team.key,p,old);}
                 }
             } catch(e) {
-                if(profileSaved) {this.draft=null;this.tab='meeting';throw Error(this.tr('Teaminformationen sparades, men mötesändringen kunde inte verifieras. Öppna inställningarna igen.','Team information saved, but the meeting change could not be verified. Reopen settings.'));}
+                if(profileSaved) {this.draft=null;this.tab='meeting';throw Error(this.tr('En del av inställningarna sparades, men resterande ändringar kunde inte verifieras. Öppna inställningarna igen.','Some settings were saved, but the remaining changes could not be verified. Reopen settings.'));}
                 throw e;
             }
             if(teamChanged) this.teams=this.teams.map(t=>t.key===team.key?{...t,payload:teamPayload}:t);
@@ -4021,6 +4068,12 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
      * native reconciliation and directory rules own the related writes. */
     private async retireNativeSettingsRow(record:string,old:Row) {
         await this.refreshAdministrator(true);
+        if(!this.isAdministrator&&this.nativeMeetingWorkflow&&this.directProcess){
+            const team=old.category==='TEAM'?old:this.teamFor(old), profile=old.category==='PROFILE'?old:this.profile;
+            if(!team||!profile)throw Error('Membership changed');
+            await this.publishConfiguration(old.category==='TEAM'?'retire-team':'retire-profile',team,profile);
+            return;
+        }
         const actor=this.actor,generation=this.generation;
         const sameSession=()=>{if(this.dead||this.actor!==actor||this.readLogin()!==actor||this.generation!==generation)throw Error('Session changed');};
         sameSession();if(!this.sameRow(await this.readCurrentRow(record,old),old))throw Error('Configuration changed; reopen settings');
@@ -4030,12 +4083,13 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
         }
         instance.setFieldValue(F.enabled,'N');
         try{await firstValueFrom(this.records.save(instance).pipe(timeout(30000),takeUntil(this.destroyed$)));}
-        catch(e){console.warn('[HS] Retirement diagnostic',{kind:old.category,status:(e as any)?.status??(e as any)?.statusCode??null});throw Error(this.tr('Borttagningen kunde inte kvitteras. Ladda om och kontrollera innan du försöker igen.','Removal could not be confirmed. Reload and verify before retrying.'));}
+        catch(e){const status=(e as any)?.status??(e as any)?.statusCode??null;console.warn('[HS] Retirement diagnostic',{phase:'native-save',kind:old.category,field:F.enabled,status});if(status===403)throw Error(this.tr('Helix nekade borttagningen (HTTP 403). Ladda om och kontrollera status innan du försöker igen.','Helix denied removal (HTTP 403). Reload and verify status before retrying.'));throw Error(this.tr('Borttagningen kunde inte kvitteras. Ladda om och kontrollera innan du försöker igen.','Removal could not be confirmed. Reload and verify before retrying.'));}
         sameSession();const saved=await this.rawPages(record,scopeQuery(old.key).replace(String(F.scope),String(F.key)),2,true,[F.id,F.key,F.enabled,F.category,F.scope]);
         if((this.isAdministrator&&!saved.length)||saved.length>1||saved.some(r=>String(val(r,F.id))!==old.id||String(val(r,F.key))!==old.key||String(val(r,F.category))!==old.category||String(val(r,F.scope))!==old.scope||String(val(r,F.enabled))!=='N'))throw Error(this.tr('Borttagningen kunde inte verifieras. Ladda om innan du försöker igen.','Removal could not be verified. Reload before retrying.'));
         const target=`('${F.category}' = "${old.category}" AND ${scopeQuery(old.key).replace(String(F.scope),String(F.key))})`;
         const q=old.category==='TEAM'?`(${target} OR ('${F.category}' = "PROFILE" AND ${scopeQuery(old.key)}))`:target;
-        if((await this.rawPages(this.nativeRecord('Directory'),q,2,true)).length)throw Error(this.tr('Teamkatalogen kunde inte verifieras. Ladda om innan du försöker igen.','Directory could not be verified. Reload before retrying.'));
+        const directoryFields=[F.id,F.key,F.category,F.scope,F.enabled];
+        if((await this.rawPages(this.nativeRecord('Directory'),`(${q} AND '${F.enabled}' = "Y")`,Number.POSITIVE_INFINITY,true,directoryFields,1)).length)throw Error(this.tr('Teamkatalogen kunde inte verifieras. Ladda om innan du försöker igen.','Directory could not be verified. Reload before retrying.'));
     }
     async deleteTeam(confirmed = false) {
         const team = this.team;
@@ -4190,14 +4244,28 @@ export class HlxStandupComponent extends BaseViewComponent implements OnInit, On
     async create(kind: 'team' | 'profile') {
         if(kind==='team'){await this.createTeam(this.newName);return;}
         if(kind!=='profile'||!this.newName.trim()||!this.actionable||this.draftDirty||!this.team)return;
-        const name=this.newName.trim().slice(0,150), key=this.uid(), scope=this.team.key;
+        const name=this.newName.trim().slice(0,150), scope=this.team.key;let key:string=this.uid();
+        let created=false;
         try {
             this.busy=true;this.generation++;this.cdr.markForCheck();
-            const payload={template:'STANDARD',customPrompts:null,timer:'up',limit:120,warning:90,random:true,reorder:true,members:[{id:this.uid(),login:this.actor,name:await this.creatorName(this.actor)}]};
             if(!this.team||this.team.key!==scope||!await this.teamEnabled(this.team,true))throw Error('Team has been removed or access changed');
-            await this.saveRow(this.cfg.profileRecord,key,name,'PROFILE',scope,payload);
-            this.newName='';this.profileKey=key;this.draft=null;this.showCreate=false;
+            if(this.nativeMeetingWorkflow&&!this.isAdministrator){
+                if(!this.profile)throw Error('Meeting unavailable');
+                key=await this.publishConfiguration('create-profile',this.team,this.profile,name);
+            }else {
+            const payload={template:'STANDARD',customPrompts:null,timer:'up',limit:120,warning:90,random:true,reorder:true,members:[{id:this.uid(),login:this.actor,name:await this.creatorName(this.actor)}]};
+                await this.saveRow(this.cfg.profileRecord,key,name,'PROFILE',scope,payload);
+            }
+            this.newName='';this.profileKey=key;this.draft=null;this.showCreate=false;created=true;
         }catch(e){this.fail(e);}
-        finally{this.busy=false;await this.reload();if(this.connected)await this.rememberSelection();this.openSettings();}
+        finally{
+            this.busy=false;
+            if(created){
+                if(this.popup==='create-meeting')this.closePopup();
+                await this.reload({team:scope,profile:key});
+                if(this.connected&&this.profileKey===key){await this.rememberSelection();this.openSettings();}
+            }
+            this.cdr.markForCheck();
+        }
     }
 }

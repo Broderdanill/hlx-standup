@@ -1,12 +1,12 @@
-# Helix Standup 0.10.67 — Dual SDK, fresh native-RLS installation
+# Helix Standup 0.10.69 — Dual SDK, fresh native-RLS installation
 
-Current release 0.10.67: stable team paging, local personal selection, native template administration, validated logical retirement, toasts and scrollbar alignment. Retains the 120 extra load-test teams. See per-SDK `docs/RELEASE-0.10.67.md` for scope and remaining limitations. Runtime acceptance pending.
+Current release 0.10.69 (sandbox candidate): private, server-admitted configuration commands for ordinary team members: create a meeting, replace a meeting roster (including inactive members), logically retire a meeting or team. Current User admission and owner check, fixed protected Administrator task, existing native Security Labels and Directory rules. No user role or field ACL changes. Native runtime acceptance pending. Membership application approval remains administrator-only.
 
 Development baseline: verified 0.10.35 source (originally based on the uploaded Codex working tree); 0.10.31: 632 ACL-only sandbox checks passed, 6 ordinary-write checks skipped. Default builds now use native Security Labels on actual ordinary record definitions and include seed data. No migration or server deletion is performed. **Disposable test application only; only selected Team/Profile fields have native Change. Full ordinary writes remain restricted; public directory is visible in the sandbox; ordinary submission and admin approval require acceptance testing.**
 
 ## Install and build
 
-Use the accompanying `install-hlx-standup-0.10.67.sh` with the full source ZIP in Downloads. The installer preserves Git and prior builds/releases.
+Use the accompanying `install-hlx-standup-0.10.69.sh` with the full source ZIP in Downloads. The installer preserves Git and prior builds/releases.
 
 Prerequisites: matching BMC Innovation Studio SDK, Java 17, Maven 3.9.8 recommended, Node 22.23.2, Yarn 1.22.22. SDK path defaults to `~/bmc/sdk/com.bmc.arsys.rx.sdk-<version>`. 26.2.01 Maven repo `~/.m2/hlx-standup-26.2.01`, 26.3.01 `~/.m2/repository`. Override using `HS_SDK_HOME` and `HS_MAVEN_REPO`. No Git commands are run.
 
@@ -15,7 +15,7 @@ Prerequisites: matching BMC Innovation Studio SDK, Java 17, Maven 3.9.8 recommen
 ( cd /mnt/storage_disk/projects/git/hlx-standup/26.3.01 || exit 1; bash build.sh --all )
 ```
 
-Packages: `release/<SDK>/0.10.67/first-deploy-native-rls/com.hlx.standup-0.10.67.zip`. Full package includes definitions, workflow, application and data. For 26.3.01, after the previous test application is absent, `bash deploy.sh --all --first-deploy` can build and deploy with confirmation. For 26.2.01 build ZIP only. Default server `http://ars.sandbox:8008`, user `dice`. No automatic application uninstall. Known ordinary test users `test_user`, `test_user2` must already exist.
+Packages: `release/<SDK>/0.10.69/first-deploy-native-rls/com.hlx.standup-0.10.69.zip`. Full package includes definitions, workflow, application and data. For 26.3.01, after the previous test application is absent, `bash deploy.sh --all --first-deploy` can build and deploy with confirmation. For 26.2.01 build ZIP only. Default server `http://ars.sandbox:8008`, user `dice`. No automatic application uninstall. Known ordinary test users `test_user`, `test_user2` must already exist.
 
 ## Test after fresh import
 
@@ -23,7 +23,7 @@ Packages: `release/<SDK>/0.10.67/first-deploy-native-rls/com.hlx.standup-0.10.67
 ( cd /mnt/storage_disk/projects/git/hlx-standup/26.3.01 || exit 1; python3 tools/test-fresh-rls.py --confirm-sandbox --require-clean )
 ```
 
-See the SDK-specific README and `docs/RELEASE-0.10.67.md`. Actual definitions are in `app/definitions`. A reference tree `app/legacy-definitions` is used for generation and offline compatibility tests, not default packaging. `tools/stage-fresh-rls.py --check` ensures the actual native definitions and data match the source template. No separate migration step.
+See the SDK-specific README and `docs/RELEASE-0.10.69.md`. Actual definitions are in `app/definitions`. A reference tree `app/legacy-definitions` is used for generation and offline compatibility tests, not default packaging. `tools/stage-fresh-rls.py --check` ensures the actual native definitions and data match the source template. No separate migration step.
 
 User directory mapping defaults to `ARS:User` fields 101 and 8; override with `HS_USER_RECORD`, `HS_USER_LOGIN_FIELD`, `HS_USER_NAME_FIELD` for the target installation. `bash test.sh` runs offline mocks; real SDK build and runtime testing are separate.
 
@@ -85,7 +85,7 @@ Actual BMC SDK compilation, live Rule execution, license enforcement and concurr
 
 A licensed team member or administrator may enable custom questions directly, add/remove/reorder them, and return to a template. The native Profile field Custom Questions (536871092) stores plain text, one question per line (1–15 lines, maximum 250 characters per line). Custom mode clears Template Key; template mode clears custom text. The existing ON_UPDATE rule validates the full prospective configuration, current membership and absence of an open meeting. The Java RLS field allowlist matches the generated native permissions. Existing membership revision and ACL remain unchanged on question-only saves. The Event snapshot still contains individual Meeting Question records; historical meetings are not rewritten. Existing legacy question records remain for compatibility; the clean install requires no migration. Roster administration remains restricted. Optimistic reads do not guarantee concurrency isolation. Live BMC SDK compilation and execution remain to be tested.
 
-# 0.10.67 — team directory and administration
+# 0.10.69 — team directory and administration
 
 Baseline: 0.10.63, manually accepted by the user. Clean install only.
 

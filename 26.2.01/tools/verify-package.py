@@ -18,7 +18,7 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
   assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
-  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService','TeamBootstrapService')), 'Server pilot classes missing'
+  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService','TeamBootstrapService','ConfigurationCommandService')), 'Server pilot classes missing'
   assert not any(n.endswith(('/WorkflowProbeService.class','/NativeMeetingEventWriter.class')) for n in j.namelist()), 'Retired Java classes in runtime JAR'
   # Validate the actual REST annotation/class references in compiled resources.
   # Do not silently package a legacy javax resource in a Jakarta runtime.
@@ -40,7 +40,7 @@ with ZipFile(p) as z:
   if mode=='native' and not upgrade:
    root=Path(__file__).resolve().parents[1]/'app/definitions'
    assert not any('HS Workflow Probe' in n or 'HS Probe - ' in n for n in names), 'Retired diagnostic definitions in package'
-   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==39, 'Missing native workflow definitions in source'
+   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==40, 'Missing native workflow definitions in source'
    assert sum(1 for _ in (root/'db/record').glob('*.data'))==7, 'Missing native seed data in source'
   elif mode=='native':
    staged=tempfile.TemporaryDirectory();target=Path(staged.name)/'definitions';shutil.copytree(root,target)

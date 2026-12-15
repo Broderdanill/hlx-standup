@@ -406,6 +406,7 @@ def generate(out):
  directory_workflow(db)
  runpy.run_path(str(R/'tools/team-bootstrap.py'))['materialize'](db,globals())
  meeting_command_workflow(db)
+ runpy.run_path(str(R/'tools/configuration-command.py'))['materialize'](db,globals())
  dashboard=db/'view/Helix Standup Dashboard.def'
  view=dashboard.read_text()
  marker='   definition     :             "replayCheckpoints": "false",'
@@ -485,5 +486,5 @@ def main():
   else:
    if dest.exists():shutil.rmtree(dest)
    shutil.copytree(tmp,dest);manifest.write_text(expected)
- print('[HS] Full native RLS definitions:',len(S['KINDS']),'protected record types, 39 rules,',len(rows),'demo and UI text records +', 13+2*SCALE_TEAMS,'public directory records; no server changes')
+ print('[HS] Full native RLS definitions:',len(S['KINDS']),'protected record types, 40 rules,',len(rows),'demo and UI text records +', 13+2*SCALE_TEAMS,'public directory records; no server changes')
 if __name__=='__main__':main()

@@ -115,7 +115,7 @@ def run(s,accounts,acl_only=False):
             except Exception:s.result('Cleanup '+kind,'ERROR','Cleanup failed for synthetic key '+k)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--url',default=os.getenv('HELIX_URL','http://ars.sandbox:8008'));p.add_argument('--admin',default=os.getenv('HELIX_USERNAME','dice'));p.add_argument('--confirm-sandbox',action='store_true');p.add_argument('--write-tests',action='store_true');p.add_argument('--acl-only',action='store_true',help='Skip ordinary-user PUT tests; exercise administrator-driven ACL lifecycle only');p.add_argument('--expect-release',default='0.10.67',help='Require this installed Standup version');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--url',default=os.getenv('HELIX_URL','http://ars.sandbox:8008'));p.add_argument('--admin',default=os.getenv('HELIX_USERNAME','dice'));p.add_argument('--confirm-sandbox',action='store_true');p.add_argument('--write-tests',action='store_true');p.add_argument('--acl-only',action='store_true',help='Skip ordinary-user PUT tests; exercise administrator-driven ACL lifecycle only');p.add_argument('--expect-release',default='0.10.69',help='Require this installed Standup version');a=p.parse_args()
     if not(a.confirm_sandbox and a.write_tests):p.error('Requires --confirm-sandbox --write-tests; stop other writers')
     accounts=json.loads((R/'app/demo/fresh-rls-seeds.json').read_text())['accounts'];assert len(set([a.admin,*accounts]))==3
     c=A['Client'](a.url);s=None

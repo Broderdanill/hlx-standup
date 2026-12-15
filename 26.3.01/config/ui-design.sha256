@@ -6,8 +6,8 @@ b5d26444934cba9ee601ee374da1b47dd88e371c4875a5afec5f464226fd591d  app/definition
 4f4b0c41836edd752165c0e08668f5d49ca0e91e9f947700418906cbacf54073  app/definitions/db/view/Helix Standup Edit Text.def
 d11023eb19d7d825eb49687b2b7b2090309b605b68bcf28be670e296a577d8f8  app/src/view-components/hlx-standup/design/hlx-standup-design.component.html
 8fd3ff90de40d306d9c61a9c71885321c73309e76d7dd42288b40813a08ae694  app/src/view-components/hlx-standup/design/hlx-standup-design.component.scss
-962261ea4e0f3c0db1fcec9c3bba15cafead7dbb5cfba2f59c2c189de67e38c6  app/src/view-components/hlx-standup/runtime/hlx-standup.component.html
-023116205f1c963e203a94da8f68fadf14f69ba578309363e07c0e86a1f37f02  app/src/view-components/hlx-standup/runtime/hlx-standup.component.scss
+cdacb000fa61bab65bb77894976a8d07d11b3e7de95514db5a6cd404c1dde17c  app/src/view-components/hlx-standup/runtime/hlx-standup.component.html
+d9b9b10d4753ee2c01251707647339509644a777d39244f84fbb70a5b4f57756  app/src/view-components/hlx-standup/runtime/hlx-standup.component.scss
 cfbfcdd5e5c96f183ddff91f0def91f2991bb6cdb6c9a414c217812814bfc6c5  library/src/view-components/hlx-standup/design/hlx-standup-design.component.html
 8c5d7f35765e25a32cf9ae9332f67e8d6a5a69c81ed61918233c3af06a71a220  library/src/view-components/hlx-standup/design/hlx-standup-design.component.scss
 7f8025faabb1737ea36361ff22af6f81fb2942ae6f3f3aed15104e874ca987db  library/src/view-components/hlx-standup/runtime/hlx-standup.component.html

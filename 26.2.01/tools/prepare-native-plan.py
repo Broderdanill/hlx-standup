@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert 0.10.67 team-policy preview to an explicit maintenance migration plan.
+"""Convert 0.10.69 team-policy preview to an explicit maintenance migration plan.
 No network calls or writes to Helix. Unmapped records remain null; apply refuses them.
 """
 import argparse, json, os, runpy

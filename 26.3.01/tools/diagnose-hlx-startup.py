@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only HLX Standup 0.10.67 startup / fixture diagnostic.
+"""Read-only HLX Standup 0.10.69 startup / fixture diagnostic.
 Run from installed SDK root. Never modifies records, never logs raw responses.
 Extra records are reported, not deleted. GET DataPage uses the UI field selection;
 actual browser POST transport must be checked separately if GET succeeds.
@@ -211,7 +211,7 @@ def main():
         sessions={u:c.login(u) for u in [a.admin,*accounts]};d=Diagnostic(c,sessions,a.admin,sel,old['status_detail'])
         for who,t in sessions.items():
             x=c.get(ACCESS+'/context',t)
-            if not d.check(x.get('release')=='0.10.67' and x.get('nativeLogin')==who and x.get('identityResolved') is True and x.get('nativeAdmin') is (who==a.admin),'Identity '+who):raise RuntimeError('Unexpected identity/release; stopped')
+            if not d.check(x.get('release')=='0.10.69' and x.get('nativeLogin')==who and x.get('identityResolved') is True and x.get('nativeAdmin') is (who==a.admin),'Identity '+who):raise RuntimeError('Unexpected identity/release; stopped')
         admin=sessions[a.admin];status=c.get(RLS+'/status',admin);d.check(status.get('nativeWorkflowMetadata') is True and status.get('nativeDefinitions')=={k:True for k in A['KINDS']},'Native definition audit')
         try:d.inventory(A['inventory'](c,admin),rows)
         except Exception as e:d.log('ERROR','Inventory',type(e).__name__+'; continuing startup checks')
@@ -243,7 +243,7 @@ def main():
     finally:c.close()
     summary=collections.Counter(r['status'] for r in d.results);print('\nSUMMARY:',json.dumps(summary,sort_keys=True),'— no records modified')
     if a.report:
-        with os.fdopen(os.open(a.report,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as f:json.dump({'release':'0.10.67','summary':summary,'results':d.results},f,indent=2);f.write('\n')
+        with os.fdopen(os.open(a.report,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'w') as f:json.dump({'release':'0.10.69','summary':summary,'results':d.results},f,indent=2);f.write('\n')
         print('Report:',a.report)
     return int(any(summary[k] for k in ('FAIL','ERROR','BLOCKED')))
 

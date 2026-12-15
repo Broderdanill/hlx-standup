@@ -499,7 +499,7 @@
 /* Administration table: keep long questions readable and mobile overflow local. */
 .hs .hs-template-table{overflow-x:auto;margin-top:16px}.hs .hs-template-table table{width:100%;min-width:460px}.hs .hs-template-table td{vertical-align:top;overflow-wrap:anywhere}.hs .hs-template-table td:nth-child(2){width:55%;line-height:1.55}.hs .hs-template-table th:last-child,.hs .hs-template-table td:last-child{text-align:right}
 
-/* 0.10.67: retain the content width and move the scroll track outside the card edge. */
+/* 0.10.69: retain the content width and move the scroll track outside the card edge. */
 :host(.hs-viewport-owned) .hs-page-nav{margin-inline-end:0;}
 :host(.hs-viewport-owned) .hs-page-body{margin-inline-end:-16px;padding-inline-end:max(0px,calc(16px - var(--hs-scroll-gutter,8px)));scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--hs-muted) 50%,transparent) transparent;}
 :host(.hs-viewport-owned) .hs-page-body::-webkit-scrollbar{width:8px;}

@@ -1,5 +1,7 @@
-# 0.10.67 offline verification
+# 0.10.69 — offline verification
 
-Both SDKs: targeted Team ACL Java suite (191 checks), Directory Java suite (27 checks), native admin definition checks, RLS/definition checks, strict TypeScript against stubs, core and mocked runtime (legacy and native seeds), synthetic packaging (21 tests per SDK). Tests run separately. No real SDK build or live Helix acceptance. Entire preflight suite not rerun. Source retains 120 additional load-test teams.
-
-Retirement, native editor and native workflows require runtime acceptance. Personal selection is browser-local for ordinary accounts. Private paging expands the loaded prefix; concurrent data changes may affect results. No automatic server deletion or retries.
+- Both SDK trees: full `bash test.sh` passed (exit 0), including 21 package tests, 191 existing Team ACL checks and 37 new configuration command checks per SDK. The SDK calls use test doubles.
+- Both SDK trees: strict TypeScript and native-seed runtime integration passed again after adding explicit create-profile and retirement routing assertions.
+- Java checks simulate existing native parent ACL and directory rule dispatch. They do not prove actual Helix Security Label execution, Administrator task context, database rollback, or concurrent behavior.
+- No real SDK build or deployment performed here. Live sandbox acceptance is required.
+- User search remains dependent on native directory record permissions. Membership application approval remains administrator-only.

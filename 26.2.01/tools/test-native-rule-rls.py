@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native Rule acceptance test. Only synthetic workflow probe rows are created, updated and deleted.
 Read-only checks on optional existing native Profile IDs. RX login hotfix: independent cookie sessions; no server-side logout (sessions expire by policy). No authentication response body or credential headers printed. Selected error messages are redacted; review before sharing.
-0.10.67: Native ON_CREATE/ON_UPDATE Security Label actions, no Java ACL writes.
+0.10.69: Native ON_CREATE/ON_UPDATE Security Label actions, no Java ACL writes.
 A green result is specific to the tested record/server, NOT a certification of production RLS.
 """
 import argparse, getpass, json, os, sys, http.cookiejar, re, urllib.parse as u, urllib.request as req, urllib.error, uuid
@@ -135,7 +135,7 @@ try:
  for session,login_name,is_admin in ((admin,a.admin,True),(member,a.member,False),(outsider,a.outsider,False)):
   code,b=call('/api/com.hlx.standup/server-access/context',session)
   check(code==200,'Context available for '+login_name);obj=json.loads(b)
-  check(obj.get('release')=='0.10.67' and obj.get('nativeAdmin') is is_admin and obj.get('identityResolved') is True and obj.get('nativeLogin')==login_name,'Correct release and identity for '+login_name)
+  check(obj.get('release')=='0.10.69' and obj.get('nativeAdmin') is is_admin and obj.get('identityResolved') is True and obj.get('nativeLogin')==login_name,'Correct release and identity for '+login_name)
  print('Synthetic workflow probe key: '+key,flush=True)
  query_path='/api/com.hlx.standup/server-access/probe-query/'+key
  code,b=call(query_path,admin);check(code==200 and json.loads(b).get('count')==0,'Fresh key has no records')

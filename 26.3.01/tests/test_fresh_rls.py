@@ -5,7 +5,7 @@ class Fresh(unittest.TestCase):
  def test_materialized_tree(self):
   subprocess.run([sys.executable,str(R/'tools/stage-fresh-rls.py'),'--check'],check=True,capture_output=True)
  def test_real_native_definitions(self):
-  self.assertEqual(len(list((DB/'rule').glob('*.def'))),39)
+  self.assertEqual(len(list((DB/'rule').glob('*.def'))),40)
   spec=runpy.run_path(str(R/'tools/native-meeting-dispatch.py'));boot=runpy.run_path(str(R/'tools/team-bootstrap.py'))
   for kind in S['KINDS']:
    p=DB/'record'/(S['PREFIX']+kind+'.def');d=S['parse'](p.read_text());old=S['parse']((LEG/'record'/p.name).read_text());self.assertEqual(d['guid'],old['guid']);self.assertEqual([i for i in d['indexDefinitions'] if i['indexName'] not in {'HS_EVENT_REQUEST_IX','HS_PUB_0_IX','HS_PUB_1_IX','HS_PUB_2_IX','HS_PUB_3_IX','HS_BOOT_MEMBER_KEY_IX'}],[dict(i,unique=True) if kind in ('Team','Profile','Template') and i['indexFieldIds']==[536870913] else i for i in old['indexDefinitions']]+([{'indexName':{'Membership Request':'HS_JOIN_KEY_IX','Event':'HS_EVENT_KEY_IX','Text Value':'HS_UI_TEXT_KEY_IX'}[kind],'unique':True,'indexFieldIds':[536870913],'ignoreBlankValues':False}] if kind in ('Membership Request','Event','Text Value') else []));self.assertEqual(d['securityLabels'][0]['name'],'Standup Readers');self.assertEqual(d['securityLabels'][0]['id'],60020)
@@ -137,7 +137,7 @@ class Fresh(unittest.TestCase):
  def test_reactor_default(self):
   self.assertIn('built=no; reactor=yes',(R/'tools/deploy.sh').read_text())
  def test_defaults(self):
-  env={k:v for k,v in os.environ.items() if k not in ('HS_UPGRADE','HS_RLS_MODE','HS_SDK_TARGET')};p=subprocess.run(['bash','-c','source "$1" && printf "%s|%s|%s" "$HS_UPGRADE" "$HS_RLS_MODE" "$RELEASE_DIR"','bash',str(R/'tools/common.sh')],env=env,capture_output=True,text=True,check=True);self.assertTrue(p.stdout.startswith('0|native|'));self.assertTrue(p.stdout.endswith('/0.10.67/first-deploy-native-rls'))
+  env={k:v for k,v in os.environ.items() if k not in ('HS_UPGRADE','HS_RLS_MODE','HS_SDK_TARGET')};p=subprocess.run(['bash','-c','source "$1" && printf "%s|%s|%s" "$HS_UPGRADE" "$HS_RLS_MODE" "$RELEASE_DIR"','bash',str(R/'tools/common.sh')],env=env,capture_output=True,text=True,check=True);self.assertTrue(p.stdout.startswith('0|native|'));self.assertTrue(p.stdout.endswith('/0.10.69/first-deploy-native-rls'))
  def test_no_legacy_auto_deploy(self):
   p=subprocess.run(['bash',str(R/'deploy.sh'),'--all','--first-deploy'],env={**os.environ,'HS_RLS_MODE':'legacy','HS_UPGRADE':'0'},capture_output=True,text=True);self.assertNotEqual(p.returncode,0);self.assertIn('Legacy deployment disabled',p.stderr)
 if __name__=='__main__':unittest.main(verbosity=2)

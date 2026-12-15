@@ -93,7 +93,7 @@ def main():
     c=admin.Client(a.url)
     try:
         token=c.login(a.admin);context=c.get('/api/com.hlx.standup/server-access/context',token)
-        if context.get('nativeAdmin') is not True or context.get('release')!='0.10.67':raise RuntimeError('Expected administrator on 0.10.67')
+        if context.get('nativeAdmin') is not True or context.get('release')!='0.10.69':raise RuntimeError('Expected administrator on 0.10.69')
         rows=inventory(c,token);teams={}
         for r in rows:
             if r['kind']=='Team' and r['category']=='TEAM' and r['enabled']=='Y':

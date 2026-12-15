@@ -1,6 +1,6 @@
-# HLX Standup 0.10.67 — SDK 26.2.01
+# HLX Standup 0.10.69 — SDK 26.2.01
 
-Current release: see `docs/RELEASE-0.10.67.md` for current-user team creation, load-test fixtures, and remaining limitations.
+Current release: see `docs/RELEASE-0.10.69.md` for current-user team creation, load-test fixtures, and remaining limitations.
 
 **Default: full fresh native-RLS installation including data.** The app must be absent on the disposable test instance. Do not import this as an upgrade. No database or application is automatically removed by any script.
 
@@ -9,7 +9,7 @@ bash test.sh --preflight
 bash build.sh --all
 ```
 
-The full deployment ZIP is `release/26.2.01/0.10.67/first-deploy-native-rls/com.hlx.standup-0.10.67.zip`. SDK 26.3.01 may use `bash deploy.sh --all --first-deploy`; this asks for confirmation and credentials. SDK 26.2.01 is ZIP-only in the agreed workflow. Import manually if preferred. Existing accounts `test_user` and `test_user2` must be distinct ordinary users, not Administrators.
+The full deployment ZIP is `release/26.2.01/0.10.69/first-deploy-native-rls/com.hlx.standup-0.10.69.zip`. SDK 26.3.01 may use `bash deploy.sh --all --first-deploy`; this asks for confirmation and credentials. SDK 26.2.01 is ZIP-only in the agreed workflow. Import manually if preferred. Existing accounts `test_user` and `test_user2` must be distinct ordinary users, not Administrators.
 
 `app/definitions/db/record` contains the actual protected definitions; `app/definitions/db/rule` contains 26 rules (8 shared label rules + 3 parent lookup rules + 3 recalculation rules + 2 pilot + 4 directory/request rules + 2 meeting command rules + 4 direct-start rules). `app/legacy-definitions` is a reference tree used only for explicit legacy/offline compatibility and deterministic generation. It is not the default deployment. `python3 tools/stage-fresh-rls.py --check` checks the materialized tree. Do not regenerate casually: it replaces the actual definition tree from the reference and the seed generator.
 
@@ -73,7 +73,7 @@ After a fresh installation, sign in as `test_user` and select **Kort standup (SH
 
 Actual SDK compilation, live Rule execution, license enforcement and concurrency are not verified locally. See root TEST-RESULTS.md for offline evidence.
 
-## 0.10.67 — existing custom question text editing
+## 0.10.62 — existing custom question text editing
 
 Baseline: 0.10.61 source (runtime acceptance not yet reported), building on the accepted 0.10.60. A licensed ordinary team member can edit the text of one existing custom meeting question per save, independently of other scalar changes. An administrator must first configure the custom question list using the existing administrator settings path. Adding/removing questions, switching custom mode, editing rosters, inactivation and membership approval still require administrative functionality. The separate full question/roster revision publication design is not implemented. This release intentionally does not open parent counts, revision, position, relationship or ACL fields.
 
@@ -85,6 +85,6 @@ After a fresh installation, sign in as `dice`, enable custom questions for ATLAS
 
 Actual BMC SDK compilation, live Rule execution, license enforcement and concurrency are not verified locally. See root TEST-RESULTS.md for offline evidence.
 
-## 0.10.67 — independent custom question configuration
+## 0.10.63 — independent custom question configuration
 
 A licensed team member or administrator may enable custom questions directly, add/remove/reorder them, and return to a template. The native Profile field Custom Questions (536871092) stores plain text, one question per line (1–15 lines, maximum 250 characters per line). Custom mode clears Template Key; template mode clears custom text. The existing ON_UPDATE rule validates the full prospective configuration, current membership and absence of an open meeting. The Java RLS field allowlist matches the generated native permissions. Existing membership revision and ACL remain unchanged on question-only saves. The Event snapshot still contains individual Meeting Question records; historical meetings are not rewritten. Existing legacy question records remain for compatibility; the clean install requires no migration. Roster administration remains restricted. Optimistic reads do not guarantee concurrency isolation. Live BMC SDK compilation and execution remain to be tested.

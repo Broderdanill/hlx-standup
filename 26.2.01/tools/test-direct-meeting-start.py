@@ -32,8 +32,8 @@ def main():
         for name in (a.admin,a.member,a.other):
             sessions[name]=c.login(name)
             ctx=c.get(ACCESS+'/context',sessions[name]);admin=name==a.admin
-            if ctx.get('nativeAdmin') is not admin or ctx.get('release')!='0.10.67' or ctx.get('nativeLogin')!=name or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected role or release')
-            print('Context:',name,'release=0.10.67 administrator='+str(admin),flush=True)
+            if ctx.get('nativeAdmin') is not admin or ctx.get('release')!='0.10.69' or ctx.get('nativeLogin')!=name or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected role or release')
+            print('Context:',name,'release=0.10.69 administrator='+str(admin),flush=True)
         s=T['Suite'](c,sessions,a.admin)
         membership=c.get(ACCESS+'/membership/'+a.profile,sessions[a.member]);other=c.get(ACCESS+'/membership/'+a.profile,sessions[a.other])
         expected_other=a.profile=='NOVA-DAILY'

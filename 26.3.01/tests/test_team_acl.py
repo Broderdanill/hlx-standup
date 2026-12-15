@@ -445,7 +445,7 @@ class TeamAcl(unittest.TestCase):
    root=pathlib.Path(td);files=[]
    for name,s in STUBS.items():
     p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s);files.append(str(p))
-   for name in ('TeamAclService','MembershipReader','RosterAccess','MeetingEventRows','MeetingMachine','NativeMeetingHistory','NativeMeetingEventReader','NativeMeetingCommands','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingCommandService','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService'):files.append(str(R/'app/server'/J/(name+'.java')))
+   for name in ('ConfigurationCommandService','TeamAclService','MembershipReader','RosterAccess','MeetingEventRows','MeetingMachine','NativeMeetingHistory','NativeMeetingEventReader','NativeMeetingCommands','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingCommandService','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService'):files.append(str(R/'app/server'/J/(name+'.java')))
    files.extend(str(R/'tests/java'/J/(name+'.java')) for name in ('MeetingEventFixture','MeetingProjectionFixture'))
    proc=subprocess.run(['javac','--release','17','-d',str(root/'classes'),*files],capture_output=True,text=True);self.assertEqual(proc.returncode,0,proc.stderr)
    proc=subprocess.run(['java','-cp',str(root/'classes'),'com.hlx.standup.server.TeamAclTest'],capture_output=True,text=True);self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr);print(proc.stdout)

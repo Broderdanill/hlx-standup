@@ -34,7 +34,7 @@ public class AccessResource implements RestfulResource {
     public Map<String,Object> context(@Context SecurityContext context){
         boolean principalPresent=context!=null&&context.getUserPrincipal()!=null;
         Map<String,Object> result=new LinkedHashMap<>();
-        result.put("release","0.10.67");result.put("nativeAdmin",ServiceLocator.getUserService().isCurrentUserAdmin());
+        result.put("release","0.10.69");result.put("nativeAdmin",ServiceLocator.getUserService().isCurrentUserAdmin());
         result.put("securityContextPresent",context!=null);result.put("principalPresent",principalPresent);
         try {
             String login=nativeLogin(context);

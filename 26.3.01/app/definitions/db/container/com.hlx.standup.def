@@ -1,7 +1,7 @@
 begin container
    name           : com.hlx.standup
    type           : 2
-   num-references : 407
+   num-references : 416
    timestamp      : 1794830000
    owner          : com.hlx
    last-changed   : ARSERVER
@@ -1736,6 +1736,51 @@ reference {
    type           : 13
    datatype       : 1
    value          : 4\62\com.hlx.standup:Helix Standup Process admitted meeting command\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\51\com.hlx.standup:Helix Standup Configuration Command\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\59\com.hlx.standup:Helix Standup Configuration Command - admit\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32846
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 13
+   datatype       : 1
+   value          : 4\59\com.hlx.standup:Helix Standup Process configuration command\
 }
 reference {
    type           : 32839
