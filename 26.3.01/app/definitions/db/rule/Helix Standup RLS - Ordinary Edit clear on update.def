@@ -22,7 +22,8 @@ begin rule definition
    definition     :   "isEnabled": true,
    definition     :   "recordDefinitionNames": [
    definition     :     "com.hlx.standup:Helix Standup Team",
-   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :     "com.hlx.standup:Helix Standup Profile",
+   definition     :     "com.hlx.standup:Helix Standup Profile Question"
    definition     :   ],
    definition     :   "qualification": {
    definition     :     "name": null,

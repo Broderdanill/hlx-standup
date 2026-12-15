@@ -1,11 +1,13 @@
 1787b3969e9ba914a89ad78dae2a6801e9efb7008d3da73a1d68d0b2ed468305  app/definitions/db/view/BMC Modern Shell.def
-b314469487eb6d2b3ddf6b7ad0864fb35d58c500043e49bb1b1d445ac7913294  app/definitions/db/view/Helix Standup Administration.def
+d7c6e2fbc0d3bafb007959a1836fa931325f8af5ee334d18718a5f4b4ff7db33  app/definitions/db/view/Helix Standup Administration.def
+b21231bb04e0c26c3553387fa6f5bdfa58216452f6d7889628ae4f314eef2d3f  app/definitions/db/view/Helix Standup Create Template.def
 59763e432bc943973086947d7f683ea769799011e561a54d4b56264039138eb8  app/definitions/db/view/Helix Standup Dashboard.def
-a0f0a7555f3d1e50d6097571a0a7324d617faadb3eae582a17e49faa61c017a0  app/definitions/db/view/Helix Standup Edit Text.def
+b5d26444934cba9ee601ee374da1b47dd88e371c4875a5afec5f464226fd591d  app/definitions/db/view/Helix Standup Edit Template.def
+4f4b0c41836edd752165c0e08668f5d49ca0e91e9f947700418906cbacf54073  app/definitions/db/view/Helix Standup Edit Text.def
 d11023eb19d7d825eb49687b2b7b2090309b605b68bcf28be670e296a577d8f8  app/src/view-components/hlx-standup/design/hlx-standup-design.component.html
 8fd3ff90de40d306d9c61a9c71885321c73309e76d7dd42288b40813a08ae694  app/src/view-components/hlx-standup/design/hlx-standup-design.component.scss
-62aef6a70bbd2b7e1dc2fc043b1a282997130f129306a0150d3e961bd26337a0  app/src/view-components/hlx-standup/runtime/hlx-standup.component.html
-73fd6d41c8c867c5ca1f0cd1160800d787cbd07e39248e74d341c982197390f6  app/src/view-components/hlx-standup/runtime/hlx-standup.component.scss
+962261ea4e0f3c0db1fcec9c3bba15cafead7dbb5cfba2f59c2c189de67e38c6  app/src/view-components/hlx-standup/runtime/hlx-standup.component.html
+023116205f1c963e203a94da8f68fadf14f69ba578309363e07c0e86a1f37f02  app/src/view-components/hlx-standup/runtime/hlx-standup.component.scss
 cfbfcdd5e5c96f183ddff91f0def91f2991bb6cdb6c9a414c217812814bfc6c5  library/src/view-components/hlx-standup/design/hlx-standup-design.component.html
 8c5d7f35765e25a32cf9ae9332f67e8d6a5a69c81ed61918233c3af06a71a220  library/src/view-components/hlx-standup/design/hlx-standup-design.component.scss
 7f8025faabb1737ea36361ff22af6f81fb2942ae6f3f3aed15104e874ca987db  library/src/view-components/hlx-standup/runtime/hlx-standup.component.html

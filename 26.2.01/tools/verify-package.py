@@ -18,7 +18,7 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
   assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
-  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService')), 'Server pilot classes missing'
+  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService','TeamBootstrapService')), 'Server pilot classes missing'
   assert not any(n.endswith(('/WorkflowProbeService.class','/NativeMeetingEventWriter.class')) for n in j.namelist()), 'Retired Java classes in runtime JAR'
   # Validate the actual REST annotation/class references in compiled resources.
   # Do not silently package a legacy javax resource in a Jakarta runtime.
@@ -40,7 +40,7 @@ with ZipFile(p) as z:
   if mode=='native' and not upgrade:
    root=Path(__file__).resolve().parents[1]/'app/definitions'
    assert not any('HS Workflow Probe' in n or 'HS Probe - ' in n for n in names), 'Retired diagnostic definitions in package'
-   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==30, 'Missing native workflow definitions in source'
+   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==39, 'Missing native workflow definitions in source'
    assert sum(1 for _ in (root/'db/record').glob('*.data'))==7, 'Missing native seed data in source'
   elif mode=='native':
    staged=tempfile.TemporaryDirectory();target=Path(staged.name)/'definitions';shutil.copytree(root,target)
@@ -61,6 +61,9 @@ with ZipFile(p) as z:
     source=re.findall(pattern,f.read_text());actual=re.findall(pattern,z.read(matches[0]).decode())
     assert expected and sorted(expected)==sorted(source)==sorted(actual), 'Missing, duplicate or unexpected native rule container registration' 
     if not upgrade:
+     for rule in (root/'db/rule').glob('*.def'):
+      name=rls['parse'](rule.read_text())['name']+'\\'
+      assert f.read_text().count(name)==1 and z.read(matches[0]).decode().count(name)==1, 'Missing or duplicate native rule registration'
      for process in (root/'db/process').glob('*.def'):
       name=rls['parse'](process.read_text())['name']+'\\'
       assert f.read_text().count(name)==1 and z.read(matches[0]).decode().count(name)==1, 'Missing or duplicate native process registration'
@@ -70,12 +73,12 @@ with ZipFile(p) as z:
      assert fresh['seed_signature'](f.read_text())==fresh['seed_signature'](z.read(matches[0]).decode()), ('Native seed data changed',rel)
     else:
      assert fresh['options_signature'](f.read_text())==fresh['options_signature'](z.read(matches[0]).decode()), ('Native seed options changed',rel)
-   if mode=='native' and not upgrade and f.parent.name=='view' and f.stem in ('Helix Standup Administration','Helix Standup Edit Text'):
+   if mode=='native' and not upgrade and f.parent.name=='view' and f.stem in ('Helix Standup Administration','Helix Standup Edit Text','Helix Standup Edit Template','Helix Standup Create Template'):
     def native_view_signature(d):
      return (d.get('name'),d.get('guid'),d.get('type'),d.get('propertiesByName'),d.get('permissions'),d.get('layout'),d.get('inputParams'),[native_view_signature(c) for c in d.get('componentDefinitions',[])])
     assert native_view_signature(rls['parse'](f.read_text()))==native_view_signature(rls['parse'](z.read(matches[0]).decode())), ('Native text admin view changed',rel)
    if mode=='native' and not upgrade and f.parent.name=='container':
-    for name in ('Helix Standup Administration','Helix Standup Edit Text'):
+    for name in ('Helix Standup Administration','Helix Standup Edit Text','Helix Standup Edit Template','Helix Standup Create Template'):
      full='com.hlx.standup:'+name+'\\'
      assert f.read_text().count(full)==1 and z.read(matches[0]).decode().count(full)==1, 'Missing native text administration view registration'
    if f.suffix=='.def' and f.parent.name=='rule':

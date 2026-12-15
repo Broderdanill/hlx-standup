@@ -55,11 +55,13 @@ export function encodeNative(category: string, p: any): NativeWrite {
             add('Team Member', 'c1', p.members.map(member));
             break;
         case 'TEMPLATE':
+            cells={customQuestions:p.prompts.join('\n')};
             add('Template Question', 'c1', p.prompts.map(question));
             break;
         case 'PROFILE':
-            cells = rules(p);
-            add('Profile Question', 'c1', (p.customPrompts || []).map(question));
+            cells = {...rules(p), template:p.customPrompts!==null?null:p.template, customQuestions:p.customPrompts!==null?p.customPrompts.join('\n'):null};
+            // Legacy question rows remain readable; new configuration is a single native field.
+            add('Profile Question', 'c1', []);
             add('Profile Inactive Member', 'c2', (p.inactiveMemberIds || []).map(idCell));
             if (p.members !== undefined) add('Team Member', 'c3', p.members.map(member));
             break;
@@ -184,8 +186,18 @@ export function decodeNative(r: any, childRows: Map<string, any[]>): any {
             return p;
         }
         case 'TEAM': return { members: members('Team Member'), ...(get('description') ? { description: text(get('description')) } : {}), ...(get('avatar') ? { avatar: text(get('avatar')) } : {}) };
-        case 'TEMPLATE': return { prompts: map('Template Question', 'question') };
-        case 'PROFILE': return {...readRules(get, map('Profile Question', 'question'), map('Profile Inactive Member', 'memberId')), ...(explicitRoster ? {members:members('Team Member')} : {})};
+        case 'TEMPLATE': {
+            const raw=text(get('customQuestions'));if(!raw)return {prompts:map('Template Question','question')};
+            const prompts=raw.split('\n');if(prompts.length>15||prompts.some(q=>!q.trim()||q!==q.trim()||q.length>250||/[\u0000-\u001f\u007f]/.test(q)))throw Error('Invalid template questions');return {prompts};
+        }
+        case 'PROFILE': {
+            const oldQuestions=map('Profile Question','question'), raw=text(get('customQuestions'));
+            const questions=raw?raw.split('\n'):oldQuestions;
+            if(raw&&(!bool(get('custom'))||text(get('template'))||questions.length>15||questions.some(q=>!q.trim()||q!==q.trim()||q.length>250||/[\u0000-\u001f\u007f]/.test(q))))throw Error('Invalid custom question configuration');
+            const result=readRules(get,questions,map('Profile Inactive Member','memberId'));
+            if(result.customPrompts!==null)result.template='';
+            return {...result,...(explicitRoster?{members:members('Team Member')}:{})};
+        }
         case 'AVATAR': return { login: text(get('login')), avatar: text(get('avatar')) };
         case 'PREFERENCE': return { team: text(get('team')), profile: text(get('profile')) };
         case 'JOIN': return { login: text(get('login')), name: text(get('memberName')), status: text(get('status')), ...(get('profile') ? {profile:text(get('profile')),team:text(get('team'))} : {}) };

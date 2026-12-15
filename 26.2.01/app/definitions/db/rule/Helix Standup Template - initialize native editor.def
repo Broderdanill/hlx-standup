@@ -1,0 +1,88 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Template - initialize native editor
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Template - initialize native editor",
+   definition     :   "tags": null,
+   definition     :   "description": "Administrator-only native template editor; no private record access.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDA0011E731EB45476888A69C1D25C",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 430
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Template"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "(${ruleContext.536870913} = $\\NULL$) OR (${ruleContext.536870913} = \"\")"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Prepare Standup Template",
+   definition     :       "actionTypeName": "com.hlx.standup:Prepare Standup Template",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Template Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Description",
+   definition     :           "expression": "${actionResult.output.fieldDescription}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Key",
+   definition     :           "expression": "${actionResult.output.fieldKey}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Name",
+   definition     :           "expression": "${actionResult.output.fieldName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Category",
+   definition     :           "expression": "${actionResult.output.fieldCategory}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Scope Key",
+   definition     :           "expression": "${actionResult.output.fieldScope}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Version",
+   definition     :           "expression": "${actionResult.output.fieldVersion}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Enabled",
+   definition     :           "expression": "${actionResult.output.fieldEnabled}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Native Revision",
+   definition     :           "expression": "${actionResult.output.fieldRevision}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Question Count",
+   definition     :           "expression": "${actionResult.output.fieldCount}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

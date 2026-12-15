@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Three-account RLS acceptance test. Only synthetic RLS probe rows are created, updated and deleted.
 Read-only checks on optional existing native Profile IDs. RX login hotfix: independent cookie sessions; no server-side logout (sessions expire by policy). No authentication response body or credential headers printed. Selected error messages are redacted; review before sharing.
-0.10.60 test hotfix: exact wrapped 404 is accepted only for custom probe reads.
+0.10.67 test hotfix: exact wrapped 404 is accepted only for custom probe reads.
 A green result is specific to the tested record/server, NOT a certification of production RLS.
 """
 import argparse, getpass, json, os, sys, http.cookiejar, re, urllib.parse as u, urllib.request as req, urllib.error, uuid
@@ -152,7 +152,7 @@ try:
  for token,who,expected,expected_login in [(admin,'Admin',True,a.admin),(member,'Member',False,a.member),(outsider,'Outsider',False,a.outsider)]:
   code,b=call('/api/com.hlx.standup/server-access/context',token)
   check(code==200,who+' can access own server context')
-  ctx=json.loads(b);check(ctx.get('release')=='0.10.60' and ctx.get('nativeAdmin') is expected,who+' native admin status matches expected')
+  ctx=json.loads(b);check(ctx.get('release')=='0.10.67' and ctx.get('nativeAdmin') is expected,who+' native admin status matches expected')
   print('CONTEXT '+who+': '+json.dumps({k:ctx.get(k) for k in ('nativeAdmin','securityContextPresent','principalPresent','identityResolved','nativeLogin','identitySource')}),flush=True)
   check(ctx.get('identityResolved') is True and ctx.get('nativeLogin')==expected_login and ctx.get('identitySource')=='ExpressionService:$USER$',who+' native login matches authenticated account')
  # Positive control: prove administrator endpoint is deployed and accessible.

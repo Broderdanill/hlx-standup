@@ -35,7 +35,7 @@ public class PilotResource implements RestfulResource {
         String actor=requireAdmin(context);String id,type,digest;int expected;Map<String,Object> payload;
         try{
             MeetingMachine.scope(scope);if(request==null||!request.keySet().equals(Set.of("commandId","expectedVersion","type","payload")))throw new Rejected("Invalid envelope");
-            id=key(request.get("commandId"));expected=version(request.get("expectedVersion"));type=text(request.get("type"),30,true);
+            id=key(request.get("commandId"));expected=version(request.get("expectedVersion"));type=text(request.get("type"),30,true);if(Set.of("pause","resume").contains(type))throw new Rejected("Meeting pause is not supported");
             if(!(request.get("payload") instanceof Map<?,?> data))throw new Rejected("Invalid payload");payload=new HashMap<>();for(var e:data.entrySet()){if(!(e.getKey() instanceof String k))throw new Rejected("Invalid key");payload.put(k,e.getValue());}
             String canonical=canonical(List.of(scope,actor,request),0);if(canonical.length()>100000)throw new Rejected("Payload too large");digest=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8)));
         }catch(Rejected e){throw new WebApplicationException(400);}

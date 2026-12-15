@@ -14,7 +14,7 @@ for resource in ('PilotResource','AccessResource','RlsResource'):
         if len(m)!=1:raise SystemExit('Unknown SDK activator register method')
         s=s[:m[0].end()]+'\n        '+line+s[m[0].end():]
     if s.count(line)!=1:raise SystemExit('Duplicate resource registration: '+resource)
-for service in ('TeamAclService','DirectoryService','MeetingCommandService','DirectMeetingStartService'):
+for service in ('TeamAclService','DirectoryService','MeetingCommandService','DirectMeetingStartService','TeamBootstrapService'):
     line='registerService(new com.hlx.standup.server.'+service+'());'
     if line not in s:
         m=list(re.finditer(r'protected\s+void\s+register\s*\(\s*\)\s*\{',s))

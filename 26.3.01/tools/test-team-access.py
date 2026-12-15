@@ -17,7 +17,7 @@ def main():
   sessions={x:c.login(x) for x in (a.admin,a.member,a.outsider)}
   for login,t in sessions.items():
    ctx=c.get(ACCESS+'/context',t)
-   if ctx.get('release')!='0.10.60' or ctx.get('nativeAdmin') is not (login==a.admin) or ctx.get('nativeLogin')!=login or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected server identity or release')
+   if ctx.get('release')!='0.10.67' or ctx.get('nativeAdmin') is not (login==a.admin) or ctx.get('nativeLogin')!=login or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected server identity or release')
   admin=sessions[a.admin];candidates=[]
   offset=0
   while True:

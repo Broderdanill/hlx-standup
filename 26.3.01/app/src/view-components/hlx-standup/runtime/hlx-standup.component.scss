@@ -495,3 +495,21 @@
 /* 0.10.37: scoped admin template editing and optional semantic theme overrides. */
 .hs .hs-template-editor{margin:16px 0;display:grid;gap:12px;min-width:0}.hs .hs-template-editor label{display:grid;gap:6px}.hs .hs-template-editor input,.hs .hs-template-editor textarea{width:100%;min-width:0}.hs .hs-admin-template-list .section-head{gap:8px;flex-wrap:wrap}.hs .hs-admin-template-list .hs-prompt{overflow-wrap:anywhere;white-space:normal}.hs .hs-admin-section>.hs-actions{margin-bottom:16px}
 
+
+/* Administration table: keep long questions readable and mobile overflow local. */
+.hs .hs-template-table{overflow-x:auto;margin-top:16px}.hs .hs-template-table table{width:100%;min-width:460px}.hs .hs-template-table td{vertical-align:top;overflow-wrap:anywhere}.hs .hs-template-table td:nth-child(2){width:55%;line-height:1.55}.hs .hs-template-table th:last-child,.hs .hs-template-table td:last-child{text-align:right}
+
+/* 0.10.67: retain the content width and move the scroll track outside the card edge. */
+:host(.hs-viewport-owned) .hs-page-nav{margin-inline-end:0;}
+:host(.hs-viewport-owned) .hs-page-body{margin-inline-end:-16px;padding-inline-end:max(0px,calc(16px - var(--hs-scroll-gutter,8px)));scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--hs-muted) 50%,transparent) transparent;}
+:host(.hs-viewport-owned) .hs-page-body::-webkit-scrollbar{width:8px;}
+:host(.hs-viewport-owned) .hs-page-body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--hs-muted) 50%,transparent);border-radius:8px;}
+:host(.hs-viewport-owned) .hs-page-body::-webkit-scrollbar-track{background:transparent;}
+@media(max-width:680px){:host(.hs-viewport-owned) .hs-page-body{margin-inline-end:-12px;padding-inline-end:max(0px,calc(12px - var(--hs-scroll-gutter,8px)));}}
+/* Floating notices leave the page layout and scroll position unchanged. */
+.hs .hs-toast-stack{position:fixed;inset-block-start:calc(var(--hs-viewport-offset,0px) + 12px);inset-inline-end:16px;z-index:10001;display:flex;flex-direction:column;gap:8px;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 60px);overflow:auto;pointer-events:none;}
+.hs .hs-toast{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 12px 14px;border:1px solid var(--hs-border);border-inline-start:4px solid var(--hs-success-ink,#087448);border-radius:8px;background:var(--hs-panel);color:var(--hs-ink);box-shadow:0 6px 24px #0002;pointer-events:auto;font-size:14px;line-height:20px;}
+.hs .hs-toast-error{border-inline-start-color:var(--hs-danger-ink,#a62323);}.hs .hs-toast-warning{border-inline-start-color:var(--hs-warning-ink,#946200);}
+.hs .hs-toast-indicator{display:none;}.hs .hs-toast-text{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap;}.hs button.hs-toast-close{flex:0 0 28px;width:28px;height:28px;min-height:28px;padding:0;border:0;font-size:20px;line-height:1;}
+
+.hs button.hs-toast-retry{display:block;margin-top:6px;min-height:26px;padding:2px 6px;font-size:12px;}

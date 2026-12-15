@@ -148,7 +148,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.DateTimeFieldDefinition",
@@ -550,7 +550,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.SelectionFieldDefinition",
@@ -756,7 +756,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -840,7 +840,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
@@ -853,7 +853,7 @@ begin record definition
    definition     :       "overlayGroupId": "1",
    definition     :       "internal": false,
    definition     :       "id": 536870915,
-   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "fieldOption": "OPTIONAL",
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
@@ -921,7 +921,7 @@ begin record definition
    definition     :       "overlayGroupId": "1",
    definition     :       "internal": false,
    definition     :       "id": 536870916,
-   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "fieldOption": "OPTIONAL",
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
@@ -1137,6 +1137,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60021,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Edit"
+   definition     :           },
+   definition     :           "type": "CHANGE"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1158,6 +1166,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60021,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Edit"
+   definition     :           },
+   definition     :           "type": "CHANGE"
    definition     :         }
    definition     :       ],
    definition     :       "overlayDescriptor": null,
@@ -1390,7 +1406,7 @@ begin record definition
    definition     :       "associationGuid": null,
    definition     :       "pattern": null,
    definition     :       "indirectLocalizableDefinition": null,
-   definition     :       "anyUserAllowedToSubmit": false
+   definition     :       "anyUserAllowedToSubmit": true
    definition     :     },
    definition     :     {
    definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",

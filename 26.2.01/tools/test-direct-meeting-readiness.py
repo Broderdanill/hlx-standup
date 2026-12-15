@@ -49,9 +49,9 @@ def main():
         results=[]
         for login,negative in ((a.member,a.negative_profile),(a.second_member,a.second_negative_profile)):
             s=c.login(login);ctx=c.get(ACCESS+'/context',s)
-            if ctx.get('nativeAdmin') is not False or ctx.get('release')!='0.10.60':
-                raise RuntimeError('Expected non-administrator account on 0.10.60')
-            print('Context:',login,'release=0.10.60 administrator=False')
+            if ctx.get('nativeAdmin') is not False or ctx.get('release')!='0.10.67':
+                raise RuntimeError('Expected non-administrator account on 0.10.67')
+            print('Context:',login,'release=0.10.67 administrator=False')
             results.append(check(c,s,a.profile,True));results.append(check(c,s,negative,False))
         print('Read-only test:',sum(results),'/',len(results),'PASS. No application records changed.')
         return 0 if all(results) else 1

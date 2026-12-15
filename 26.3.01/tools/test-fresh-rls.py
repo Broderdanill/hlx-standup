@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only acceptance test for the *actual* ordinary records of a clean 0.10.60 install.
+"""Read-only acceptance test for the *actual* ordinary records of a clean 0.10.67 install.
 Run immediately after clean import for fixture assertions. Extra records are reported, not automatically authorized. No migration or writes.
 """
 import argparse, json, os, runpy, sys
@@ -38,7 +38,7 @@ def main():
  try:
   sessions={x:c.login(x) for x in [a.admin,*accounts]}
   for login,t in sessions.items():
-   x=c.get(ACCESS+'/context',t);check(x.get('release')=='0.10.60' and x.get('nativeAdmin') is (login==a.admin) and x.get('nativeLogin')==login and x.get('identityResolved') is True,'Verified 0.10.60 native identity for '+login)
+   x=c.get(ACCESS+'/context',t);check(x.get('release')=='0.10.67' and x.get('nativeAdmin') is (login==a.admin) and x.get('nativeLogin')==login and x.get('identityResolved') is True,'Verified 0.10.67 native identity for '+login)
   admin=sessions[a.admin];status=c.get(EP+'/status',admin);check(status.get('nativeWorkflowMetadata') is True and status.get('nativeDefinitions')=={k:True for k in A['KINDS']},'All 21 ordinary records have protected native Security Label metadata')
   inv=A['inventory'](c,admin);expected={(r['kind'],r['id'],r['key']) for r in rows};actual={(r['kind'],r['id'],r['key']) for r in inv}
   check(expected<=actual,'All known installation records present')

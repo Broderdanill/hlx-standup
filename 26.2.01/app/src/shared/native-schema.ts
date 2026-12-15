@@ -58,7 +58,8 @@ export const N={
   "sourceRevision": 536871055,
   "sourceCount": 536871056,
   "description": 536871057,
-  "replayCutoff": 536871058
+  "replayCutoff": 536871058,
+  "customQuestions": 536871092
 } as const;
 export type NativeKey=keyof typeof N;
 export const nativeFields:Record<string,NativeKey[]>={
@@ -70,10 +71,12 @@ export const nativeFields:Record<string,NativeKey[]>={
     "avatar"
   ],
   "Template": [
+    "customQuestions",
     "rev",
     "c1"
   ],
   "Profile": [
+    "customQuestions",
     "rev",
     "c3",
     "c1",

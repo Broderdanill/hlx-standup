@@ -9,18 +9,18 @@ class Upgrade(unittest.TestCase):
   with tempfile.TemporaryDirectory() as td:
    p=Path(td)/'fixture.zip'; jar=io.BytesIO()
    with ZipFile(jar,'w') as j:
-    j.writestr('META-INF/MANIFEST.MF','Bundle-SymbolicName: com.hlx.standup\nBundle-Version: 0.10.60\nRxBundle-IsApplication: true\nRxBundle-Dependencies: '+('com.hlx.standup.lib;0.10.60' if legacy else 'standardlib;26.2.01-SNAPSHOT')+'\n')
+    j.writestr('META-INF/MANIFEST.MF','Bundle-SymbolicName: com.hlx.standup\nBundle-Version: 0.10.67\nRxBundle-IsApplication: true\nRxBundle-Dependencies: '+('com.hlx.standup.lib;0.10.67' if legacy else 'standardlib;26.2.01-SNAPSHOT')+'\n')
     if server:
      ns={'26.2.01':b'javax/ws/rs/','26.3.01':b'jakarta/ws/rs/'}[(R/'config/sdk-target.txt').read_text().strip()]
      if wrong_rest: ns=b'jakarta/ws/rs/' if ns==b'javax/ws/rs/' else b'javax/ws/rs/'
-     for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService'):
+     for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService','TeamBootstrapService'):
       data=b'fixture'+ns+b'Path '+ns+b'core/SecurityContext' if c in ('PilotResource','AccessResource','RlsResource') else b'fixture'
       j.writestr('com/hlx/standup/server/'+c+'.class',data)
     if frontend:
      j.writestr('web/remoteEntry.js','// synthetic fixture')
      j.writestr('web/com-hlx-standup.json','{"viewComponents":["com-hlx-standup-app-meeting"]}')
    with ZipFile(p,'w') as z:
-    z.writestr('com.hlx.standup-0.10.60.jar',jar.getvalue())
+    z.writestr('com.hlx.standup-0.10.67.jar',jar.getvalue())
     base=R/'app/legacy-definitions'
     if native_archive and seeds:
      base=R/'app/definitions'
@@ -46,7 +46,7 @@ class Upgrade(unittest.TestCase):
        data=re.sub(r'   definition     :   "indexDefinitions": \[.*?   definition     :   \],', '   definition     :   "indexDefinitions": [],',f.read_text(),count=1,flags=re.S)
        z.writestr(str(f.relative_to(base)),data)
       else:z.write(f,str(f.relative_to(base)))
-   out=subprocess.run([sys.executable,str(R/'tools/verify-package.py'),str(p),'app','0.10.60'],env={**os.environ,'HS_UPGRADE':mode,'HS_RLS_MODE':'native' if native else 'strict' if strict else 'legacy'},capture_output=True)
+   out=subprocess.run([sys.executable,str(R/'tools/verify-package.py'),str(p),'app','0.10.67'],env={**os.environ,'HS_UPGRADE':mode,'HS_RLS_MODE':'native' if native else 'strict' if strict else 'legacy'},capture_output=True)
    self.assertEqual(out.returncode==0,success,out.stderr.decode())
  def test_fresh_native_package(self):self.check_archive(True,'0',True,native=True,native_archive=True)
  def test_fresh_native_rejects_legacy(self):self.check_archive(True,'0',False,native=True)

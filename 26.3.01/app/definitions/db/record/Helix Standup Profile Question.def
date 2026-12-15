@@ -1252,6 +1252,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60021,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Edit"
+   definition     :           },
+   definition     :           "type": "CHANGE"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1273,6 +1281,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60021,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Edit"
+   definition     :           },
+   definition     :           "type": "CHANGE"
    definition     :         }
    definition     :       ],
    definition     :       "overlayDescriptor": null,
@@ -1436,6 +1452,14 @@ begin record definition
    definition     :     {
    definition     :       "name": "Standup Readers",
    definition     :       "id": 60020,
+   definition     :       "parent": null,
+   definition     :       "child": null,
+   definition     :       "securityLabelMapping": null,
+   definition     :       "inherited": false
+   definition     :     },
+   definition     :     {
+   definition     :       "name": "Standup Edit",
+   definition     :       "id": 60021,
    definition     :       "parent": null,
    definition     :       "child": null,
    definition     :       "securityLabelMapping": null,

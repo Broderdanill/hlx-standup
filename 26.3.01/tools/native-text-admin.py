@@ -25,7 +25,7 @@ def catalogue(root):
     m=re.search(r'export const UI_TEXTS:.*?=\s*(\[.*?\]);',s,re.S)
     rows=json.loads(re.sub(r',\s*\]$',']',m.group(1)))
     assert 0<len(rows)<=1000 and len({r['key'] for r in rows})==len(rows)
-    assert all(r['key'].split(':',1)[0] in ('sv','en') and r['key'].split(':',1)[1]==r['label'] and len(r['key'])<=500 for r in rows)
+    assert all(r['key'].split(':',1)[0] in ('sv','en') and r['key'].split(':',1)[1]==r['label'] and len(r['key'])<=500 and len(r['label'])<=254 for r in rows)
     return rows
 
 def uid(label):
@@ -85,14 +85,15 @@ def create_views(db,G):
     record=parse((db/'record'/(TEXT+'.def')).read_text())['guid']
     gridid=uid('UI text grid');editorid=uid('UI text editor')
     edref='${view.components.'+editorid
-    original=field('UI text original','rx-character-field','Originaltext / språk',536871042,'1')
+    original=field('UI text original','rx-character-field','Textnyckel / språk',536871042,'1')
+    default=field('UI text default','rx-textarea-field','Standardtext',8,'1')
     value=field('UI text override','rx-textarea-field','Egen text (tomt = standard)',536871043)
     save=button('UI text save','Spara',[action('UI text save action','rxSaveAction',0,
         targetApi=edref+'.api}',viewApi='${view.api}',closeAfterSave='true')],
         'NOT ('+edref+'.canSave} AND '+edref+'.isValid})')
     cancel=button('UI text cancel','Avbryt',[action('UI text cancel action','rxCloseViewAction',0,
         viewApi='${view.api}',actAsCancel='true')],style='secondary')
-    fields=[original,value,save,cancel]
+    fields=[original,default,value,save,cancel]
     editor=component('UI text editor','rx-record-editor',{'mode':'EDIT','recordInstanceId':'${view.inputParams.Text Row ID}',
         'availableOnDevices':'["desktop","tablet","mobile"]','recordDefinitionName':record,'allowEdit':'1'},fields,fields)
     edit=write_view(db,G,raw,base,EDITOR,[editor],['Text Row ID'])
@@ -103,7 +104,7 @@ def create_views(db,G):
         action('UI text refresh after editor','rxRefreshAction',1,component='${view.components.'+gridid+'.api}')],selected+' = NULL')
     refresh_btn=button('UI text refresh button','Uppdatera',[action('UI text refresh action','rxRefreshAction',0,
         component='${view.components.'+gridid+'.api}')],style='secondary')
-    columns=[column('UI text col key','Originaltext / språk',536871042,0),column('UI text col value','Egen text',536871043,1),column('UI text col id','ID',379,2,False)]
+    columns=[column('UI text col key','Textnyckel / språk',536871042,0),column('UI text col default','Standardtext',8,1),column('UI text col value','Egen text',536871043,2),column('UI text col id','ID',379,3,False)]
     buttons=[open_btn,refresh_btn]
     grid=component('UI text grid','rx-record-grid',{'associatedRecordNodeSide':None,'requiredFilters':'0','striped':'false',
         'availableOnDevices':'["desktop","tablet","mobile"]','showDataForAllLocales':'false','defaultFilterPreset':None,
@@ -161,7 +162,7 @@ def materialize(db,manifest,G):
     fields=G['mapped'](mapping);data=ET.Element('entryList')
     for i,r in enumerate(rows):
         rid=G['guid'](NS+TEXT+':'+r['key']);readers=G['ACCOUNTS'].copy();row=ET.SubElement(data,'entryItem')
-        values={1:str(i+1).zfill(15),379:rid,2:'Demo',3:'2026-11-27T09:00:00+00:00',5:'Demo',6:'2026-11-27T09:00:00+00:00',7:'New',8:'UI text override',16:'Not Listening',536870913:rid,536870914:'UI text',536870915:CATEGORY,536870916:SCOPE,536870918:'1',536870919:'Y',536871000:REVISION,536871040:str(i),536871042:r['key'],536871043:None,ACL:','.join(readers)}
+        values={1:str(i+1).zfill(15),379:rid,2:'Demo',3:'2026-11-27T09:00:00+00:00',5:'Demo',6:'2026-11-27T09:00:00+00:00',7:'New',8:r['label'],16:'Not Listening',536870913:rid,536870914:'UI text',536870915:CATEGORY,536870916:SCOPE,536870918:'1',536870919:'Y',536871000:REVISION,536871040:str(i),536871042:r['key'],536871043:None,ACL:','.join(readers)}
         assert set(fields.values())==set(values),(set(fields.values())^set(values))
         for tag,f in fields.items():
             el=ET.SubElement(row,tag);v=values[f]

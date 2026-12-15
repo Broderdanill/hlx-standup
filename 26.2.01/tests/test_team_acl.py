@@ -18,7 +18,7 @@ STUBS={
 import java.util.*; public class RecordInstance {private final String name,id;private final Map<Integer,String> f=new HashMap<>();public RecordInstance(String name,String id){this.name=name;this.id=id;}public RecordInstance(RecordInstance r){this(r.name,r.id);f.putAll(r.f);}public Map<Integer,String> getFieldInstances(){return f;}public String getId(){return id;}public String getRecordDefinitionName(){return name;}public String getFieldValue(int i){return i==379?id:f.get(i);} public void setFieldValue(int i,String v){f.put(i,v);}public RecordInstance copy(){var r=new RecordInstance(name,id);r.f.putAll(f);return r;}}''',
  RX+'application/common/ServiceLocator.java':'''package com.bmc.arsys.rx.application.common;
 import java.util.*;import com.bmc.arsys.rx.services.record.domain.RecordInstance;
-public class ServiceLocator {public static final Map<String,RecordInstance> ROWS=new LinkedHashMap<>();public static int writes=0;public static UserService getUserService(){return new UserService();}public static RecordService getRecordService(){return new RecordService();} public record User(String login){public String getLoginName(){return login;} public String getFullName(){return login;}} public static class UserService {public User getUser(String login){return new User(login);}} public static class RecordService {public List<String> getRecordDefinitionNames(){return List.of("com.hlx.standup:Helix Standup Direct Meeting");}public RecordInstance buildRecordInstance(String name){return new RecordInstance(name,UUID.randomUUID().toString());}public void createRecordInstance(RecordInstance r){r.setFieldValue(1,String.format("%015d",writes+1));r.setFieldValue(3,Long.toString(System.currentTimeMillis()/1000));updateRecordInstance(r);}public void updateRecordInstance(RecordInstance r){writes++;ROWS.put(r.getId(),r.copy());} public RecordInstance getRecordInstance(String name,String id){var r=ROWS.get(id);return r!=null&&r.getRecordDefinitionName().equals(name)?r.copy():null;}}}''',
+public class ServiceLocator {public static final Map<String,RecordInstance> ROWS=new LinkedHashMap<>();public static int writes=0;public static boolean currentUserAdmin=true;public static UserService getUserService(){return new UserService();}public static RecordService getRecordService(){return new RecordService();} public record User(String login){public String getLoginName(){return login;} public String getFullName(){return login;}} public static class UserService {public boolean isCurrentUserAdmin(){return currentUserAdmin;}public User getUser(String login){return new User(login);}} public static class RecordService {public List<String> getRecordDefinitionNames(){return List.of("com.hlx.standup:Helix Standup Direct Meeting");}public RecordInstance buildRecordInstance(String name){return new RecordInstance(name,UUID.randomUUID().toString());}public void createRecordInstance(RecordInstance r){r.setFieldValue(1,String.format("%015d",writes+1));r.setFieldValue(3,Long.toString(System.currentTimeMillis()/1000));updateRecordInstance(r);}public void updateRecordInstance(RecordInstance r){writes++;ROWS.put(r.getId(),r.copy());} public RecordInstance getRecordInstance(String name,String id){var r=ROWS.get(id);return r!=null&&r.getRecordDefinitionName().equals(name)?r.copy():null;}}}''',
  J+'AccessResource.java':'''package com.hlx.standup.server; class AccessResource {static boolean admin=true;static String actor="bob";static String nativeLogin(Object ctx){return actor;}static void admin(){if(!admin)throw new SecurityException();}}''',
  J+'RlsResource.java':'''package com.hlx.standup.server; class RlsResource {static final String NS="com.hlx.standup:Helix Standup ";static boolean strict(String s,boolean b){return b&&s.startsWith(NS);}}''',
  J+'PilotStore.java':r'''package com.hlx.standup.server;
@@ -258,6 +258,16 @@ public class TeamAclTest {
   var nextId=fixtureControl(nativeCommands,new NativeMeetingCommands.Request("NEXT","P4",B,"LIVE","next",startId,grant),Map.of());
   var readyState=new PilotStore().queryName(MeetingProjectionFixture.RECORD,eq(KEY,stateKey),2,0,ID,true);
   ok(readyState.size()==1&&field(readyState.get(0),MeetingProjectionFixture.STATUS).equals("Ready"),"next updates the same native state record");
+  var beforeLiveProfile=ServiceLocator.ROWS.get("P4").copy();var liveTemplateProfile=beforeLiveProfile.copy();put(liveTemplateProfile,536871005,0);ServiceLocator.ROWS.put("P4",liveTemplateProfile);
+  var liveTemplateChange=new RecordInstance(RlsResource.NS+"Profile","P4");put(liveTemplateChange,536871004,"STANDARD");
+  ServiceLocator.currentUserAdmin=false;AccessResource.actor=B;int liveBefore=ServiceLocator.writes;boolean deniedLive=false;
+  try{new MeetingCommandService().validateTemplateSelection(liveTemplateChange);}catch(MeetingMachine.Conflict expected){deniedLive=true;}
+  ok(deniedLive&&ServiceLocator.writes==liveBefore,"template change rejected during open meeting");
+  var liveRetire=new RecordInstance(RlsResource.NS+"Profile","P4");put(liveRetire,ENABLED,"N");boolean blockedRetire=false;try{new MeetingCommandService().validateRetirement(liveRetire);}catch(RuntimeException expected){blockedRetire=true;}ok(blockedRetire&&ServiceLocator.writes==liveBefore,"cannot retire a live meeting");
+  ServiceLocator.ROWS.put("P4",beforeLiveProfile);ServiceLocator.currentUserAdmin=true;
+  var liveQuestionChange=new RecordInstance(RlsResource.NS+"Profile Question","P4Q");put(liveQuestionChange,QUESTION,"Updated text");
+  ServiceLocator.currentUserAdmin=false;AccessResource.actor=B;boolean liveQuestionDenied=false;try{new MeetingCommandService().validateProfileQuestionText(liveQuestionChange);}catch(RuntimeException expected){liveQuestionDenied=true;}
+  ok(liveQuestionDenied&&ServiceLocator.writes==liveBefore,"question text change rejected during open meeting");ServiceLocator.currentUserAdmin=true;
   var endId=fixtureControl(nativeCommands,new NativeMeetingCommands.Request("END","P4",B,"LIVE","end",nextId,grant),Map.of());
   ok(new NativeMeetingEventReader(new PilotStore()).history("T","P4").startPredecessor().equals(endId),
      "native replay reloads the committed end as the next start predecessor");
@@ -266,6 +276,58 @@ public class TeamAclTest {
   ok(endedState.get(0).getId().equals(stateRows.get(0).getId())&&!stateKey.equals("LIVE"),"state has stable physical identity and a separate key namespace");
   var finalParticipants=new PilotStore().queryName(RlsResource.NS+"Meeting Participant Result",eq(SCOPE,stateKey),10,0,ID,true);
   ok(finalParticipants.size()==1&&finalParticipants.get(0).getId().equals(projectedParticipants.get(0).getId())&&field(finalParticipants.get(0),REV).equals(field(endedState.get(0),REV))&&!field(finalParticipants.get(0),536871050).equals("active"),"participant projection updates stable record at end");
+  // Retirement guard checks Current User, including active meetings and outsider denial.
+  var retirement=new MeetingCommandService();var retire=new RecordInstance(RlsResource.NS+"Profile","P4");put(retire,ENABLED,"N");
+  ServiceLocator.currentUserAdmin=false;AccessResource.actor=B;int retirementWrites=ServiceLocator.writes;
+  ok(retirement.validateRetirement(retire).equals("OK")&&ServiceLocator.writes==retirementWrites,"linked member validates idle meeting retirement without writes");
+  AccessResource.actor=C;boolean outsiderRetire=false;try{retirement.validateRetirement(retire);}catch(RuntimeException expected){outsiderRetire=true;}ok(outsiderRetire&&ServiceLocator.writes==retirementWrites,"outsider cannot retire meeting");
+  ServiceLocator.currentUserAdmin=true;AccessResource.actor=A;ok(retirement.validateRetirement(retire).equals("OK"),"administrator validates idle meeting retirement");
+  var ownTemplate=new RecordInstance(RlsResource.NS+"Template","NEW-TEMPLATE");put(ownTemplate,8,"New template",NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,"One?\\nTwo?");
+  AccessResource.admin=true;var preparedTemplate=retirement.prepareTemplate(ownTemplate);ok(preparedTemplate.getFieldKey().startsWith("HSTPL-")&&preparedTemplate.getFieldCount()==0&&preparedTemplate.getFieldName().equals("New template"),"native template editor generates a protected new header");
+  AccessResource.admin=false;boolean blockedTemplate=false;try{retirement.prepareTemplate(ownTemplate);}catch(RuntimeException expected){blockedTemplate=true;}ok(blockedTemplate,"ordinary user cannot initialize a global template");AccessResource.admin=true;
+  // Existing custom question text: only current revision, valid membership and idle meeting.
+  ServiceLocator.currentUserAdmin=false;AccessResource.actor=B;int beforeQuestion=ServiceLocator.writes;
+  var qEdit=new RecordInstance(RlsResource.NS+"Profile Question","P4Q");put(qEdit,QUESTION,"Rephrased question?");
+  var questionService=new MeetingCommandService();
+  ok(questionService.validateProfileQuestionText(qEdit).equals("OK")&&ServiceLocator.writes==beforeQuestion,"current custom question text validated without writes");
+  for(String invalid:List.of("", " ", "two\\nlines", "x".repeat(251))){put(qEdit,QUESTION,invalid);boolean denied=false;try{questionService.validateProfileQuestionText(qEdit);}catch(RuntimeException expected){denied=true;}ok(denied&&ServiceLocator.writes==beforeQuestion,"invalid custom question rejected");}
+  put(qEdit,QUESTION,"Rephrased question?");AccessResource.actor=C;boolean outsiderQuestion=false;try{questionService.validateProfileQuestionText(qEdit);}catch(RuntimeException expected){outsiderQuestion=true;}
+  ok(outsiderQuestion&&ServiceLocator.writes==beforeQuestion,"outsider cannot edit question");AccessResource.actor=B;
+  var qPrior=ServiceLocator.ROWS.get("P4Q").copy();var staleQuestion=qPrior.copy();put(staleQuestion,REV,"STALE");ServiceLocator.ROWS.put("P4Q",staleQuestion);boolean staleDenied=false;try{questionService.validateProfileQuestionText(qEdit);}catch(RuntimeException expected){staleDenied=true;}
+  ok(staleDenied&&ServiceLocator.writes==beforeQuestion,"stale question revision cannot be edited");ServiceLocator.ROWS.put("P4Q",qPrior);
+  ServiceLocator.currentUserAdmin=true;
+  // Scalar template selection uses current membership, does not alter ACL/revision or write data.
+  var templateChange=new RecordInstance(RlsResource.NS+"Profile","P4");put(templateChange,536871004,"STANDARD");
+  var selectTemplate=new MeetingCommandService();
+  ServiceLocator.currentUserAdmin=false;AccessResource.actor=B;
+  int beforeTemplate=ServiceLocator.writes;
+  boolean deniedCustom=false;try{selectTemplate.validateTemplateSelection(templateChange);}catch(RuntimeException expected){deniedCustom=true;}
+  ok(deniedCustom&&ServiceLocator.writes==beforeTemplate,"custom-question profile cannot change template as ordinary member");
+  var oldP4=ServiceLocator.ROWS.get("P4").copy();var templateP4=oldP4.copy();put(templateP4,536871005,0);ServiceLocator.ROWS.put("P4",templateP4);
+  row("Template","STANDARD","TEMPLATE","GLOBAL","STDREV",A+","+B,C1,1);
+  row("Template Question","STDQ","NATIVE","STANDARD","STDREV",A+","+B,POS,0,QUESTION,"Native template question");
+  ok(selectTemplate.validateTemplateSelection(templateChange).equals("OK")&&ServiceLocator.writes==beforeTemplate,"member can select an existing template without writes in validator");
+  for(String invalid:List.of("MISSING","")){put(templateChange,536871004,invalid);boolean denied=false;try{selectTemplate.validateTemplateSelection(templateChange);}catch(RuntimeException expected){denied=true;}ok(denied&&ServiceLocator.writes==beforeTemplate,"unknown or empty template rejected");}
+  put(templateChange,536871004,"STANDARD");var oldQuestion=ServiceLocator.ROWS.remove("STDQ");boolean missingQuestion=false;try{selectTemplate.validateTemplateSelection(templateChange);}catch(RuntimeException expected){missingQuestion=true;}
+  ok(missingQuestion&&ServiceLocator.writes==beforeTemplate,"incomplete template rejected");ServiceLocator.ROWS.put("STDQ",oldQuestion);AccessResource.actor=C;
+  boolean deniedTemplate=false;try{selectTemplate.validateTemplateSelection(templateChange);}catch(RuntimeException expected){deniedTemplate=true;}
+  ok(deniedTemplate&&ServiceLocator.writes==beforeTemplate,"outsider cannot select template");
+  AccessResource.actor=B;
+  var customMode=new RecordInstance(RlsResource.NS+"Profile","P4");
+  put(customMode,536871004,"",536871005,1,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,"First?\\nSecond?\\nThird?");
+  ok(selectTemplate.validateTemplateSelection(customMode).equals("OK")&&ServiceLocator.writes==beforeTemplate,"member can activate a complete custom list without revision or ACL writes");
+  var persistedCustom=templateP4.copy();put(persistedCustom,536871004,"",536871005,1,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,"First?\\nSecond?\\nThird?");ServiceLocator.ROWS.put("P4",persistedCustom);
+  var preview=new NativeMeetingStartSnapshot(new PilotStore()).preview(new NativeMeetingCommands.Request("CUSTOM-PREVIEW","P4",B,"CUSTOM-MEETING","start","",grant));
+  ok(preview.questions().equals(List.of("First?","Second?","Third?"))&&preview.settings().template().isEmpty()&&preview.settings().custom(),"native start uses the custom list and no template");
+  var customEdit=new RecordInstance(RlsResource.NS+"Profile","P4");put(customEdit,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,"New first?\\nNew second?");
+  ok(selectTemplate.validateTemplateSelection(customEdit).equals("OK"),"sparse custom edit supports adding/removing/reordering questions");
+  for(String invalid:List.of(""," ","First?\\n","First?\\n\\nThird?","x".repeat(251),"a\\n".repeat(15)+"b")){put(customEdit,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,invalid);boolean denied=false;try{selectTemplate.validateTemplateSelection(customEdit);}catch(RuntimeException expected){denied=true;}ok(denied,"invalid question list rejected");}
+  put(customEdit,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,"Other?");AccessResource.actor=C;boolean customOutsider=false;try{selectTemplate.validateTemplateSelection(customEdit);}catch(RuntimeException expected){customOutsider=true;}ok(customOutsider,"outsider cannot change custom configuration");AccessResource.actor=B;
+  var returnToTemplate=new RecordInstance(RlsResource.NS+"Profile","P4");put(returnToTemplate,536871004,"STANDARD",536871005,0,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS,"");
+  ok(selectTemplate.validateTemplateSelection(returnToTemplate).equals("OK")&&ServiceLocator.writes==beforeTemplate,"member can return to template and clear custom list");
+  ServiceLocator.currentUserAdmin=true;AccessResource.actor=A;ok(selectTemplate.validateTemplateSelection(returnToTemplate).equals("OK"),"administrator uses same validated question configuration");AccessResource.actor=B;
+  ServiceLocator.ROWS.put("P4",oldP4);ServiceLocator.ROWS.remove("STANDARD");ServiceLocator.ROWS.remove("STDQ");
+  ServiceLocator.currentUserAdmin=true;AccessResource.actor=B;
   // Scheduler receives a persisted command ID, never a caller-controlled action payload.
   var service=new MeetingCommandService();
   var command=new RecordInstance(MeetingCommandService.RECORD,"CMD-RECORD");

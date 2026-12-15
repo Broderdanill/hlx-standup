@@ -1,7 +1,7 @@
 begin container
    name           : com.hlx.standup
    type           : 2
-   num-references : 374
+   num-references : 407
    timestamp      : 1794830000
    owner          : com.hlx
    last-changed   : ARSERVER
@@ -1533,6 +1533,36 @@ reference {
    value          : 2\2\
 }
 reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\67\com.hlx.standup:Helix Standup Profile - validate template selection\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\69\com.hlx.standup:Helix Standup Profile Question - validate text change\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
    type           : 32847
    datatype       : 1
    value          : 0\
@@ -1608,6 +1638,66 @@ reference {
    value          : 2\2\
 }
 reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\55\com.hlx.standup:Helix Standup Team - validate bootstrap\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\62\com.hlx.standup:Helix Standup Team Member - validate bootstrap\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\58\com.hlx.standup:Helix Standup Profile - validate bootstrap\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\60\com.hlx.standup:Helix Standup Directory - validate bootstrap\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
    type           : 32847
    datatype       : 1
    value          : 0\
@@ -1661,6 +1751,81 @@ reference {
    type           : 16
    datatype       : 1
    value          : 4\39\com.hlx.standup:Helix Standup Edit Text\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32849
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 16
+   datatype       : 1
+   value          : 4\43\com.hlx.standup:Helix Standup Edit Template\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32849
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 16
+   datatype       : 1
+   value          : 4\45\com.hlx.standup:Helix Standup Create Template\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\65\com.hlx.standup:Helix Standup Template - initialize native editor\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\63\com.hlx.standup:Helix Standup Template - validate native editor\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\64\com.hlx.standup:Helix Standup Team Profile - validate retirement\
 }
 reference {
    type           : 32839

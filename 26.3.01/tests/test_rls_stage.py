@@ -41,5 +41,5 @@ class Rls(unittest.TestCase):
  def test_distinct_paths(self):
   env={**os.environ,'HS_RLS_MODE':'strict','HS_UPGRADE':'1'}
   p=subprocess.run(['bash','-c','source "$1" && echo "$RELEASE_DIR" && project_path app','bash',str(R/'tools/common.sh')],env=env,capture_output=True,text=True,check=True)
-  self.assertIn('upgrade-strict-rls',p.stdout);self.assertIn('0.10.60-strict-rls/smart-app',p.stdout)
+  self.assertIn('upgrade-strict-rls',p.stdout);self.assertIn('0.10.67-strict-rls/smart-app',p.stdout)
 if __name__=='__main__':unittest.main(verbosity=2)

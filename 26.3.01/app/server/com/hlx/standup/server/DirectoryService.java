@@ -51,7 +51,17 @@ public class DirectoryService implements Service {
     @AccessControlledMethod(authorization=AuthorizationLevel.Administrator)
     @RxInstanceTransactional(readOnly=false,rollbackFor=Exception.class)
     public String publish(@ActionParameter(name="Parent Record") RecordInstance entry){
-        AccessResource.admin();String kind=kind(entry);header(entry,kind);var store=new PilotStore();String k=field(entry,KEY);
+        AccessResource.admin();String kind=kind(entry);var store=new PilotStore();
+        if(entry.getId()!=null&&!entry.getId().isBlank()){
+            var stored=one(store,NS+kind,eq(ID,entry.getId()));
+            if(stored!=null){var change=entry;entry=new RecordInstance(change);
+                for(int f:List.of(KEY,CAT,SCOPE,TEAM,NAME,ENABLED)){
+                    if(!change.getFieldInstances().containsKey(f))entry.setFieldValue(f,stored.getFieldValue(f));
+                    else if(f==KEY||f==CAT||f==SCOPE)need(field(change,f).equals(field(stored,f)),"source identity changed");
+                }
+            }
+        }
+        header(entry,kind);String k=field(entry,KEY);
         if(kind.equals("Team")){
             // Team creation/rename/disable/reenable. Directory children have only
             // public names and keys. No private contents are ever projected.

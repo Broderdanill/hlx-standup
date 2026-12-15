@@ -25,7 +25,7 @@ public class RlsResource implements RestfulResource {
     static boolean strict(String record,boolean workflow){
         var d=ServiceLocator.getRecordService().getRecordDefinition(record);
         if(d==null||d.getSecurityLabels()==null)return false;
-        Set<Integer> editFields=record.equals(NS+"Team")?Set.of(536870914,536871057,536871015):record.equals(NS+"Profile")?Set.of(536870914,536871009,536871010):Set.of();
+        Set<Integer> editFields=record.equals(NS+"Team")?Set.of(536870919,536870914,536871057,536871015):record.equals(NS+"Profile")?Set.of(536870919,536870914,536871004,536871005,536871009,536871010,536871092):record.equals(NS+"Profile Question")?Set.of(536871041):Set.of();
         Set<String> labels=new HashSet<>();for(var l:d.getSecurityLabels())labels.add(l.getName());
         boolean edit=workflow&&!editFields.isEmpty()&&labels.equals(Set.of(LABEL,"Standup Edit"));
         if(workflow&&!editFields.isEmpty()&&!edit)return false;
@@ -33,8 +33,8 @@ public class RlsResource implements RestfulResource {
         if(d.getSecurityLabels().size()!=labels.size())return false;
         boolean id=false,input=false;
         // Fresh native UI text values are global, non-private presentation data.
-        // The metadata checker permits only this explicit Public VIEW allowlist.
-        Set<Integer> publicTextFields=workflow&&record.equals(NS+"Text Value")?Set.of(1,379,536870915,536870916,536870919,536871042,536871043):Set.of();
+        // Global templates and their questions also have explicit read-only presentation allowlists.
+        Set<Integer> publicTextFields=workflow&&record.equals(NS+"Text Value")?Set.of(1,379,536870915,536870916,536870919,536871042,536871043):workflow&&record.equals(NS+"Template")?Set.of(1,379,536870913,536870914,536870915,536870916,536870918,536870919,536871000,536871001,536871092):workflow&&record.equals(NS+"Template Question")?Set.of(1,379,536870913,536870914,536870915,536870916,536870918,536870919,536871000,536871004,536871040,536871041):Set.of();
         Set<Integer> publicSeen=new HashSet<>();
         for(var f:d.getFieldDefinitions()){
             if(f.getPermissions()==null)return false;

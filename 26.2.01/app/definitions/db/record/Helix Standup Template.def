@@ -42,6 +42,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -61,6 +69,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -650,6 +666,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -669,6 +693,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -701,7 +733,7 @@ begin record definition
    definition     :       "overlayGroupId": "1",
    definition     :       "internal": false,
    definition     :       "id": 536870913,
-   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "fieldOption": "OPTIONAL",
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
@@ -716,6 +748,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -737,6 +777,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -769,7 +817,7 @@ begin record definition
    definition     :       "overlayGroupId": "1",
    definition     :       "internal": false,
    definition     :       "id": 536870914,
-   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "fieldOption": "OPTIONAL",
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
@@ -784,6 +832,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -805,6 +861,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -837,7 +901,7 @@ begin record definition
    definition     :       "overlayGroupId": "1",
    definition     :       "internal": false,
    definition     :       "id": 536870915,
-   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "fieldOption": "OPTIONAL",
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
@@ -852,6 +916,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -873,6 +945,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -905,7 +985,7 @@ begin record definition
    definition     :       "overlayGroupId": "1",
    definition     :       "internal": false,
    definition     :       "id": 536870916,
-   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "fieldOption": "OPTIONAL",
    definition     :       "permissions": [
    definition     :         {
    definition     :           "ownerId": {
@@ -920,6 +1000,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -941,6 +1029,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1058,6 +1154,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.IntegerFieldStorageType",
@@ -1077,6 +1181,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1121,6 +1233,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1140,6 +1260,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1189,6 +1317,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1208,6 +1344,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1257,6 +1401,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.IntegerFieldStorageType",
@@ -1278,6 +1430,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "overlayDescriptor": null,
@@ -1290,6 +1450,90 @@ begin record definition
    definition     :       "maxValue": 2147483647,
    definition     :       "defaultValue": null,
    definition     :       "searchDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1793354212000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Template Questions",
+   definition     :       "tags": null,
+   definition     :       "description": "Meeting-specific ordered questions, one per line; independent of the membership revision.",
+   definition     :       "overlayGroupId": "1",
+   definition     :       "internal": false,
+   definition     :       "id": 536871092,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": [
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 1,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Administrator"
+   definition     :           },
+   definition     :           "type": "CHANGE"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 60020,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         }
+   definition     :       ],
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": false,
+   definition     :       "allowOtherPropertiesOverlay": false,
+   definition     :       "auditOption": "NONE",
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 4000,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
    definition     :       "anyUserAllowedToSubmit": false
    definition     :     },
    definition     :     {

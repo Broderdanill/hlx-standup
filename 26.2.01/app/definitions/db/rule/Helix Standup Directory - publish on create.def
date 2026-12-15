@@ -26,7 +26,7 @@ begin rule definition
    definition     :   ],
    definition     :   "qualification": {
    definition     :     "name": null,
-   definition     :     "expression": "(${ruleContext.536870913} != $\\NULL$)"
+   definition     :     "expression": "(${ruleContext.536870913} != $\\NULL$) AND ((${ruleContext.8} = $\\NULL$) OR (${ruleContext.8} != \"Native team bootstrap\"))"
    definition     :   },
    definition     :   "actions": [
    definition     :     {

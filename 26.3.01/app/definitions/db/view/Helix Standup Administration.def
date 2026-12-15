@@ -186,42 +186,35 @@ begin view definition
    definition     :               "type": "VISIBLE"
    definition     :             }
    definition     :           ],
-   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"3e027555-6a35-551b-bbee-6103e01e5f39\"]}]}]}",
+   definition     :           "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"d6feb560-ebd5-5226-9d84-fb0bc91c2e24\",\"7a5b97b0-28b1-507a-a613-f5a2f6779a00\",\"9672a608-7cf5-54f7-9d13-b1a76ef6e712\",\"1c8bc463-f9e1-53a7-8886-04a60799462d\"]}]}]}",
    definition     :           "componentDefinitions": [
    definition     :             {
    definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
-   definition     :               "lastUpdateTime": 1793358664036,
+   definition     :               "lastUpdateTime": 1794830000000,
    definition     :               "lastChangedBy": "ARSERVER",
    definition     :               "owner": "com.hlx",
-   definition     :               "name": "3e027555-6a35-551b-bbee-6103e01e5f39",
+   definition     :               "name": "Template edit selected",
    definition     :               "tags": null,
-   definition     :               "description": "Helix Standup meeting component.",
+   definition     :               "description": null,
    definition     :               "overlayGroupId": "1",
    definition     :               "internal": false,
-   definition     :               "guid": "3e027555-6a35-551b-bbee-6103e01e5f39",
-   definition     :               "type": "com-hlx-standup-app-meeting",
+   definition     :               "guid": "d6feb560-ebd5-5226-9d84-fb0bc91c2e24",
+   definition     :               "type": "rx-action-button",
    definition     :               "propertiesByName": {
-   definition     :                 "name": "Helix Standup",
-   definition     :                 "teamRecord": "com.hlx.standup:Helix Standup Team",
-   definition     :                 "templateRecord": "com.hlx.standup:Helix Standup Template",
-   definition     :                 "profileRecord": "com.hlx.standup:Helix Standup Profile",
-   definition     :                 "eventRecord": "com.hlx.standup:Helix Standup Event",
-   definition     :                 "userRecord": "ARS:User",
-   definition     :                 "userLoginField": "101",
-   definition     :                 "userNameField": "8",
-   definition     :                 "preferredLanguage": "sv",
-   definition     :                 "fullPage": "false",
-   definition     :                 "reportingMode": "events",
-   definition     :                 "replayCheckpoints": "false",
-   definition     :                 "autoMeetingResults": "true",
-   definition     :                 "meetingArchiveRecord": "",
-   definition     :                 "participantArchiveRecord": "",
-   definition     :                 "helpArchiveRecord": "",
-   definition     :                 "hidden": "0",
    definition     :                 "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
-   definition     :                 "styles": "",
-   definition     :                 "mode": "admin-templates",
-   definition     :                 "textRecord": "com.hlx.standup:Helix Standup Text"
+   definition     :                 "hidden": "0",
+   definition     :                 "recordDefinitionName": null,
+   definition     :                 "tooltip": "",
+   definition     :                 "icon": null,
+   definition     :                 "label": "Redigera",
+   definition     :                 "displayMode": "standard",
+   definition     :                 "iconAlignment": "left",
+   definition     :                 "size": "default",
+   definition     :                 "recordInstance": null,
+   definition     :                 "style": "primary",
+   definition     :                 "disabled": "${view.components.1c8bc463-f9e1-53a7-8886-04a60799462d.firstSelectedRow.379} = NULL",
+   definition     :                 "styles": null,
+   definition     :                 "fieldId": null
    definition     :               },
    definition     :               "permissions": [
    definition     :                 {
@@ -233,8 +226,431 @@ begin view definition
    definition     :                   "type": "VISIBLE"
    definition     :                 }
    definition     :               ],
-   definition     :               "layout": null,
-   definition     :               "componentDefinitions": []
+   definition     :               "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :               "componentDefinitions": [
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template edit selected open",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "6440d9d8-d470-51f9-8395-ecfd6a31e142",
+   definition     :                   "type": "rx-action",
+   definition     :                   "propertiesByName": {
+   definition     :                     "name": "rxOpenViewAction",
+   definition     :                     "$condition$": null,
+   definition     :                     "index": "0",
+   definition     :                     "presentation.title": "Redigera",
+   definition     :                     "presentation.modalSize": "rx-md",
+   definition     :                     "presentation.type": "dockedRightModal",
+   definition     :                     "presentation.launchBehavior": "sameWindow",
+   definition     :                     "viewDefinitionName": "7296b7b9-dfa3-520b-a718-8570ec4e83a6",
+   definition     :                     "viewParams.Template Row ID": "${view.components.1c8bc463-f9e1-53a7-8886-04a60799462d.firstSelectedRow.379}"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 },
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template edit selected refresh",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "71846b68-1fbd-5b48-bec7-a26071f6d0e0",
+   definition     :                   "type": "rx-action",
+   definition     :                   "propertiesByName": {
+   definition     :                     "name": "rxRefreshAction",
+   definition     :                     "$condition$": null,
+   definition     :                     "index": "1",
+   definition     :                     "component": "${view.components.1c8bc463-f9e1-53a7-8886-04a60799462d.api}"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 }
+   definition     :               ]
+   definition     :             },
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1794830000000,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.hlx",
+   definition     :               "name": "Template create",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "7a5b97b0-28b1-507a-a613-f5a2f6779a00",
+   definition     :               "type": "rx-action-button",
+   definition     :               "propertiesByName": {
+   definition     :                 "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :                 "hidden": "0",
+   definition     :                 "recordDefinitionName": null,
+   definition     :                 "tooltip": "",
+   definition     :                 "icon": null,
+   definition     :                 "label": "Ny frågemall",
+   definition     :                 "displayMode": "standard",
+   definition     :                 "iconAlignment": "left",
+   definition     :                 "size": "default",
+   definition     :                 "recordInstance": null,
+   definition     :                 "style": "primary",
+   definition     :                 "disabled": "0",
+   definition     :                 "styles": null,
+   definition     :                 "fieldId": null
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 1,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Administrator"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ],
+   definition     :               "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :               "componentDefinitions": [
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template create open",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "235aaf02-8e7b-5612-bca4-8a99ac6ecbdb",
+   definition     :                   "type": "rx-action",
+   definition     :                   "propertiesByName": {
+   definition     :                     "name": "rxOpenViewAction",
+   definition     :                     "$condition$": null,
+   definition     :                     "index": "0",
+   definition     :                     "presentation.title": "Ny frågemall",
+   definition     :                     "presentation.modalSize": "rx-md",
+   definition     :                     "presentation.type": "dockedRightModal",
+   definition     :                     "presentation.launchBehavior": "sameWindow",
+   definition     :                     "viewDefinitionName": "92d46694-b95d-5375-8855-ec028a402e8d"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 },
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template create refresh",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "0cb3411c-99f6-5fb6-aa67-04e85c380113",
+   definition     :                   "type": "rx-action",
+   definition     :                   "propertiesByName": {
+   definition     :                     "name": "rxRefreshAction",
+   definition     :                     "$condition$": null,
+   definition     :                     "index": "1",
+   definition     :                     "component": "${view.components.1c8bc463-f9e1-53a7-8886-04a60799462d.api}"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 }
+   definition     :               ]
+   definition     :             },
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1794830000000,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.hlx",
+   definition     :               "name": "Template refresh",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "9672a608-7cf5-54f7-9d13-b1a76ef6e712",
+   definition     :               "type": "rx-action-button",
+   definition     :               "propertiesByName": {
+   definition     :                 "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :                 "hidden": "0",
+   definition     :                 "recordDefinitionName": null,
+   definition     :                 "tooltip": "",
+   definition     :                 "icon": null,
+   definition     :                 "label": "Uppdatera",
+   definition     :                 "displayMode": "standard",
+   definition     :                 "iconAlignment": "left",
+   definition     :                 "size": "default",
+   definition     :                 "recordInstance": null,
+   definition     :                 "style": "secondary",
+   definition     :                 "disabled": "0",
+   definition     :                 "styles": null,
+   definition     :                 "fieldId": null
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 1,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Administrator"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ],
+   definition     :               "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :               "componentDefinitions": [
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template refresh action",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "fcf24251-b22c-511d-b382-75e8a44e67f9",
+   definition     :                   "type": "rx-action",
+   definition     :                   "propertiesByName": {
+   definition     :                     "name": "rxRefreshAction",
+   definition     :                     "$condition$": null,
+   definition     :                     "index": "0",
+   definition     :                     "component": "${view.components.1c8bc463-f9e1-53a7-8886-04a60799462d.api}"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 }
+   definition     :               ]
+   definition     :             },
+   definition     :             {
+   definition     :               "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :               "lastUpdateTime": 1794830000000,
+   definition     :               "lastChangedBy": "ARSERVER",
+   definition     :               "owner": "com.hlx",
+   definition     :               "name": "Template native grid",
+   definition     :               "tags": null,
+   definition     :               "description": null,
+   definition     :               "overlayGroupId": "1",
+   definition     :               "internal": false,
+   definition     :               "guid": "1c8bc463-f9e1-53a7-8886-04a60799462d",
+   definition     :               "type": "rx-record-grid",
+   definition     :               "propertiesByName": {
+   definition     :                 "associatedRecordNodeSide": null,
+   definition     :                 "requiredFilters": "0",
+   definition     :                 "striped": "false",
+   definition     :                 "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :                 "showDataForAllLocales": "false",
+   definition     :                 "defaultFilterPreset": null,
+   definition     :                 "recordDefinitionName": "AHGOIDCGBCGJONGKBOKEGMDBGKFALPHN",
+   definition     :                 "enableFiltering": "true",
+   definition     :                 "enableRowSelection": "single",
+   definition     :                 "viewPresetSelector": null,
+   definition     :                 "distinct": "false",
+   definition     :                 "bordered": "true",
+   definition     :                 "filters": null,
+   definition     :                 "associatedRecordId": null,
+   definition     :                 "getDataForHiddenColumns": "true",
+   definition     :                 "associationDefinitionName": null,
+   definition     :                 "cardLayoutWidth": null,
+   definition     :                 "filterExpression": "'536870915' = \"TEMPLATE\" AND '536870916' = \"GLOBAL\" AND '536870919' = \"Y\"",
+   definition     :                 "enableAdvancedFiltering": "true",
+   definition     :                 "styles": "rx-auto-fill rx-auto-scroll",
+   definition     :                 "associatedRoleName": null,
+   definition     :                 "fitColumns": "true",
+   definition     :                 "enableFilterPresets": "false"
+   definition     :               },
+   definition     :               "permissions": [
+   definition     :                 {
+   definition     :                   "ownerId": {
+   definition     :                     "value": 1,
+   definition     :                     "type": "GROUP",
+   definition     :                     "name": "Administrator"
+   definition     :                   },
+   definition     :                   "type": "VISIBLE"
+   definition     :                 }
+   definition     :               ],
+   definition     :               "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[]}]},{\"name\":\"ROW_ACTIONS\",\"columns\":[{\"children\":[]}]}]}",
+   definition     :               "componentDefinitions": [
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template col name",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "c582e36d-b135-5284-876b-f5eb1f42ece5",
+   definition     :                   "type": "rx-record-grid-column",
+   definition     :                   "propertiesByName": {
+   definition     :                     "filterable": "true",
+   definition     :                     "visible": "true",
+   definition     :                     "index": "0",
+   definition     :                     "sortable": "true",
+   definition     :                     "title": "Namn",
+   definition     :                     "searchable": "true",
+   definition     :                     "cellDisplayProperties": null,
+   definition     :                     "width": null,
+   definition     :                     "alignment": "false",
+   definition     :                     "filterType": null,
+   definition     :                     "wrapText": "true",
+   definition     :                     "additionalQueryCriteria": null,
+   definition     :                     "fieldId": "536870914",
+   definition     :                     "typeaheadKeystrokeCount": "1"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 },
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template col questions",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "8b2f1d96-31d9-5490-8788-d92a6dcef371",
+   definition     :                   "type": "rx-record-grid-column",
+   definition     :                   "propertiesByName": {
+   definition     :                     "filterable": "true",
+   definition     :                     "visible": "true",
+   definition     :                     "index": "1",
+   definition     :                     "sortable": "true",
+   definition     :                     "title": "Frågor",
+   definition     :                     "searchable": "true",
+   definition     :                     "cellDisplayProperties": null,
+   definition     :                     "width": null,
+   definition     :                     "alignment": "false",
+   definition     :                     "filterType": null,
+   definition     :                     "wrapText": "true",
+   definition     :                     "additionalQueryCriteria": null,
+   definition     :                     "fieldId": "536871092",
+   definition     :                     "typeaheadKeystrokeCount": "1"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 },
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "Template col id",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "17bc6825-e35b-5138-8763-79d5925dab3a",
+   definition     :                   "type": "rx-record-grid-column",
+   definition     :                   "propertiesByName": {
+   definition     :                     "filterable": "true",
+   definition     :                     "visible": "false",
+   definition     :                     "index": "2",
+   definition     :                     "sortable": "true",
+   definition     :                     "title": "ID",
+   definition     :                     "searchable": "true",
+   definition     :                     "cellDisplayProperties": null,
+   definition     :                     "width": null,
+   definition     :                     "alignment": "false",
+   definition     :                     "filterType": null,
+   definition     :                     "wrapText": "true",
+   definition     :                     "additionalQueryCriteria": null,
+   definition     :                     "fieldId": "379",
+   definition     :                     "typeaheadKeystrokeCount": "1"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 }
+   definition     :               ]
    definition     :             }
    definition     :           ]
    definition     :         },
@@ -523,7 +939,7 @@ begin view definition
    definition     :                     "visible": "true",
    definition     :                     "index": "0",
    definition     :                     "sortable": "true",
-   definition     :                     "title": "Originaltext / språk",
+   definition     :                     "title": "Textnyckel / språk",
    definition     :                     "searchable": "true",
    definition     :                     "cellDisplayProperties": null,
    definition     :                     "width": null,
@@ -532,6 +948,47 @@ begin view definition
    definition     :                     "wrapText": "true",
    definition     :                     "additionalQueryCriteria": null,
    definition     :                     "fieldId": "536871042",
+   definition     :                     "typeaheadKeystrokeCount": "1"
+   definition     :                   },
+   definition     :                   "permissions": [
+   definition     :                     {
+   definition     :                       "ownerId": {
+   definition     :                         "value": 1,
+   definition     :                         "type": "GROUP",
+   definition     :                         "name": "Administrator"
+   definition     :                       },
+   definition     :                       "type": "VISIBLE"
+   definition     :                     }
+   definition     :                   ],
+   definition     :                   "layout": null,
+   definition     :                   "componentDefinitions": []
+   definition     :                 },
+   definition     :                 {
+   definition     :                   "resourceType": "com.bmc.arsys.rx.services.view.domain.ContainerViewComponentDefinition",
+   definition     :                   "lastUpdateTime": 1794830000000,
+   definition     :                   "lastChangedBy": "ARSERVER",
+   definition     :                   "owner": "com.hlx",
+   definition     :                   "name": "UI text col default",
+   definition     :                   "tags": null,
+   definition     :                   "description": null,
+   definition     :                   "overlayGroupId": "1",
+   definition     :                   "internal": false,
+   definition     :                   "guid": "6b157123-1dcb-5866-b6bd-45515c2636e2",
+   definition     :                   "type": "rx-record-grid-column",
+   definition     :                   "propertiesByName": {
+   definition     :                     "filterable": "true",
+   definition     :                     "visible": "true",
+   definition     :                     "index": "1",
+   definition     :                     "sortable": "true",
+   definition     :                     "title": "Standardtext",
+   definition     :                     "searchable": "true",
+   definition     :                     "cellDisplayProperties": null,
+   definition     :                     "width": null,
+   definition     :                     "alignment": "false",
+   definition     :                     "filterType": null,
+   definition     :                     "wrapText": "true",
+   definition     :                     "additionalQueryCriteria": null,
+   definition     :                     "fieldId": "8",
    definition     :                     "typeaheadKeystrokeCount": "1"
    definition     :                   },
    definition     :                   "permissions": [
@@ -562,7 +1019,7 @@ begin view definition
    definition     :                   "propertiesByName": {
    definition     :                     "filterable": "true",
    definition     :                     "visible": "true",
-   definition     :                     "index": "1",
+   definition     :                     "index": "2",
    definition     :                     "sortable": "true",
    definition     :                     "title": "Egen text",
    definition     :                     "searchable": "true",
@@ -603,7 +1060,7 @@ begin view definition
    definition     :                   "propertiesByName": {
    definition     :                     "filterable": "true",
    definition     :                     "visible": "false",
-   definition     :                     "index": "2",
+   definition     :                     "index": "3",
    definition     :                     "sortable": "true",
    definition     :                     "title": "ID",
    definition     :                     "searchable": "true",

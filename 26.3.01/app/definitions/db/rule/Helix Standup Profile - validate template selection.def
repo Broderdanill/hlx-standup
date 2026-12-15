@@ -1,0 +1,51 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Profile - validate template selection
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Profile - validate template selection",
+   definition     :   "tags": null,
+   definition     :   "description": "Validate exclusive template or complete custom question list in the current user context; no writes or ACL changes.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID967CD7AC9901585AA3E07EAAFDE2",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 440
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((OLDVALUE(${ruleContext.536871004}) != NEWVALUE(${ruleContext.536871004})) OR (OLDVALUE(${ruleContext.536871004}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871004}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871004}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871004}) = $\\NULL$)) OR ((OLDVALUE(${ruleContext.536871005}) != NEWVALUE(${ruleContext.536871005})) OR (OLDVALUE(${ruleContext.536871005}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871005}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871005}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871005}) = $\\NULL$)) OR ((OLDVALUE(${ruleContext.536871092}) != NEWVALUE(${ruleContext.536871092})) OR (OLDVALUE(${ruleContext.536871092}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871092}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871092}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871092}) = $\\NULL$))"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Validate Standup Template Selection",
+   definition     :       "actionTypeName": "com.hlx.standup:Validate Standup Template Selection",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Profile Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

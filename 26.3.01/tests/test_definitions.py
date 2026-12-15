@@ -118,8 +118,8 @@ class Definitions(unittest.TestCase):
   settings=h.split('class="hs-settings"',1)[1].split('class="hs-popup-backdrop"',1)[0]
   self.assertNotIn('(click)="openCreateTeam()"',settings)
   self.assertIn("(click)=\"create('profile')\"",settings)
-  self.assertIn("(ngSubmit)=\"create('template')\"",h)
-  self.assertIn("(click)=\"openQuestionAdmin()\"",settings)
+  self.assertIn("(click)=\"createTemplate()\"",h)
+  self.assertNotIn("(click)=\"openQuestionAdmin()\"",settings)
   self.assertNotIn("Ändringar gäller kommande möten.",settings)
  def test_ui_source_has_no_definition_files(self):
   self.assertFalse(list((R/'app/src').rglob('*.def')));self.assertFalse(list((R/'app/src').rglob('*.data')));self.assertNotIn('com.hlx.standup:HS',(R/'app/src/view-components/hlx-standup/runtime/hlx-standup.component.ts').read_text())

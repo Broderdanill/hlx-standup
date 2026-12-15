@@ -13,6 +13,18 @@ AR='urn:remedy:schemas:ars'; XSI='http://www.w3.org/2001/XMLSchema-instance'
 TEAM_LOGINS={'ATLAS':['test_user'],'ORION':['test_user2'],'NOVA':['test_user','test_user2'],'FLUX':[]}
 MEMBER_LOGINS={'ATLAS-1':'test_user','ORION-1':'test_user2','NOVA-1':'test_user','NOVA-2':'test_user2'}
 ACCOUNTS=['test_user','test_user2']
+# Deliberately separate load-test fixtures, so the four functional teams keep their exact rosters.
+SCALE_TEAMS=120
+SCALE_MEMBER_IDS={}
+for i in range(1,SCALE_TEAMS+1):
+ team=f'LOAD-{i:03d}'
+ logins=(['test_user'] if i<=60 else ['test_user2'] if i<=90 else ACCOUNTS.copy() if i<=110 else [])
+ TEAM_LOGINS[team]=logins
+ for j,login in enumerate(logins,1):
+  member=f'{team}-{j}'
+  MEMBER_LOGINS[member]=login
+  SCALE_MEMBER_IDS[member]=login
+
 
 def part(text, name):
  return ''.join(re.findall(r'^   '+name+r'\s+: (.*)$',text,re.M)).replace('\x01','\n')
@@ -41,7 +53,7 @@ def chunks(name,text):
 # Same verified ACL input on all 21 records. Share the workflow instead of 42 copies.
 # Limit the Edit label to fields that are not identifiers, revisions, ACLs or memberships.
 EDIT_LABEL='Standup Edit'; EDIT_ID=60021
-EDIT_FIELDS={'Team':{536870914,536871057,536871015},'Profile':{536870914,536871009,536871010}}
+EDIT_FIELDS={'Team':{536870919,536870914,536871057,536871015},'Profile':{536870919,536870914,536871004,536871005,536871009,536871010,536871092},'Profile Question':{536871041}}
 def compact_workflow(db):
  c=db/'container/com.hlx.standup.def';text=c.read_text();rules=db/'rule';old=sorted(rules.glob('RLS - Ordinary *.def'))
  assert len(old)==42
@@ -150,6 +162,34 @@ DIRECTORY='Directory'
 DIR_FIELDS={1,379,536870913,536870914,536870915,536870916,536870919}
 JOIN_SUBMIT={2,8,536870913,536870914,536870915,536870916,536870918,536870919,536871000,536871014,536871038,536871018,536871016,536871017}
 def guid(s):return uuid.uuid5(uuid.NAMESPACE_URL,s).hex.upper().translate(str.maketrans('0123456789ABCDEF','ABCDEFGHIJKLMNOP'))[:31]
+def template_selection_workflow(db):
+ # Only a single scalar template reference is editable by an existing team reader.
+ # No custom-question children, revision, or ACL fields are granted.
+ c=db/'container/com.hlx.standup.def';text=c.read_text();count=int(re.search(r'num-references : (\d+)',text).group(1));assert text.endswith('end\n');text=text[:-4]
+ source=(db/'rule'/'RLS - Ordinary View replace.def').read_text();obj=S['parse'](source);old=obj['name'];short='Profile - validate template selection';full=NS+short
+ obj.update(name=full,guid='ID'+uuid.uuid5(uuid.NAMESPACE_URL,full).hex[:28].upper(),description='Validate exclusive template or complete custom question list in the current user context; no writes or ACL changes.',recordDefinitionNames=[NS+PREFIX+'Profile'])
+ obj['triggerEvent'].update(eventTypes=['ON_UPDATE'],executionOrder=440)
+ obj['qualification']['expression']=' OR '.join(changed(f) for f in (536871004,536871005,536871092))
+ obj['actions']=[{'resourceType':'com.bmc.arsys.rx.services.rule.domain.CustomRuleAction','name':'Validate Standup Template Selection','actionTypeName':NS+'Validate Standup Template Selection','inputMap':[{'assignTarget':'Profile Record','expression':'$\\ENTRY$'}],'outputMap':[],'runAsUser':True}]
+ (db/'rule'/(short+'.def')).write_text(N['wrap'](source.replace(old,full,1),obj))
+ for typ,val in ((32839,'2\\2\\'),(32848,'0\\'),(15,f'4\\{len(full)}\\{full}\\')):
+  text+=f'reference {{\n   type           : {typ}\n   datatype       : 1\n   value          : {val}\n}}\n';count+=1
+ c.write_text(re.sub(r'num-references : \d+',f'num-references : {count}',text,count=1)+'end\n')
+
+def question_text_workflow(db):
+ # Only the current question text is editable by an existing team reader.
+ # No revision, position, relationship, count or ACL fields are granted.
+ c=db/'container/com.hlx.standup.def';text=c.read_text();count=int(re.search(r'num-references : (\d+)',text).group(1));assert text.endswith('end\n');text=text[:-4]
+ source=(db/'rule'/'RLS - Ordinary View replace.def').read_text();obj=S['parse'](source);old=obj['name'];short='Profile Question - validate text change';full=NS+short
+ obj.update(name=full,guid='ID'+uuid.uuid5(uuid.NAMESPACE_URL,full).hex[:28].upper(),description='Validate current custom question text in the current user context; no writes or ACL changes.',recordDefinitionNames=[NS+PREFIX+'Profile Question'])
+ obj['triggerEvent'].update(eventTypes=['ON_UPDATE'],executionOrder=440)
+ obj['qualification']['expression']=changed(536871041)
+ obj['actions']=[{'resourceType':'com.bmc.arsys.rx.services.rule.domain.CustomRuleAction','name':'Validate Standup Profile Question Text','actionTypeName':NS+'Validate Standup Profile Question Text','inputMap':[{'assignTarget':'Question Record','expression':'$\\ENTRY$'}],'outputMap':[],'runAsUser':True}]
+ (db/'rule'/(short+'.def')).write_text(N['wrap'](source.replace(old,full,1),obj))
+ for typ,val in ((32839,'2\\2\\'),(32848,'0\\'),(15,f'4\\{len(full)}\\{full}\\')):
+  text+=f'reference {{\n   type           : {typ}\n   datatype       : 1\n   value          : {val}\n}}\n';count+=1
+ c.write_text(re.sub(r'num-references : \d+',f'num-references : {count}',text,count=1)+'end\n')
+
 def directory_workflow(db):
  c=db/'container/com.hlx.standup.def';text=c.read_text();count=int(re.search(r'num-references : (\d+)',text).group(1));assert text.endswith('end\n');text=text[:-4]
  def ref(full,typ,aux):
@@ -298,6 +338,42 @@ def directory_seeds(record):
  p=record/(PREFIX+DIRECTORY+'.data');p.write_text(source.split('   data-mapping',1)[0].replace(NS+PREFIX+'Team',full)+chunks('data-mapping',xmltext(mapping))+chunks('data',xmltext(data))+'end\n')
  opts=(record/(PREFIX+'Team.options')).read_text().replace(PREFIX+'Team',PREFIX+DIRECTORY);p.with_suffix('.options').write_text(opts)
 
+GLOBAL_TEMPLATE_READ_FIELDS={'Template': [1, 379, 536870913, 536870914, 536870915, 536870916, 536870918, 536870919, 536871000, 536871001,536871092], 'Template Question': [1, 379, 536870913, 536870914, 536870915, 536870916, 536870918, 536870919, 536871000, 536871004, 536871040, 536871041]}
+def grant_global_template_reads(db):
+ # Global administrator-authored templates are intentionally shared presentation data.
+ # Only the fields required to read their names/questions/revisions are public VIEW.
+ # No submit/change grants and no audit or ACL input fields are made public.
+ for kind,fields in GLOBAL_TEMPLATE_READ_FIELDS.items():
+  p=db/'record'/(PREFIX+kind+'.def');raw=p.read_text();d=S['parse'](raw)
+  assert set(fields)<={f['id'] for f in d['fieldDefinitions']}
+  for f in d['fieldDefinitions']:
+   if f['id'] in fields:
+    for prop in ('permissions','explicitPermissions'):f[prop].append(S['perm'](0,'Public','VIEW'))
+  p.write_text(N['wrap'](raw,d))
+
+def add_scale_rows(kind, data, fields):
+ # Clone the matching BMC data schema, not the live system. Keep exact field order,
+ # generate deterministic distinct identifiers, and let the existing ACL import logic run.
+ if kind not in ('Team','Profile','Team Member'):return
+ model=copy.deepcopy(data[0]);by_id={fid:tag for tag,fid in fields.items()}
+ def append(values):
+  row=copy.deepcopy(model)
+  for fid,value in {1:str(len(data)+1).zfill(15),**values}.items():
+   el=row.find(by_id[fid]);assert el is not None,(kind,fid)
+   el.attrib.clear();el.text=str(value) if value is not None else None
+   if value is None:el.set(f'{{{XSI}}}nil','true')
+  data.append(row)
+ for i in range(1,SCALE_TEAMS+1):
+  team=f'LOAD-{i:03d}';profile=team+'-DAILY';name=f'Lasttest Team {i:03d}';logins=TEAM_LOGINS[team]
+  if kind=='Team':
+   append({379:guid(NS+kind+team),8:name,536870913:team,536870914:name,536871000:'SEED-'+team,536871001:max(1,len(logins))})
+  elif kind=='Profile':
+   append({379:guid(NS+kind+profile),8:'Daglig standup',536870913:profile,536870914:'Daglig standup',536870916:team,536871000:'SEED-'+profile,536871016:team})
+  else:
+   for pos,login in enumerate(logins or ['']):
+    member=f'{team}-{pos+1}';rid=guid(NS+kind+member)
+    append({379:rid,536870913:rid,536870916:team,536871000:'SEED-'+team,536871037:member,536871038:login or f'Lasttest Gäst {i:03d}',536871040:pos,536871016:team})
+
 def generate(out):
  shutil.copytree(R/'app/legacy-definitions',out)
  db=out/'db';record=db/'record'
@@ -309,6 +385,12 @@ def generate(out):
  for f in (db/'rule').glob('RLS - Ordinary *.def'):
   raw=f.read_text();d=S['parse'](raw);d['triggerEvent']['eventTypes'].append('ON_IMPORT');f.write_text(N['wrap'](raw,d))
  compact_workflow(db)
+ # Native question list is independent of historical question children.
+ template_path=record/(PREFIX+'Template.def');raw=template_path.read_text();d=S['parse'](raw)
+ for f in d['fieldDefinitions']:
+  if f['id'] in (536870913,536870914,536870915,536870916,536870918,536870919,536871000,536871001):f.update(fieldOption='OPTIONAL',defaultValue=None)
+ template_path.write_text(N['wrap'](raw,d))
+ grant_global_template_reads(db)
  inherit_workflow(db)
  # Permit idempotent native publication by reserving each command key once.
  # The rule applies only to clean installs, which have no legacy event rows.
@@ -319,7 +401,10 @@ def generate(out):
                                          'indexFieldIds':[536870913],'ignoreBlankValues':False})
  event.write_text(N['wrap'](raw,definition))
  recalculate_workflow(db)
+ template_selection_workflow(db)
+ question_text_workflow(db)
  directory_workflow(db)
+ runpy.run_path(str(R/'tools/team-bootstrap.py'))['materialize'](db,globals())
  meeting_command_workflow(db)
  dashboard=db/'view/Helix Standup Dashboard.def'
  view=dashboard.read_text()
@@ -329,11 +414,14 @@ def generate(out):
  dashboard.write_text(view)
  ET.register_namespace('',AR);ET.register_namespace('xsi',XSI)
  manifest=[]
+ _,_,question_rows=seed_signature(seedfiles[PREFIX+'Template Question.data'].decode());template_prompts={}
+ for q in question_rows:template_prompts.setdefault(q[536870916],[]).append((int(q[536871040]),q[536871041]))
  for name,raw in sorted(seedfiles.items()):
   p=record/name
   if p.suffix=='.options':
    text=raw.decode();assert options_signature(text)['IgnoreRuleExecution']=='false';p.write_bytes(raw);continue
   kind=p.stem.removeprefix(PREFIX);text=raw.decode();mapping=ET.fromstring(part(text,'data-mapping'));data=ET.fromstring(part(text,'data'));fields=mapped(mapping)
+  add_scale_rows(kind,data,fields)
   acltag='f536871090_RLS_Readers_Input';add_mapping(mapping,acltag,FIELD)
   logintag='f536871039_Member_Login'
   if kind=='Team Member':add_mapping(mapping,logintag,536871039)
@@ -341,6 +429,7 @@ def generate(out):
   # Map and emit the field even when NULL to prevent stale override counts on merge.
   counttag='f536871003_Member_Count'
   if kind=='Profile':add_mapping(mapping,counttag,536871003,'int')
+  if kind=='Template':add_mapping(mapping,'f536871092_Template_Questions',536871092)
   for row in data:
    old={str(fields[x.tag]):x.text for x in row};readers=acl(kind,old)
    # Import data must follow the mapping order, including empty optional fields.
@@ -354,14 +443,17 @@ def generate(out):
     else:field.set(f'{{{XSI}}}nil','true')
    if kind=='Profile':
     field=ET.SubElement(row,counttag);field.set(f'{{{XSI}}}nil','true')
+   if kind=='Template':ET.SubElement(row,'f536871092_Template_Questions').text='\n'.join(q for _,q in sorted(template_prompts[old['536870913']]))
    manifest.append({'kind':kind,'id':old['379'],'key':old['536870913'],'scope':old['536870916'],'readers':readers})
   # Preserve BMC data wrapper and original field mapping, adding only trusted seed fields.
   header=text.split('   data-mapping',1)[0]
-  p.write_text(header+chunks('data-mapping',xmltext(mapping))+chunks('data',xmltext(data))+'end\n')
+  p.write_text(header+chunks('data-mapping',xmltext(mapping))+chunks('data',xmltext(data).replace('\n','&#10;'))+'end\n')
   assert len(seed_signature(p.read_text())[2])==len(data)
  directory_seeds(record)
  admin=runpy.run_path(str(R/'tools/native-text-admin.py'))
  admin['materialize'](db,manifest,globals())
+ runpy.run_path(str(R/'tools/native-template-admin.py'))['materialize'](db,globals())
+ runpy.run_path(str(R/'tools/native-retirement.py'))['materialize'](db,globals())
  runpy.run_path(str(R/'tools/native-meeting-dispatch.py'))['materialize'](db,globals())
  runpy.run_path(str(R/'tools/direct-meeting-start.py'))['materialize'](db,globals())
  prefix_workflow_names(db)
@@ -393,5 +485,5 @@ def main():
   else:
    if dest.exists():shutil.rmtree(dest)
    shutil.copytree(tmp,dest);manifest.write_text(expected)
- print('[HS] Full native RLS definitions:',len(S['KINDS']),'protected record types, 30 rules,',len(rows),'demo and UI text records + 13 public directory records; no server changes')
+ print('[HS] Full native RLS definitions:',len(S['KINDS']),'protected record types, 39 rules,',len(rows),'demo and UI text records +', 13+2*SCALE_TEAMS,'public directory records; no server changes')
 if __name__=='__main__':main()

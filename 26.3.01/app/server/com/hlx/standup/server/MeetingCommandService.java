@@ -37,6 +37,137 @@ public class MeetingCommandService implements Service {
     private static final ObjectMapper JSON = new ObjectMapper(JsonFactory.builder()
             .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build());
 
+    /** Current User authorization for logical team/profile removal. No writes in
+     * this action. Existing native label and directory rules reconcile the result. */
+    @Action(name="Validate Standup Retirement")
+    @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser)
+    public String validateRetirement(@ActionParameter(name="Parent Record") RecordInstance entry) {
+        boolean admin=ServiceLocator.getUserService().isCurrentUserAdmin();String actor=AccessResource.nativeLogin(null);
+        if(actor==null||actor.isBlank()||entry==null||entry.getId()==null||!Set.of(RlsResource.NS+"Team",RlsResource.NS+"Profile").contains(entry.getRecordDefinitionName()))throw new Rejected("Invalid removal request");
+        var store=new PilotStore();var rows=store.queryName(entry.getRecordDefinitionName(),eq(ID,entry.getId()),2,0,ID,true);if(rows.size()!=1)throw new Rejected("Team or meeting unavailable");var stored=rows.get(0);
+        boolean teamRecord=entry.getRecordDefinitionName().equals(RlsResource.NS+"Team");
+        String k=key(field(stored,KEY)),team=teamRecord?k:key(field(stored,SCOPE)),enabled=field(entry,ENABLED);
+        if(!Set.of("Y","N").contains(enabled)||!(teamRecord?"TEAM":"PROFILE").equals(field(stored,CAT)))throw new Rejected("Invalid removal request");
+        if(!"Y".equals(field(stored,ENABLED))||!"N".equals(enabled)){if(admin)return "OK";throw new Rejected("Only an administrator can restore removed records");}
+        var member=new MembershipReader(store);var grant=member.teamReaders(team);
+        if(!admin&&!grant.readers().contains(actor))throw new Rejected("Team membership required");
+        if(!teamRecord&&!grant.profiles().contains(k))throw new Rejected("Meeting unavailable");
+        var parent=member.parent("Team",team,"TEAM");if(parent==null)throw new Rejected("Team unavailable");
+        var profiles=member.profiles(team);
+        if(!teamRecord){
+            // Preserve a usable team, including at least one linked member in a remaining meeting.
+            if(profiles.stream().filter(p->!k.equals(field(p,KEY))).noneMatch(p->!member.roster(team,p,parent).isEmpty()))throw new Rejected("A team must retain one meeting with a linked member");
+        }
+        var history=new NativeMeetingEventReader(store);
+        for(var profile:profiles)if(teamRecord||k.equals(field(profile,KEY)))history.history(team,key(field(profile,KEY))).startPredecessor();
+        if(!grant.equals(member.teamReaders(team)))throw new Conflict("Team membership changed");
+        return "OK";
+    }
+
+    @Action(name="Prepare Standup Template")
+    @AccessControlledMethod(authorization=AuthorizationLevel.Administrator)
+    public TemplateCells prepareTemplate(@ActionParameter(name="Template Record") RecordInstance entry) {
+        AccessResource.admin();
+        if(entry==null||!(RlsResource.NS+"Template").equals(entry.getRecordDefinitionName()))throw new Rejected("Invalid template record");
+        String name=text(field(entry,8),150,true);if(!name.equals(name.strip())||name.chars().anyMatch(c->c<32||c==127))throw new Rejected("Invalid template name");NativeMeetingStartSnapshot.customQuestions(field(entry,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS));
+        String key="HSTPL-"+java.util.UUID.randomUUID().toString().replace("-","");return new TemplateCells(name,key);
+    }
+    public static final class TemplateCells {
+        private final String name,key;TemplateCells(String name,String key){this.name=name;this.key=key;}
+        public String getFieldName(){return name;}public String getFieldKey(){return key;}public String getFieldCategory(){return "TEMPLATE";}public String getFieldScope(){return "GLOBAL";}public String getFieldEnabled(){return "Y";}public Integer getFieldVersion(){return 1;}public String getFieldRevision(){return key;}public Integer getFieldCount(){return 0;}public String getFieldDescription(){return name;}
+    }
+    @Action(name="Validate Standup Template Text")
+    @AccessControlledMethod(authorization=AuthorizationLevel.Administrator)
+    public String validateTemplateText(@ActionParameter(name="Template Record") RecordInstance entry) {
+        AccessResource.admin();if(entry==null||entry.getId()==null||!(RlsResource.NS+"Template").equals(entry.getRecordDefinitionName()))throw new Rejected("Invalid template record");
+        var rows=new PilotStore().queryName(entry.getRecordDefinitionName(),eq(ID,entry.getId()),2,0,ID,true);if(rows.size()!=1)throw new Rejected("Template unavailable");var stored=rows.get(0);
+        text(prospectiveQuestionField(entry,stored,NAME),150,true);String raw=prospectiveQuestionField(entry,stored,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS);if(!raw.isEmpty()||!field(stored,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS).isEmpty())NativeMeetingStartSnapshot.customQuestions(raw);return "OK";
+    }
+
+    /** Validate the prospective question configuration as one Profile update. No writes or ACL changes. */
+    @Action(name = "Validate Standup Template Selection")
+    @AccessControlledMethod(authorization = AuthorizationLevel.ValidUser)
+    public String validateTemplateSelection(@ActionParameter(name = "Profile Record") RecordInstance entry) {
+        boolean admin = ServiceLocator.getUserService().isCurrentUserAdmin();
+        String actor = AccessResource.nativeLogin(null);
+        if (actor == null || actor.isBlank() || entry == null || entry.getId() == null
+                || !(RlsResource.NS + "Profile").equals(entry.getRecordDefinitionName()))
+            throw new Rejected("Invalid meeting question request");
+        var store = new PilotStore();
+        var rows = store.queryName(RlsResource.NS + "Profile", eq(ID, entry.getId()), 2, 0, ID, true);
+        if (rows.size() != 1) throw new Rejected("Meeting unavailable");
+        var profile = rows.get(0);
+        String profileKey = key(field(profile, KEY)), teamKey = key(field(profile, SCOPE));
+        if (!"PROFILE".equals(field(profile, CAT)) || !"Y".equals(field(profile, ENABLED))) throw new Rejected("Meeting unavailable");
+        if (!admin) {
+            var access = new MembershipReader(store).meetingAccess(actor, profileKey).orElseThrow(() -> new Rejected("Meeting membership required"));
+            if (!access.profileRevision().equals(field(profile, REV)) || !access.team().equals(teamKey)) throw new Rejected("Stale meeting settings");
+        }
+        // Reject while a meeting is live, including an administrator question change.
+        new NativeMeetingEventReader(store).history(teamKey, profileKey).startPredecessor();
+        String template = prospectiveQuestionField(entry,profile,536871004);
+        String custom = prospectiveQuestionField(entry,profile,536871005);
+        String questionText = prospectiveQuestionField(entry,profile,NativeMeetingStartSnapshot.CUSTOM_QUESTIONS);
+        if (Set.of("1","true").contains(custom)) {
+            if (!template.isEmpty()) throw new Rejected("Custom questions cannot use a template");
+            NativeMeetingStartSnapshot.customQuestions(questionText);
+        } else if (Set.of("0","false").contains(custom)) {
+            if (!questionText.isEmpty()) throw new Rejected("Template selection cannot include custom questions");
+            new NativeMeetingStartSnapshot(store).validateTemplate(key(template));
+        } else throw new Rejected("Invalid question mode");
+        return "OK";
+    }
+
+    private static String prospectiveQuestionField(RecordInstance change, RecordInstance saved, int id) {
+        return field(change.getFieldInstances().containsKey(id)?change:saved,id);
+    }
+
+    /** Current User, ON_UPDATE. Only text on an existing, published custom question.
+     * Never create a child, change ACL, select a revision or perform an elevated write. */
+    @Action(name = "Validate Standup Profile Question Text")
+    @AccessControlledMethod(authorization = AuthorizationLevel.ValidUser)
+    public String validateProfileQuestionText(@ActionParameter(name = "Question Record") RecordInstance entry) {
+        if (ServiceLocator.getUserService().isCurrentUserAdmin()) return "OK";
+        String actor = AccessResource.nativeLogin(null);
+        String definition = RlsResource.NS + "Profile Question";
+        if (actor == null || actor.isBlank() || entry == null || entry.getId() == null
+                || !definition.equals(entry.getRecordDefinitionName())) throw new Rejected("Invalid question request");
+        String question = text(field(entry, QUESTION), 250, true);
+        if (!question.equals(question.strip()) || question.indexOf('\n') >= 0 || question.indexOf('\r') >= 0)
+            throw new Rejected("Question must be one nonblank line");
+        var store = new PilotStore();
+        var matches = store.queryName(definition, eq(ID, entry.getId()), 2, 0, ID, true);
+        if (matches.size() != 1) throw new Rejected("Question unavailable");
+        var saved = matches.get(0);
+        String profileKey = key(field(saved, PROFILE));
+        var access = new MembershipReader(store).meetingAccess(actor, profileKey)
+                .orElseThrow(() -> new Rejected("Meeting membership required"));
+        var profile = store.queryName(RlsResource.NS + "Profile", eq(KEY, profileKey), 2, 0, ID, true);
+        if (profile.size() != 1 || !access.profileRevision().equals(field(profile.get(0), REV))
+                || !access.team().equals(field(profile.get(0), SCOPE))
+                || !"PROFILE".equals(field(profile.get(0), CAT)) || !"Y".equals(field(profile.get(0), ENABLED))
+                || !NativeMeetingEventReader.flag(profile.get(0), 536871005)
+                || !field(profile.get(0), NativeMeetingStartSnapshot.CUSTOM_QUESTIONS).isEmpty()
+                || !profileKey.equals(field(saved, SCOPE)) || !access.profileRevision().equals(field(saved, REV)))
+            throw new Rejected("Question is not part of the current custom configuration");
+        // Validate the entire selected set and its positions; stale revisions and missing rows fail closed.
+        var children = store.queryName(definition, eq(SCOPE, profileKey) + " AND " + eq(REV, access.profileRevision()), 16, 0, POS, true);
+        int count = integer(profile.get(0), C1);
+        if (count < 1 || count > 15 || children.size() != count) throw new Rejected("Incomplete custom questions");
+        int hits = 0;
+        for (int i = 0; i < children.size(); i++) {
+            var child = children.get(i);
+            if (!"NATIVE".equals(field(child, CAT)) || !"Y".equals(field(child, ENABLED))
+                    || !profileKey.equals(field(child, PROFILE)) || !profileKey.equals(field(child, SCOPE))
+                    || !access.profileRevision().equals(field(child, REV)) || integer(child, POS) != i)
+                throw new Rejected("Invalid question configuration");
+            if (saved.getId().equals(child.getId())) hits++;
+        }
+        if (hits != 1) throw new Rejected("Question unavailable");
+        new NativeMeetingEventReader(store).history(access.team(), profileKey).startPredecessor();
+        return "OK";
+    }
+
     @Action(name = "Validate Standup Meeting Command")
     @AccessControlledMethod(authorization = AuthorizationLevel.ValidUser)
     public String validate(@ActionParameter(name = "Command") RecordInstance row) {

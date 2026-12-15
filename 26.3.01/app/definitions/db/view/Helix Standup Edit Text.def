@@ -67,7 +67,7 @@ begin view definition
    definition     :           "type": "VISIBLE"
    definition     :         }
    definition     :       ],
-   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"c19fded8-c7e5-5ec3-9602-1afa4b1eb866\",\"0e881b21-566c-5da6-ab2b-2e3c0929bbbe\",\"d4af85d3-9b47-51c9-af38-4deaa6e9b555\",\"8a14c2f7-fbe6-50ac-878d-a6c1948c9890\"]}]}]}",
+   definition     :       "layout": "{\"outlets\":[{\"name\":\"DEFAULT\",\"columns\":[{\"children\":[\"c19fded8-c7e5-5ec3-9602-1afa4b1eb866\",\"62bdf6e7-6095-577c-81a7-cb410d8f785b\",\"0e881b21-566c-5da6-ab2b-2e3c0929bbbe\",\"d4af85d3-9b47-51c9-af38-4deaa6e9b555\",\"8a14c2f7-fbe6-50ac-878d-a6c1948c9890\"]}]}]}",
    definition     :       "componentDefinitions": [
    definition     :         {
    definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
@@ -86,11 +86,43 @@ begin view definition
    definition     :             "hidden": "0",
    definition     :             "tooltip": null,
    definition     :             "disabled": "1",
-   definition     :             "label": "Originaltext / språk",
+   definition     :             "label": "Textnyckel / språk",
    definition     :             "value": null,
    definition     :             "fieldId": "536871042",
    definition     :             "enableMultiSelection": null,
    definition     :             "additionalQueryCriteria": null
+   definition     :           },
+   definition     :           "permissions": [
+   definition     :             {
+   definition     :               "ownerId": {
+   definition     :                 "value": 1,
+   definition     :                 "type": "GROUP",
+   definition     :                 "name": "Administrator"
+   definition     :               },
+   definition     :               "type": "VISIBLE"
+   definition     :             }
+   definition     :           ]
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.view.domain.ViewComponentDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "com.hlx",
+   definition     :           "name": "UI text default",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": "1",
+   definition     :           "internal": false,
+   definition     :           "guid": "62bdf6e7-6095-577c-81a7-cb410d8f785b",
+   definition     :           "type": "rx-textarea-field",
+   definition     :           "propertiesByName": {
+   definition     :             "availableOnDevices": "[\"desktop\",\"tablet\",\"mobile\"]",
+   definition     :             "hidden": "0",
+   definition     :             "tooltip": null,
+   definition     :             "disabled": "1",
+   definition     :             "label": "Standardtext",
+   definition     :             "value": null,
+   definition     :             "fieldId": "8"
    definition     :           },
    definition     :           "permissions": [
    definition     :             {

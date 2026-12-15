@@ -12,13 +12,13 @@ final class MembershipReader {
     private static final String NS="com.hlx.standup:Helix Standup ";
     private final PilotStore store;
     MembershipReader(PilotStore store){this.store=store;}
-    private RecordInstance parent(String kind,String k,String cat){
+    RecordInstance parent(String kind,String k,String cat){
         var rows=store.queryName(NS+kind,eq(KEY,k),2,0,ID,true);
         if(rows.size()!=1)return null;
         var r=rows.get(0);
         return k.equals(field(r,KEY))&&cat.equals(field(r,CAT))&&"Y".equals(field(r,ENABLED))&&!field(r,REV).isEmpty()?r:null;
     }
-    private List<RecordInstance> profiles(String team){
+    List<RecordInstance> profiles(String team){
         List<RecordInstance> result=new ArrayList<>();Set<String> seen=new HashSet<>();
         for(int offset=0;offset<10000;offset+=100){
             var rows=store.queryName(NS+"Profile",eq(SCOPE,team)+" AND "+eq(ENABLED,"Y"),100,offset,ID,true);

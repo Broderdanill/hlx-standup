@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HLX Standup 0.10.60 acceptance diagnostics. Run from SDK root. Standard library only.
+"""HLX Standup 0.10.67 acceptance diagnostics. Run from SDK root. Standard library only.
 Default read-only. --write-tests performs disposable native submissions and same-value
 settings PUTs in a confirmed sandbox. Never overwrites an existing personal avatar.
 """
@@ -112,7 +112,7 @@ def common(key,name,category,scope): return {KEY:key,NAME:name,CAT:category,SCOP
 def fresh_key(): return 'HSQA-'+uuid.uuid4().hex
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--root',type=Path,default=Path.cwd()); p.add_argument('--url',default=os.getenv('HELIX_URL','http://ars.sandbox:8008')); p.add_argument('--admin',default='dice'); p.add_argument('--confirm-sandbox',action='store_true'); p.add_argument('--write-tests',action='store_true'); p.add_argument('--report',type=Path,default=Path('/tmp/hlx-standup-access-0.10.60.json')); a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--root',type=Path,default=Path.cwd()); p.add_argument('--url',default=os.getenv('HELIX_URL','http://ars.sandbox:8008')); p.add_argument('--admin',default='dice'); p.add_argument('--confirm-sandbox',action='store_true'); p.add_argument('--write-tests',action='store_true'); p.add_argument('--report',type=Path,default=Path('/tmp/hlx-standup-access-0.10.67.json')); a=p.parse_args()
     if not a.confirm_sandbox: p.error('--confirm-sandbox required')
     root=a.root.resolve(); A=runpy.run_path(str(root/'tools/rls-admin.py')); seed=json.loads((root/'app/demo/fresh-rls-seeds.json').read_text()); accounts=seed['accounts']; rows=seed['rows']
     if len(accounts)!=2 or len({x.casefold() for x in [a.admin,*accounts]})!=3: p.error('Three distinct accounts required')
@@ -120,7 +120,7 @@ def main():
     try:
         sessions={u:c.login(u) for u in [a.admin,*accounts]}; s=Suite(c,sessions,a.admin)
         for u in sessions:
-            ctx=c.get(ACCESS+'/context',sessions[u]); assert ctx.get('release')=='0.10.60' and ctx.get('nativeLogin')==u and ctx.get('identityResolved') is True and ctx.get('nativeAdmin') is (u==a.admin), 'Wrong release or identity'
+            ctx=c.get(ACCESS+'/context',sessions[u]); assert ctx.get('release')=='0.10.67' and ctx.get('nativeLogin')==u and ctx.get('identityResolved') is True and ctx.get('nativeAdmin') is (u==a.admin), 'Wrong release or identity'
             s.result('Identity '+u,'PASS')
         def audit():
             x=c.get(RLS+'/status',sessions[a.admin]); s.check('21 ordinary native definition metadata',x.get('nativeWorkflowMetadata') is True and x.get('nativeDefinitions')=={k:True for k in A['KINDS']})
@@ -152,7 +152,7 @@ def main():
                     s.check(u+' server membership '+r['key'],code==200 and obj is not None and obj.get('member') is (u in r['readers']),d)
         s.section('Discovery and membership',discovery)
         for kind in ('Meeting','Meeting Participant Result','Help'):
-            s.result('Actual historical '+kind,'SKIP','No historical seed in 0.10.60; empty results cannot prove protection')
+            s.result('Actual historical '+kind,'SKIP','No historical seed in 0.10.67; empty results cannot prove protection')
         if not a.write_tests:
             for name in ('Settings PUT','Membership application','Avatar create/change/remove/cross-account'):s.result(name,'SKIP','Use --write-tests in disposable sandbox')
         else:
@@ -214,7 +214,7 @@ def main():
     # Explicit report path; create new file owner-only, refuse overwrite/symlinks.
     try:
         fd=os.open(a.report,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
-        with os.fdopen(fd,'w') as f:json.dump({'release':'0.10.60','writeTests':a.write_tests,'summary':dict(counts),'results':s.results},f,indent=2);f.write('\n')
+        with os.fdopen(fd,'w') as f:json.dump({'release':'0.10.67','writeTests':a.write_tests,'summary':dict(counts),'results':s.results},f,indent=2);f.write('\n')
         print('Report:',a.report)
     except FileExistsError:print('Report already exists; choose a different --report path. Console results retained.');return 2
     return 1 if any(counts[x] for x in ('FAIL','ERROR','BLOCKED')) else 0

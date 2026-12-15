@@ -1,0 +1,5 @@
+# Helix Standup 0.10.63
+
+## 0.10.63 — independent custom question configuration
+
+A licensed team member or administrator may enable custom questions directly, add/remove/reorder them, and return to a template. The native Profile field Custom Questions (536871092) stores plain text, one question per line (1–15 lines, maximum 250 characters per line). Custom mode clears Template Key; template mode clears custom text. The existing ON_UPDATE rule validates the full prospective configuration, current membership and absence of an open meeting. The Java RLS field allowlist matches the generated native permissions. Existing membership revision and ACL remain unchanged on question-only saves. The Event snapshot still contains individual Meeting Question records; historical meetings are not rewritten. Existing legacy question records remain for compatibility; the clean install requires no migration. Roster administration remains restricted. Optimistic reads do not guarantee concurrency isolation. Live BMC SDK compilation and execution remain to be tested.

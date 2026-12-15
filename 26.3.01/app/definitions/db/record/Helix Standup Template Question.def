@@ -42,6 +42,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -61,6 +69,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -650,6 +666,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -669,6 +693,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -718,6 +750,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -737,6 +777,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -786,6 +834,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -805,6 +861,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -854,6 +918,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -873,6 +945,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -922,6 +1002,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -941,6 +1029,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -990,6 +1086,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.IntegerFieldStorageType",
@@ -1009,6 +1113,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1053,6 +1165,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1072,6 +1192,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1121,6 +1249,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1140,6 +1276,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1189,6 +1333,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.IntegerFieldStorageType",
@@ -1208,6 +1360,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1252,6 +1412,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1271,6 +1439,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }
@@ -1320,6 +1496,14 @@ begin record definition
    definition     :             "name": "Standup Readers"
    definition     :           },
    definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
+   definition     :           },
+   definition     :           "type": "VIEW"
    definition     :         }
    definition     :       ],
    definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
@@ -1339,6 +1523,14 @@ begin record definition
    definition     :             "value": 60020,
    definition     :             "type": "GROUP",
    definition     :             "name": "Standup Readers"
+   definition     :           },
+   definition     :           "type": "VIEW"
+   definition     :         },
+   definition     :         {
+   definition     :           "ownerId": {
+   definition     :             "value": 0,
+   definition     :             "type": "GROUP",
+   definition     :             "name": "Public"
    definition     :           },
    definition     :           "type": "VIEW"
    definition     :         }

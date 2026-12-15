@@ -21,6 +21,7 @@ final class NativeMeetingStartSnapshot {
     private static final String NS = "com.hlx.standup:Helix Standup ";
     private static final int TEMPLATE = 536871004, CUSTOM = 536871005, RANDOM = 536871009,
             LAYOUT = 536871011, INACTIVE_PRESENT = 536871013;
+    static final int CUSTOM_QUESTIONS = 536871092;
 
     private final PilotStore store;
 
@@ -69,9 +70,12 @@ final class NativeMeetingStartSnapshot {
         if (random) Collections.shuffle(attendees, new java.util.Random(java.util.UUID.nameUUIDFromBytes(request.id().getBytes(java.nio.charset.StandardCharsets.UTF_8)).getMostSignificantBits()));
         String template = field(profile, TEMPLATE);
         boolean custom = NativeMeetingEventReader.flag(profile, CUSTOM);
+        String customText = field(profile, CUSTOM_QUESTIONS);
+        if (!customText.isEmpty() && (!custom || !template.isEmpty())) throw new Rejected("Conflicting question configuration");
         List<String> questions = custom
-                ? children("Profile Question", profile, C1, 15).stream().map(row -> field(row, QUESTION)).toList()
+                ? (!customText.isEmpty() ? customQuestions(customText) : children("Profile Question", profile, C1, 15).stream().map(row -> field(row, QUESTION)).toList())
                 : templateQuestions(template);
+        if (custom) template = "";
         boolean hasInactive = NativeMeetingEventReader.flag(profile, INACTIVE_PRESENT);
         List<String> inactive = children("Profile Inactive Member", profile, C2, 100)
                 .stream().map(row -> field(row, MID)).toList();
@@ -112,11 +116,39 @@ final class NativeMeetingStartSnapshot {
         return result;
     }
 
+    /** Plain native text, exactly one question per LF-separated line. */
+    static List<String> customQuestions(String raw) {
+        if (raw == null || raw.length()>3764) throw new Rejected("Invalid custom question list");
+        var questions=List.of(raw.split("\\n",-1));
+        if (questions.isEmpty() || questions.size()>15) throw new Rejected("Invalid custom question count");
+        for (String question:questions) {
+            text(question,250,true);
+            if (!question.equals(question.strip()) || question.chars().anyMatch(c->c<32 || c==127)) throw new Rejected("Invalid custom question line");
+        }
+        return questions;
+    }
+
+    /** Unlike legacy start fallback, selection requires one exact enabled template. */
+    void validateTemplate(String template) {
+        var rows = parents("Template", key(template));
+        if (rows.size() != 1 || !"TEMPLATE".equals(field(rows.get(0), CAT))
+                || !template.equals(field(rows.get(0), KEY)) || field(rows.get(0), REV).isBlank())
+            throw new Rejected("Question template unavailable");
+        var questions = templatePrompts(rows.get(0));
+        if (questions.isEmpty()) throw new Rejected("Question template is empty");
+        for (var question : questions) text(question, 250, true);
+    }
+
     private List<String> templateQuestions(String template) {
         var match = template.isEmpty() ? List.<RecordInstance>of() : parents("Template", template);
         if (match.isEmpty()) match = parents("Template", "STANDARD");
         if (match.size() != 1) throw new IllegalStateException("Meeting question template unavailable");
-        return children("Template Question", match.get(0), C1, 15).stream().map(row -> field(row, QUESTION)).toList();
+        return templatePrompts(match.get(0));
+    }
+
+    private List<String> templatePrompts(RecordInstance template) {
+        String raw=field(template,CUSTOM_QUESTIONS);
+        return raw.isEmpty()?children("Template Question",template,C1,15).stream().map(row->field(row,QUESTION)).toList():customQuestions(raw);
     }
 
     private String accountName(String login) {

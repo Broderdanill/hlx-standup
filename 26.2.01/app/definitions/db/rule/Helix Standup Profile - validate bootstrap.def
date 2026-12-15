@@ -1,0 +1,136 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Profile - validate bootstrap
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Profile - validate bootstrap",
+   definition     :   "tags": null,
+   definition     :   "description": "Current User initial team publication: derive ownership, initial self roster, initial profile, and public directory metadata. No elevated action.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID728254773F985F5D867F5CE45986",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 430
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "1 = 1"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Prepare Own Standup Team Bootstrap Row",
+   definition     :       "actionTypeName": "com.hlx.standup:Prepare Own Standup Team Bootstrap Row",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Bootstrap Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Description",
+   definition     :           "expression": "${actionResult.output.fieldDescription}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Key",
+   definition     :           "expression": "${actionResult.output.fieldKey}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Name",
+   definition     :           "expression": "${actionResult.output.fieldName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Category",
+   definition     :           "expression": "${actionResult.output.fieldCategory}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Scope Key",
+   definition     :           "expression": "${actionResult.output.fieldScope}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Enabled",
+   definition     :           "expression": "${actionResult.output.fieldEnabled}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Version",
+   definition     :           "expression": "${actionResult.output.fieldVersion}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Native Revision",
+   definition     :           "expression": "${actionResult.output.fieldRevision}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output.fieldReaders}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Team ID",
+   definition     :           "expression": "${actionResult.output.fieldTeam}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Custom Question Count",
+   definition     :           "expression": "${actionResult.output.fieldCount1}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Inactive Member Count",
+   definition     :           "expression": "${actionResult.output.fieldCount2}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Member Count",
+   definition     :           "expression": "${actionResult.output.fieldCount3}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Template ID",
+   definition     :           "expression": "${actionResult.output.fieldTemplate}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Use Custom Questions",
+   definition     :           "expression": "${actionResult.output.fieldCustom}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Timer Mode",
+   definition     :           "expression": "${actionResult.output.fieldTimer}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Timer Limit",
+   definition     :           "expression": "${actionResult.output.fieldLimit}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Timer Warning",
+   definition     :           "expression": "${actionResult.output.fieldWarning}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Randomize Speakers",
+   definition     :           "expression": "${actionResult.output.fieldRandom}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Allow Reordering",
+   definition     :           "expression": "${actionResult.output.fieldReorder}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Has Inactive List",
+   definition     :           "expression": "${actionResult.output.fieldHasInactive}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only inspection of a normal meeting created by the 0.10.60 UI.
+"""Read-only inspection of a normal meeting created by the 0.10.67 UI.
 After start, next, previous, end: inspect persisted events and
 children, command ownership/revisions, and RLS via native direct ID and DataPage.
 Does not start, retry, delete, or repair meetings. UI behavior is checked manually.
@@ -17,6 +17,9 @@ def main():
     p.add_argument('--admin',default='dice');p.add_argument('--member',default='test_user');p.add_argument('--other',default='test_user2')
     p.add_argument('--profile',choices=('ATLAS-DAILY','NOVA-DAILY'),required=True)
     p.add_argument('--meeting-id',help='Exact meeting key if more than one normal meeting was started')
+    expected=p.add_mutually_exclusive_group()
+    expected.add_argument('--expected-question',action='append',help='Expected custom question text, repeat in display order for each question')
+    expected.add_argument('--expected-template',choices=('STANDARD','SHORT','SUPPORT','SPRINT'),help='Verify start snapshot uses this actual seed template and questions')
     p.add_argument('--start-only',action='store_true',help='Check publication and RLS without requiring control actions')
     p.add_argument('--confirm-sandbox',action='store_true');a=p.parse_args()
     if not a.confirm_sandbox or len({a.admin.casefold(),a.member.casefold(),a.other.casefold()})!=3:p.error('Confirm disposable sandbox and three distinct accounts')
@@ -27,8 +30,8 @@ def main():
         sessions={}
         for u in (a.admin,a.member,a.other):
             sessions[u]=c.login(u);ctx=c.get(ACCESS+'/context',sessions[u]);admin=u==a.admin
-            if ctx.get('nativeAdmin') is not admin or ctx.get('release')!='0.10.60' or ctx.get('nativeLogin')!=u or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected role or release')
-            print('Context:',u,'release=0.10.60 administrator='+str(admin))
+            if ctx.get('nativeAdmin') is not admin or ctx.get('release')!='0.10.67' or ctx.get('nativeLogin')!=u or ctx.get('identityResolved') is not True:raise RuntimeError('Unexpected role or release')
+            print('Context:',u,'release=0.10.67 administrator='+str(admin))
         s=T['Suite'](c,sessions,a.admin);other_allowed=a.profile=='NOVA-DAILY'
         for u,expected in [(a.member,True),(a.other,other_allowed)]:
             if c.get(ACCESS+'/membership/'+a.profile,sessions[u]).get('member') is not expected:raise RuntimeError('Unexpected seed membership')
@@ -36,7 +39,7 @@ def main():
             code,rows,detail=s.page(a.admin,kind,q,','.join(map(str,fields)))
             if code!=200 or rows is None or len(rows)>=100:raise RuntimeError(kind+' read failed or ambiguous: '+detail)
             return rows
-        events_fields=[ID,DISPLAY,BY,KEY,CAT,SCOPE,ENABLED,REV,C1,C2,C3,TEAM,PROFILE,MEETING,ACTOR,TYPE,BASE]
+        events_fields=[ID,DISPLAY,BY,KEY,CAT,SCOPE,ENABLED,REV,C1,C2,C3,TEAM,PROFILE,MEETING,ACTOR,TYPE,BASE,536871004,536871005]
         q=qual(PROFILE,a.profile)+' AND '+qual(TYPE,'start')+' AND '+qual(CAT,'EVENT')
         if a.meeting_id:q+=' AND '+qual(MEETING,a.meeting_id)
         starts=page('Event',q,events_fields)
@@ -67,6 +70,18 @@ def main():
         print('Persisted event sequence:',', '.join(map(str,types)))
         s.check('Exactly one start',types.count('start')==1 and types[0]=='start')
         s.check('No pause/resume events',not any(x in ('pause','resume') for x in types))
+        if a.expected_template:
+            s.check('Expected start template',value(events[0],536871004)==a.expected_template)
+            import json
+            seeds=json.loads((HERE.parent/'app/demo/native-seeds.json').read_text())
+            expected_questions=sorted((int(x['536871040']),x['536871041']) for x in seeds['Template Question'] if x['536870916']==a.expected_template)
+            qs=page('Meeting Question',qual(SCOPE,str(value(events[0],KEY)))+' AND '+qual(REV,str(value(events[0],REV))),[POS,536871041])
+            s.check('Expected persisted meeting questions',sorted((int(value(x,POS)),value(x,536871041)) for x in qs)==expected_questions)
+        if a.expected_question:
+            if not 1<=len(a.expected_question)<=15 or any(not q.strip() or len(q)>250 or '\n' in q or '\r' in q for q in a.expected_question):raise RuntimeError('Invalid expected custom question set')
+            s.check('Custom question mode recorded',value(events[0],536871005) in (1,True,'1') and not value(events[0],536871004))
+            qs=page('Meeting Question',qual(SCOPE,str(value(events[0],KEY)))+' AND '+qual(REV,str(value(events[0],REV))),[POS,536871041])
+            s.check('Expected persisted custom question text/order',sorted((int(value(x,POS)),value(x,536871041)) for x in qs)==list(enumerate(a.expected_question)))
         if not a.start_only:
             required=['start','next','previous','end'];it=iter(types)
             s.check('Required lifecycle actions in sequence',all(any(v==x for v in it) for x in required));s.check('End is final event',types[-1]=='end')

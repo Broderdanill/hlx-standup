@@ -1,0 +1,51 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Template - validate native editor
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Template - validate native editor",
+   definition     :   "tags": null,
+   definition     :   "description": "Administrator-only native template editor; no private record access.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDC95786D22F175763A67657DBB2FF",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 430
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Template"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((OLDVALUE(${ruleContext.536870914}) != NEWVALUE(${ruleContext.536870914})) OR (OLDVALUE(${ruleContext.536870914}) = $\\NULL$ AND NEWVALUE(${ruleContext.536870914}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536870914}) != $\\NULL$ AND NEWVALUE(${ruleContext.536870914}) = $\\NULL$)) OR ((OLDVALUE(${ruleContext.536871092}) != NEWVALUE(${ruleContext.536871092})) OR (OLDVALUE(${ruleContext.536871092}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871092}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871092}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871092}) = $\\NULL$))"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Validate Standup Template Text",
+   definition     :       "actionTypeName": "com.hlx.standup:Validate Standup Template Text",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Template Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

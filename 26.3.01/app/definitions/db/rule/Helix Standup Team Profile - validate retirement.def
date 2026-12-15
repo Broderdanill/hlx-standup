@@ -1,0 +1,52 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Team Profile - validate retirement
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Team Profile - validate retirement",
+   definition     :   "tags": null,
+   definition     :   "description": "Current User authorizes logical removal; no elevated action or ACL inputs in this rule.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDE76449CBC9DF52BBAC3C68B7464C",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 435
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Team",
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((OLDVALUE(${ruleContext.536870919}) != NEWVALUE(${ruleContext.536870919})) OR (OLDVALUE(${ruleContext.536870919}) = $\\NULL$ AND NEWVALUE(${ruleContext.536870919}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536870919}) != $\\NULL$ AND NEWVALUE(${ruleContext.536870919}) = $\\NULL$))"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Validate Standup Retirement",
+   definition     :       "actionTypeName": "com.hlx.standup:Validate Standup Retirement",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Parent Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

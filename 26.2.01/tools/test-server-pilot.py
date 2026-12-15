@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""0.10.60 server transaction acceptance test, RX login variant.
+"""0.10.67 server transaction acceptance test, RX login variant.
 Sandbox only. Creates isolated PILOT records; successful and failed test scopes may remain.
 Does not mutate normal meetings, memberships, ACLs or definitions.
 No logout call: sessions expire according to Helix policy.
@@ -149,7 +149,7 @@ try:
  for session,login_name,admin_expected in ((admin,a.admin,True),(user,a.user,False)):
   code,b=request('/api/com.hlx.standup/server-access/context',session)
   assert_(code==200,'Context available for '+login_name);ctx=obj(b)
-  assert_(ctx.get('release')=='0.10.60' and ctx.get('nativeAdmin') is admin_expected and ctx.get('identityResolved') is True and ctx.get('nativeLogin')==login_name and ctx.get('identitySource')=='ExpressionService:$USER$','Correct verified 0.10.60 context for '+login_name)
+  assert_(ctx.get('release')=='0.10.67' and ctx.get('nativeAdmin') is admin_expected and ctx.get('identityResolved') is True and ctx.get('nativeLogin')==login_name and ctx.get('identitySource')=='ExpressionService:$USER$','Correct verified 0.10.67 context for '+login_name)
  scope='PILOT-'+uuid.uuid4().hex;path='/api/com.hlx.standup/server-pilot/'+scope
  print('Synthetic scope (retained for diagnostics): '+scope,flush=True)
  def command(t,ver,payload=None):return {'commandId':uuid.uuid4().hex,'expectedVersion':ver,'type':t,'payload':payload or {}}
@@ -173,29 +173,30 @@ try:
  for kind,field in (('State',536870913),('Speaker',536870916),('Question',536870916),('Topic',536870916)):
   code,b=native_rows(admin,kind,field,loser);assert_(code==200 and isinstance(obj(b).get('data'),list) and len(obj(b)['data'])==0,'No losing-command '+kind+' rows')
  code,b=request(path,admin);assert_(code==200 and obj(b)['version']==2,'No duplicate version after race')
- # Exercise actual persisted snapshots, including paused time, roster, topic and restart.
+ # Exercise actual persisted snapshots, including continuous time, roster, topic and restart.
  def step(t,ver,payload=None):
   code,b=request(path+'/command',admin,command(t,ver,payload));assert_(200<=code<300 and obj(b)['version']==ver+1,'Server command: '+t)
   state=obj(b)['state'];code,b=request(path,admin);assert_(code==200 and obj(b)['state']==state,'Readback: '+t);return state
  stale=command('next',1);code,b=request(path+'/command',admin,stale);assert_(exact_status(code,b,409),'Stale version rejected')
  code,b=request(path+'/command',admin,command('next',2,{'actor':'forged'}));assert_(exact_status(code,b,400),'Unexpected actor field rejected')
- paused=step('pause',2);assert_(paused['paused'] and paused['activeSince'] is None,'Timer paused')
- resumed=step('resume',3);assert_(not resumed['paused'] and resumed['activeSince'] is not None and resumed['speakers']==paused['speakers'],'Pause excluded from committed time')
- added=step('add',4,{'member':{'id':'guest','name':'Synthetic guest'}});assert_(len(added['speakers'])==3,'Late guest stored')
- absent=step('absent',5,{'id':'guest'});assert_(any(x['id']=='guest' and x['status']=='absent' for x in absent['speakers']),'Absence stored')
- returned=step('return',6,{'id':'guest'});assert_(any(x['id']=='guest' and x['status']=='waiting' for x in returned['speakers']),'Return stored')
+ for disabled in ('pause','resume'):
+  code,b=request(path+'/command',admin,command(disabled,2));assert_(exact_status(code,b,400),'Unsupported '+disabled+' rejected')
+ code,b=request(path,admin);assert_(code==200 and obj(b)['version']==2 and not obj(b)['state']['paused'],'Timer continues without a new revision')
+ added=step('add',2,{'member':{'id':'guest','name':'Synthetic guest'}});assert_(len(added['speakers'])==3,'Late guest stored')
+ absent=step('absent',3,{'id':'guest'});assert_(any(x['id']=='guest' and x['status']=='absent' for x in absent['speakers']),'Absence stored')
+ returned=step('return',4,{'id':'guest'});assert_(any(x['id']=='guest' and x['status']=='waiting' for x in returned['speakers']),'Return stored')
  # Simultaneous retries of exactly the same ID: one stored revision, every successful reply same receipt.
- same=command('topic',7,{'kind':'help','speakerId':'two','text':'Synthetic help','quick':True})
+ same=command('topic',5,{'kind':'help','speakerId':'two','text':'Synthetic help','quick':True})
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex: replies=list(ex.map(lambda _:request(path+'/command',admin,same),range(2)))
  assert_(any(200<=c<300 for c,_ in replies),'Same-ID concurrent request committed')
  committed=[obj(raw) for status,raw in replies if 200<=status<300]
- assert_(all(r.get('version')==8 and r.get('state')==committed[0].get('state') for r in committed),'All successful same-ID replies agree')
- code,b=request(path+'/command',admin,same);assert_(200<=code<300 and obj(b)['replayed'] and obj(b)['version']==8,'Same-ID retry returns original receipt')
- code,b=request(path,admin);assert_(code==200 and obj(b)['version']==8 and len(obj(b)['state']['topics'])==1,'Same-ID race stored one topic/revision')
- resolved=step('resolve',8,{'id':same['commandId'],'done':True});assert_(resolved['topics'][0]['done'] and not any(x['help'] for x in resolved['speakers']),'Help resolved')
- ended=step('end',9);assert_(ended['ended'] is not None and ended['activeSince'] is None,'End persisted')
- restarted=step('start',10,start['payload']);assert_(restarted['meeting']!=ended['meeting'] and not restarted['topics'],'Restart creates clean meeting')
- step('end',11)
+ assert_(all(r.get('version')==6 and r.get('state')==committed[0].get('state') for r in committed),'All successful same-ID replies agree')
+ code,b=request(path+'/command',admin,same);assert_(200<=code<300 and obj(b)['replayed'] and obj(b)['version']==6,'Same-ID retry returns original receipt')
+ code,b=request(path,admin);assert_(code==200 and obj(b)['version']==6 and len(obj(b)['state']['topics'])==1,'Same-ID race stored one topic/revision')
+ resolved=step('resolve',6,{'id':same['commandId'],'done':True});assert_(resolved['topics'][0]['done'] and not any(x['help'] for x in resolved['speakers']),'Help resolved')
+ ended=step('end',7);assert_(ended['ended'] is not None and ended['activeSince'] is None,'End persisted')
+ restarted=step('start',8,start['payload']);assert_(restarted['meeting']!=ended['meeting'] and not restarted['topics'],'Restart creates clean meeting')
+ step('end',9)
  rollback_scope='PILOT-rollback-'+uuid.uuid4().hex;rp='/api/com.hlx.standup/server-pilot/'+rollback_scope
  print('Synthetic rollback scope: '+rollback_scope,flush=True)
  rid=rollback_scope+'-receipt'
