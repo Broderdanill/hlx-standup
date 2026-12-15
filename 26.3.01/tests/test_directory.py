@@ -29,17 +29,17 @@ class Directory(unittest.TestCase):
  def test_metadata(self):
   p=DB/'record'/(S['PREFIX']+'Directory.def');d=S['parse'](p.read_text());self.assertEqual(d['securityLabels'],[]);self.assertFalse(d['allowNonAdminToDeleteRecordInstances']);self.assertEqual({f['id'] for f in d['fieldDefinitions'] if f['id']>=536870000},G['DIR_FIELDS']-{1,379});self.assertTrue(all(not f['anyUserAllowedToSubmit'] for f in d['fieldDefinitions']));self.assertEqual({f['id'] for f in d['fieldDefinitions'] if any(x['ownerId']['value']==0 and x['type']=='VIEW' for x in f['permissions'])},G['DIR_FIELDS']);self.assertTrue(all(x['ownerId']['value']==1 or x['ownerId']['value']==0 and x['type']=='VIEW' for f in d['fieldDefinitions'] for x in f['permissions']));
   name,m,rows=G['seed_signature'](p.with_suffix('.data').read_text());expected=[]
-  for kind in ('Team','Profile'):
+  for kind in ('Team','Profile','Template'):
    _,_,data=G['seed_signature']((DB/'record'/(S['PREFIX']+kind+'.data')).read_text());expected.extend((r[536870913],r[536870914],r[536870915],r[536870916],r[536870919]) for r in data)
-  self.assertEqual(len(rows),9);self.assertCountEqual(expected,[(r[536870913],r[536870914],r[536870915],r[536870916],r[536870919]) for r in rows]);self.assertNotIn(536871090,m.values());self.assertNotIn(536871000,m.values());self.assertIn(name+'\\',(DB/'container/com.hlx.standup.def').read_text())
-  rules=list((DB/'rule').glob('Directory -*.def'))+list((DB/'rule').glob('Membership -*.def'));self.assertEqual(len(rules),4)
+  self.assertEqual(len(rows),len(expected));self.assertCountEqual(expected,[(r[536870913],r[536870914],r[536870915],r[536870916],r[536870919]) for r in rows]);self.assertNotIn(536871090,m.values());self.assertNotIn(536871000,m.values());self.assertIn(name+'\\',(DB/'container/com.hlx.standup.def').read_text())
+  rules=list((DB/'rule').glob('Helix Standup Directory -*.def'))+list((DB/'rule').glob('Helix Standup Membership -*.def'));self.assertEqual(len(rules),4)
   for p in rules:
    d=S['parse'](p.read_text());self.assertIn(d['name']+'\\',(DB/'container/com.hlx.standup.def').read_text());self.assertEqual(d['actions'][0]['outputMap'],[]);self.assertIsNone(d['actions'][0]['runAsUser']);self.assertTrue(d['isEnabled'])
   request=S['parse']((DB/'record'/(S['PREFIX']+'Membership Request.def')).read_text())
   fields={f['id']:f for f in request['fieldDefinitions']}
   self.assertTrue(fields[2]['anyUserAllowedToSubmit'])
   self.assertFalse(fields[536871090]['anyUserAllowedToSubmit'])
-  validate=S['parse']((DB/'rule'/'Membership - validate on create.def').read_text())
+  validate=S['parse']((DB/'rule'/'Helix Standup Membership - validate on create.def').read_text())
   self.assertEqual(validate['qualification']['expression'],'1 = 1')
   ast.parse((R/'tools/test-directory-join.py').read_text())
  def test_java(self):

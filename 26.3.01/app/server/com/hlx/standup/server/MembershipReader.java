@@ -50,7 +50,15 @@ final class MembershipReader {
     TeamReaders teamReaders(String team){
         key(team);var t=parent("Team",team,"TEAM");if(t==null)throw new IllegalStateException("Team unavailable");
         var ps=profiles(team);Set<String> logins=new TreeSet<>();
-        for(var p:ps)logins.addAll(roster(team,p,t));
+        // Profiles without an explicit roster share the same team revision.
+        // Reuse only within this call; never cache membership between requests.
+        Set<String> inherited=null;
+        for(var p:ps){
+            if(field(p,C3).isEmpty()){
+                if(inherited==null)inherited=roster(team,p,t);
+                logins.addAll(inherited);
+            }else logins.addAll(roster(team,p,t));
+        }
         var profileRevisions=versions(ps);
         var t2=parent("Team",team,"TEAM");
         if(t2==null||!field(t,REV).equals(field(t2,REV))||!profileRevisions.equals(versions(profiles(team))))

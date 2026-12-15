@@ -1,0 +1,128 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Direct Participant - validate
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Direct Participant - validate",
+   definition     :   "tags": null,
+   definition     :   "description": "Isolated direct start; trusted validation before native writes.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID8FB6808EE5CA53F39E86802FAE76",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 440
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Direct Participant"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "1 = 1"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Prepare Direct Meeting Child",
+   definition     :       "actionTypeName": "com.hlx.standup:Prepare Direct Meeting Child",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Child Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Key",
+   definition     :           "expression": "${actionResult.output.f536870913}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Name",
+   definition     :           "expression": "${actionResult.output.f536870914}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Category",
+   definition     :           "expression": "${actionResult.output.f536870915}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Scope Key",
+   definition     :           "expression": "${actionResult.output.f536870916}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Team ID",
+   definition     :           "expression": "${actionResult.output.f536871016}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Profile ID",
+   definition     :           "expression": "${actionResult.output.f536871017}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting ID",
+   definition     :           "expression": "${actionResult.output.f536871019}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Native Revision",
+   definition     :           "expression": "${actionResult.output.f536871000}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Version",
+   definition     :           "expression": "${actionResult.output.f536870918}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Enabled",
+   definition     :           "expression": "${actionResult.output.f536870919}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Position",
+   definition     :           "expression": "${actionResult.output.f536871040}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Member ID",
+   definition     :           "expression": "${actionResult.output.f536871037}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Full Name",
+   definition     :           "expression": "${actionResult.output.f536871038}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Member Login",
+   definition     :           "expression": "${actionResult.output.f536871039}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Participant Status",
+   definition     :           "expression": "${actionResult.output.f536871050}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Speaking Duration Milliseconds",
+   definition     :           "expression": "${actionResult.output.f536871062}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Speaking Duration Seconds",
+   definition     :           "expression": "${actionResult.output.f536871051}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Needs Help",
+   definition     :           "expression": "${actionResult.output.f536871052}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output.f536871090}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

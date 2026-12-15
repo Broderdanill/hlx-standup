@@ -1,0 +1,858 @@
+begin process definition
+   name           : com.hlx.standup:Helix Standup Process admitted meeting command
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "tags": null,
+   definition     :   "description": "Explicit Current User process for admitted meeting commands. Native ON_CREATE Rules derive all protected fields, and publish Event only after exact command-scoped children exist. No AFTER_CREATE or administrative write task.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "artifacts": [],
+   definition     :   "runAsUser": true,
+   definition     :   "synchronous": true,
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "name": "com.hlx.standup:Helix Standup Process admitted meeting command",
+   definition     :   "guid": "rx-cb07c7d8-70dc-5d8d-9699-31953e0f1819",
+   definition     :   "permissions": [
+   definition     :     {
+   definition     :       "ownerId": {
+   definition     :         "value": 0,
+   definition     :         "type": "GROUP",
+   definition     :         "name": "Public"
+   definition     :       },
+   definition     :       "type": "EXECUTE"
+   definition     :     }
+   definition     :   ],
+   definition     :   "isEnabled": true,
+   definition     :   "outputParams": [],
+   definition     :   "localVariables": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Position participants",
+   definition     :       "tags": null,
+   definition     :       "description": "",
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "id": 536870920,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": null,
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": null,
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": true,
+   definition     :       "allowOtherPropertiesOverlay": true,
+   definition     :       "auditOption": null,
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 0,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Position questions",
+   definition     :       "tags": null,
+   definition     :       "description": "",
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "id": 536870921,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": null,
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": null,
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": true,
+   definition     :       "allowOtherPropertiesOverlay": true,
+   definition     :       "auditOption": null,
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 0,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Position inactive",
+   definition     :       "tags": null,
+   definition     :       "description": "",
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "id": 536870922,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": null,
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": null,
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": true,
+   definition     :       "allowOtherPropertiesOverlay": true,
+   definition     :       "auditOption": null,
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 0,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Position reorder",
+   definition     :       "tags": null,
+   definition     :       "description": "",
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "id": 536870923,
+   definition     :       "fieldOption": "OPTIONAL",
+   definition     :       "permissions": null,
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": null,
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": true,
+   definition     :       "allowOtherPropertiesOverlay": true,
+   definition     :       "auditOption": null,
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 0,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     }
+   definition     :   ],
+   definition     :   "contextKeyParam": "Command Key",
+   definition     :   "flowElements": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.StartEventDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Start",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-15e31475-ddc3-54ca-9a76-dc5231dfdfd4"
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Plan own meeting publication",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-db35d7d4-0af6-5294-955f-59216fd1b897",
+   definition     :       "multiInstanceLoopDefinition": null,
+   definition     :       "actionTypeName": "com.hlx.standup:Plan Own Meeting Publication",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Command Key",
+   definition     :           "expression": "${processContext.536870912}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": true
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SubProcessDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Loop Meeting Participant",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-739cb5da-910d-54f9-a5ff-b3769fd00e53",
+   definition     :       "multiInstanceLoopDefinition": {
+   definition     :         "isSequential": true,
+   definition     :         "loopDataInputRef": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.participants}",
+   definition     :         "inputDataItem": "Position participants",
+   definition     :         "completionCondition": null
+   definition     :       },
+   definition     :       "flowElements": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.StartEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Start",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-bf281eb4-f2fb-5452-9175-67224c889462"
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Create Meeting Participant",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-7b2ecf85-e5ac-5e3d-9e27-ff030c323cb0",
+   definition     :           "multiInstanceLoopDefinition": null,
+   definition     :           "actionTypeName": "createRecord",
+   definition     :           "inputMap": [
+   definition     :             {
+   definition     :               "assignTarget": "recordDefinitionName",
+   definition     :               "expression": "\"AHJCIJMFAJINFOFEIFJDCNCIAEBLDHBA\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"2\"]",
+   definition     :               "expression": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.actor}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"8\"]",
+   definition     :               "expression": "\"Native meeting publication\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536870916\"]",
+   definition     :               "expression": "${processContext.536870912}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536871040\"]",
+   definition     :               "expression": "${processContext.536870920}"
+   definition     :             }
+   definition     :           ],
+   definition     :           "outputMap": [],
+   definition     :           "runAsUser": true
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.EndEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "End",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-5627aa42-6938-5142-9af4-1f1bc91fcf2f",
+   definition     :           "event": null
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-1b1e863e-5ff4-55e8-993d-0efd69b323b7",
+   definition     :           "sourceNode": "rx-bf281eb4-f2fb-5452-9175-67224c889462",
+   definition     :           "targetNode": "rx-7b2ecf85-e5ac-5e3d-9e27-ff030c323cb0",
+   definition     :           "condition": ""
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-4f67deeb-d0a6-5f7a-9aa7-2cd65ab97a79",
+   definition     :           "sourceNode": "rx-7b2ecf85-e5ac-5e3d-9e27-ff030c323cb0",
+   definition     :           "targetNode": "rx-5627aa42-6938-5142-9af4-1f1bc91fcf2f",
+   definition     :           "condition": ""
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"cells\":[{\"id\":\"bf281eb4-f2fb-5452-9175-67224c889462\",\"position\":{\"x\":325,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.StartEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"},{\"id\":\"7b2ecf85-e5ac-5e3d-9e27-ff030c323cb0\",\"position\":{\"x\":380,\"y\":135},\"size\":{\"width\":132,\"height\":60},\"type\":\"rx.ProcessActions.createRecord\",\"z\":10,\"content\":\"Create Meeting Participant\",\"parent\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"},{\"id\":\"5627aa42-6938-5142-9af4-1f1bc91fcf2f\",\"position\":{\"x\":540,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.EndEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"},{\"id\":\"1b1e863e-5ff4-55e8-993d-0efd69b323b7\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"bf281eb4-f2fb-5452-9175-67224c889462\"},\"target\":{\"id\":\"7b2ecf85-e5ac-5e3d-9e27-ff030c323cb0\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"},{\"id\":\"4f67deeb-d0a6-5f7a-9aa7-2cd65ab97a79\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"7b2ecf85-e5ac-5e3d-9e27-ff030c323cb0\"},\"target\":{\"id\":\"5627aa42-6938-5142-9af4-1f1bc91fcf2f\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"}]}",
+   definition     :       "artifacts": []
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SubProcessDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Loop Meeting Question",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-93bbb22c-db3b-55fa-9288-5dd72fa840e5",
+   definition     :       "multiInstanceLoopDefinition": {
+   definition     :         "isSequential": true,
+   definition     :         "loopDataInputRef": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.questions}",
+   definition     :         "inputDataItem": "Position questions",
+   definition     :         "completionCondition": null
+   definition     :       },
+   definition     :       "flowElements": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.StartEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Start",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-76d5a5b8-2ae8-5a59-8eae-42aea03f9bc4"
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Create Meeting Question",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-2ea75c7a-0b65-5399-9400-ca906e5bd2ea",
+   definition     :           "multiInstanceLoopDefinition": null,
+   definition     :           "actionTypeName": "createRecord",
+   definition     :           "inputMap": [
+   definition     :             {
+   definition     :               "assignTarget": "recordDefinitionName",
+   definition     :               "expression": "\"BMDBFMMNLMLDFDGEJCOCFBAIFLHHFCFC\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"2\"]",
+   definition     :               "expression": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.actor}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"8\"]",
+   definition     :               "expression": "\"Native meeting publication\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536870916\"]",
+   definition     :               "expression": "${processContext.536870912}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536871040\"]",
+   definition     :               "expression": "${processContext.536870921}"
+   definition     :             }
+   definition     :           ],
+   definition     :           "outputMap": [],
+   definition     :           "runAsUser": true
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.EndEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "End",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-4e60fcd5-d66b-5313-849e-b837ae11d76a",
+   definition     :           "event": null
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-dd8c540b-8ec1-504d-a047-d402023cf8e3",
+   definition     :           "sourceNode": "rx-76d5a5b8-2ae8-5a59-8eae-42aea03f9bc4",
+   definition     :           "targetNode": "rx-2ea75c7a-0b65-5399-9400-ca906e5bd2ea",
+   definition     :           "condition": ""
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-ad9d137d-5886-5712-bad7-05222cdbea71",
+   definition     :           "sourceNode": "rx-2ea75c7a-0b65-5399-9400-ca906e5bd2ea",
+   definition     :           "targetNode": "rx-4e60fcd5-d66b-5313-849e-b837ae11d76a",
+   definition     :           "condition": ""
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"cells\":[{\"id\":\"76d5a5b8-2ae8-5a59-8eae-42aea03f9bc4\",\"position\":{\"x\":635,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.StartEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"},{\"id\":\"2ea75c7a-0b65-5399-9400-ca906e5bd2ea\",\"position\":{\"x\":690,\"y\":135},\"size\":{\"width\":132,\"height\":60},\"type\":\"rx.ProcessActions.createRecord\",\"z\":10,\"content\":\"Create Meeting Question\",\"parent\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"},{\"id\":\"4e60fcd5-d66b-5313-849e-b837ae11d76a\",\"position\":{\"x\":850,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.EndEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"},{\"id\":\"dd8c540b-8ec1-504d-a047-d402023cf8e3\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"76d5a5b8-2ae8-5a59-8eae-42aea03f9bc4\"},\"target\":{\"id\":\"2ea75c7a-0b65-5399-9400-ca906e5bd2ea\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"},{\"id\":\"ad9d137d-5886-5712-bad7-05222cdbea71\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"2ea75c7a-0b65-5399-9400-ca906e5bd2ea\"},\"target\":{\"id\":\"4e60fcd5-d66b-5313-849e-b837ae11d76a\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"}]}",
+   definition     :       "artifacts": []
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SubProcessDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Loop Meeting Inactive Member",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-ec77a360-baaf-5219-b787-1b69568a7330",
+   definition     :       "multiInstanceLoopDefinition": {
+   definition     :         "isSequential": true,
+   definition     :         "loopDataInputRef": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.inactive}",
+   definition     :         "inputDataItem": "Position inactive",
+   definition     :         "completionCondition": null
+   definition     :       },
+   definition     :       "flowElements": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.StartEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Start",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-08060dc5-0ee7-549a-afc6-798f084085ce"
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Create Meeting Inactive Member",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-8277ef28-e552-572a-b430-a093a5a6c321",
+   definition     :           "multiInstanceLoopDefinition": null,
+   definition     :           "actionTypeName": "createRecord",
+   definition     :           "inputMap": [
+   definition     :             {
+   definition     :               "assignTarget": "recordDefinitionName",
+   definition     :               "expression": "\"KIHNKLHLMKJGFCHNJNKKJIKAPBOKOFDD\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"2\"]",
+   definition     :               "expression": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.actor}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"8\"]",
+   definition     :               "expression": "\"Native meeting publication\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536870916\"]",
+   definition     :               "expression": "${processContext.536870912}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536871040\"]",
+   definition     :               "expression": "${processContext.536870922}"
+   definition     :             }
+   definition     :           ],
+   definition     :           "outputMap": [],
+   definition     :           "runAsUser": true
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.EndEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "End",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-2668a639-6392-5d1a-9272-c33e680b3c3a",
+   definition     :           "event": null
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-d17e68b7-5ab5-5a9c-b328-de974e555a7a",
+   definition     :           "sourceNode": "rx-08060dc5-0ee7-549a-afc6-798f084085ce",
+   definition     :           "targetNode": "rx-8277ef28-e552-572a-b430-a093a5a6c321",
+   definition     :           "condition": ""
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-a983131d-4b20-56f8-9b6a-ff9490d76f25",
+   definition     :           "sourceNode": "rx-8277ef28-e552-572a-b430-a093a5a6c321",
+   definition     :           "targetNode": "rx-2668a639-6392-5d1a-9272-c33e680b3c3a",
+   definition     :           "condition": ""
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"cells\":[{\"id\":\"08060dc5-0ee7-549a-afc6-798f084085ce\",\"position\":{\"x\":945,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.StartEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"ec77a360-baaf-5219-b787-1b69568a7330\"},{\"id\":\"8277ef28-e552-572a-b430-a093a5a6c321\",\"position\":{\"x\":1000,\"y\":135},\"size\":{\"width\":132,\"height\":60},\"type\":\"rx.ProcessActions.createRecord\",\"z\":10,\"content\":\"Create Meeting Inactive Member\",\"parent\":\"ec77a360-baaf-5219-b787-1b69568a7330\"},{\"id\":\"2668a639-6392-5d1a-9272-c33e680b3c3a\",\"position\":{\"x\":1160,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.EndEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"ec77a360-baaf-5219-b787-1b69568a7330\"},{\"id\":\"d17e68b7-5ab5-5a9c-b328-de974e555a7a\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"08060dc5-0ee7-549a-afc6-798f084085ce\"},\"target\":{\"id\":\"8277ef28-e552-572a-b430-a093a5a6c321\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"ec77a360-baaf-5219-b787-1b69568a7330\"},{\"id\":\"a983131d-4b20-56f8-9b6a-ff9490d76f25\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"8277ef28-e552-572a-b430-a093a5a6c321\"},\"target\":{\"id\":\"2668a639-6392-5d1a-9272-c33e680b3c3a\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"ec77a360-baaf-5219-b787-1b69568a7330\"}]}",
+   definition     :       "artifacts": []
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SubProcessDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Loop Meeting Reorder Item",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-d02055d1-5834-5b4b-9c45-846dea1eee2f",
+   definition     :       "multiInstanceLoopDefinition": {
+   definition     :         "isSequential": true,
+   definition     :         "loopDataInputRef": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.reorder}",
+   definition     :         "inputDataItem": "Position reorder",
+   definition     :         "completionCondition": null
+   definition     :       },
+   definition     :       "flowElements": [
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.StartEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Start",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-c6456aa5-5544-5690-9960-b1c5c02924ef"
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Create Meeting Reorder Item",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-6b2a111b-3a9d-5d80-9c41-e6f8420b5725",
+   definition     :           "multiInstanceLoopDefinition": null,
+   definition     :           "actionTypeName": "createRecord",
+   definition     :           "inputMap": [
+   definition     :             {
+   definition     :               "assignTarget": "recordDefinitionName",
+   definition     :               "expression": "\"MPMKHIPADOEAFLCPKOCDENNAGCDICGLG\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"2\"]",
+   definition     :               "expression": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.actor}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"8\"]",
+   definition     :               "expression": "\"Native meeting publication\""
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536870916\"]",
+   definition     :               "expression": "${processContext.536870912}"
+   definition     :             },
+   definition     :             {
+   definition     :               "assignTarget": "values[\"536871040\"]",
+   definition     :               "expression": "${processContext.536870923}"
+   definition     :             }
+   definition     :           ],
+   definition     :           "outputMap": [],
+   definition     :           "runAsUser": true
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.EndEventDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "End",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-c4070ad7-efe8-5149-9814-5a1f5cca7212",
+   definition     :           "event": null
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-b72bcc20-7b7f-5395-9a36-1e44f183e71c",
+   definition     :           "sourceNode": "rx-c6456aa5-5544-5690-9960-b1c5c02924ef",
+   definition     :           "targetNode": "rx-6b2a111b-3a9d-5d80-9c41-e6f8420b5725",
+   definition     :           "condition": ""
+   definition     :         },
+   definition     :         {
+   definition     :           "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :           "lastUpdateTime": 1794830000000,
+   definition     :           "lastChangedBy": "ARSERVER",
+   definition     :           "owner": "ARSERVER",
+   definition     :           "name": "Sequence Flow",
+   definition     :           "tags": null,
+   definition     :           "description": null,
+   definition     :           "overlayGroupId": null,
+   definition     :           "internal": false,
+   definition     :           "guid": "rx-5ea1713d-1a7e-5f26-b8c3-23f1c5176f49",
+   definition     :           "sourceNode": "rx-6b2a111b-3a9d-5d80-9c41-e6f8420b5725",
+   definition     :           "targetNode": "rx-c4070ad7-efe8-5149-9814-5a1f5cca7212",
+   definition     :           "condition": ""
+   definition     :         }
+   definition     :       ],
+   definition     :       "layout": "{\"cells\":[{\"id\":\"c6456aa5-5544-5690-9960-b1c5c02924ef\",\"position\":{\"x\":1255,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.StartEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"},{\"id\":\"6b2a111b-3a9d-5d80-9c41-e6f8420b5725\",\"position\":{\"x\":1310,\"y\":135},\"size\":{\"width\":132,\"height\":60},\"type\":\"rx.ProcessActions.createRecord\",\"z\":10,\"content\":\"Create Meeting Reorder Item\",\"parent\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"},{\"id\":\"c4070ad7-efe8-5149-9814-5a1f5cca7212\",\"position\":{\"x\":1470,\"y\":150},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.EndEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}},\"parent\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"},{\"id\":\"b72bcc20-7b7f-5395-9a36-1e44f183e71c\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"c6456aa5-5544-5690-9960-b1c5c02924ef\"},\"target\":{\"id\":\"6b2a111b-3a9d-5d80-9c41-e6f8420b5725\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"},{\"id\":\"5ea1713d-1a7e-5f26-b8c3-23f1c5176f49\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"6b2a111b-3a9d-5d80-9c41-e6f8420b5725\"},\"target\":{\"id\":\"c4070ad7-efe8-5149-9814-5a1f5cca7212\"},\"type\":\"rx.SequenceFlow\",\"z\":11,\"parent\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"}]}",
+   definition     :       "artifacts": []
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Create Event",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-0907710d-d141-5bd8-bb3a-cd8966063482",
+   definition     :       "multiInstanceLoopDefinition": null,
+   definition     :       "actionTypeName": "createRecord",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "recordDefinitionName",
+   definition     :           "expression": "\"NJLIOLLLPFOMIDICOKLLOLNIEOGENLFI\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "values[\"2\"]",
+   definition     :           "expression": "${activityResults.rx-db35d7d4-0af6-5294-955f-59216fd1b897.output.actor}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "values[\"8\"]",
+   definition     :           "expression": "\"Native meeting publication\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "values[\"536870913\"]",
+   definition     :           "expression": "${processContext.536870912}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": true
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.EndEventDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "End",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-ffe5fc3e-0820-548a-ad57-27aef7210745",
+   definition     :       "event": null
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-ebc3d918-5668-5215-8979-ad787407e7b1",
+   definition     :       "sourceNode": "rx-15e31475-ddc3-54ca-9a76-dc5231dfdfd4",
+   definition     :       "targetNode": "rx-db35d7d4-0af6-5294-955f-59216fd1b897",
+   definition     :       "condition": ""
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-f667e1f8-64e3-5cb4-9c2e-31d9ceba5663",
+   definition     :       "sourceNode": "rx-db35d7d4-0af6-5294-955f-59216fd1b897",
+   definition     :       "targetNode": "rx-739cb5da-910d-54f9-a5ff-b3769fd00e53",
+   definition     :       "condition": ""
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-cb5fdab1-e71c-55a0-af0a-ef3b59b699b8",
+   definition     :       "sourceNode": "rx-739cb5da-910d-54f9-a5ff-b3769fd00e53",
+   definition     :       "targetNode": "rx-93bbb22c-db3b-55fa-9288-5dd72fa840e5",
+   definition     :       "condition": ""
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-c2a9c862-2f08-5a0d-827a-763d4cb6d999",
+   definition     :       "sourceNode": "rx-93bbb22c-db3b-55fa-9288-5dd72fa840e5",
+   definition     :       "targetNode": "rx-ec77a360-baaf-5219-b787-1b69568a7330",
+   definition     :       "condition": ""
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-67c104f5-e28b-5b75-acb8-3d203df66cc8",
+   definition     :       "sourceNode": "rx-ec77a360-baaf-5219-b787-1b69568a7330",
+   definition     :       "targetNode": "rx-d02055d1-5834-5b4b-9c45-846dea1eee2f",
+   definition     :       "condition": ""
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-3a5e7f0f-ff35-57f8-b51e-950c09c82aba",
+   definition     :       "sourceNode": "rx-d02055d1-5834-5b4b-9c45-846dea1eee2f",
+   definition     :       "targetNode": "rx-0907710d-d141-5bd8-bb3a-cd8966063482",
+   definition     :       "condition": ""
+   definition     :     },
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "ARSERVER",
+   definition     :       "name": "Sequence Flow",
+   definition     :       "tags": null,
+   definition     :       "description": null,
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "guid": "rx-cd854694-dab4-58e4-981e-541cd46210e4",
+   definition     :       "sourceNode": "rx-0907710d-d141-5bd8-bb3a-cd8966063482",
+   definition     :       "targetNode": "rx-ffe5fc3e-0820-548a-ad57-27aef7210745",
+   definition     :       "condition": ""
+   definition     :     }
+   definition     :   ],
+   definition     :   "inputParams": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition",
+   definition     :       "lastUpdateTime": 1794830000000,
+   definition     :       "lastChangedBy": "ARSERVER",
+   definition     :       "owner": "com.hlx",
+   definition     :       "name": "Command Key",
+   definition     :       "tags": null,
+   definition     :       "description": "",
+   definition     :       "overlayGroupId": null,
+   definition     :       "internal": false,
+   definition     :       "id": 536870912,
+   definition     :       "fieldOption": "REQUIRED",
+   definition     :       "permissions": null,
+   definition     :       "storageTypeClass": "com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType",
+   definition     :       "fieldTypeName": "com.bmc.arsys.rx.services.record.domain.DefaultFieldType",
+   definition     :       "isInherited": false,
+   definition     :       "explicitPermissions": null,
+   definition     :       "overlayDescriptor": null,
+   definition     :       "fieldMapping": null,
+   definition     :       "allowPermissionsOverlay": true,
+   definition     :       "allowOtherPropertiesOverlay": true,
+   definition     :       "auditOption": null,
+   definition     :       "allowPermissionsEdit": false,
+   definition     :       "maxLength": 90,
+   definition     :       "defaultValue": null,
+   definition     :       "searchDefinition": null,
+   definition     :       "namedListDefinition": null,
+   definition     :       "shouldPersistEncrypted": false,
+   definition     :       "shouldPersistHashed": false,
+   definition     :       "associationGuid": null,
+   definition     :       "pattern": null,
+   definition     :       "indirectLocalizableDefinition": null,
+   definition     :       "anyUserAllowedToSubmit": false
+   definition     :     }
+   definition     :   ],
+   definition     :   "layout": "{\"cells\":[{\"id\":\"15e31475-ddc3-54ca-9a76-dc5231dfdfd4\",\"position\":{\"x\":40,\"y\":135},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.StartEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}}},{\"id\":\"db35d7d4-0af6-5294-955f-59216fd1b897\",\"position\":{\"x\":120,\"y\":120},\"size\":{\"width\":132,\"height\":60},\"type\":\"rx.ProcessAction\",\"z\":10,\"content\":\"Plan own meeting publication\"},{\"id\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\",\"position\":{\"x\":310,\"y\":60},\"size\":{\"width\":280,\"height\":180},\"type\":\"rx.SubProcess\",\"z\":10,\"collapsedSize\":{\"width\":90,\"height\":60},\"content\":\"Loop Meeting Participant\",\"expanded\":true},{\"id\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\",\"position\":{\"x\":620,\"y\":60},\"size\":{\"width\":280,\"height\":180},\"type\":\"rx.SubProcess\",\"z\":10,\"collapsedSize\":{\"width\":90,\"height\":60},\"content\":\"Loop Meeting Question\",\"expanded\":true},{\"id\":\"ec77a360-baaf-5219-b787-1b69568a7330\",\"position\":{\"x\":930,\"y\":60},\"size\":{\"width\":280,\"height\":180},\"type\":\"rx.SubProcess\",\"z\":10,\"collapsedSize\":{\"width\":90,\"height\":60},\"content\":\"Loop Meeting Inactive Member\",\"expanded\":true},{\"id\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\",\"position\":{\"x\":1240,\"y\":60},\"size\":{\"width\":280,\"height\":180},\"type\":\"rx.SubProcess\",\"z\":10,\"collapsedSize\":{\"width\":90,\"height\":60},\"content\":\"Loop Meeting Reorder Item\",\"expanded\":true},{\"id\":\"0907710d-d141-5bd8-bb3a-cd8966063482\",\"position\":{\"x\":1550,\"y\":120},\"size\":{\"width\":132,\"height\":60},\"type\":\"rx.ProcessActions.createRecord\",\"z\":10,\"content\":\"Create Event\"},{\"id\":\"ffe5fc3e-0820-548a-ad57-27aef7210745\",\"position\":{\"x\":1740,\"y\":135},\"size\":{\"width\":30,\"height\":30},\"type\":\"rx.EndEvent\",\"z\":10,\"attrs\":{\".label\":{\"text\":\"\"}}},{\"id\":\"ebc3d918-5668-5215-8979-ad787407e7b1\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"15e31475-ddc3-54ca-9a76-dc5231dfdfd4\"},\"target\":{\"id\":\"db35d7d4-0af6-5294-955f-59216fd1b897\"},\"type\":\"rx.SequenceFlow\",\"z\":11},{\"id\":\"f667e1f8-64e3-5cb4-9c2e-31d9ceba5663\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"db35d7d4-0af6-5294-955f-59216fd1b897\"},\"target\":{\"id\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"},\"type\":\"rx.SequenceFlow\",\"z\":11},{\"id\":\"cb5fdab1-e71c-55a0-af0a-ef3b59b699b8\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"739cb5da-910d-54f9-a5ff-b3769fd00e53\"},\"target\":{\"id\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"},\"type\":\"rx.SequenceFlow\",\"z\":11},{\"id\":\"c2a9c862-2f08-5a0d-827a-763d4cb6d999\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"93bbb22c-db3b-55fa-9288-5dd72fa840e5\"},\"target\":{\"id\":\"ec77a360-baaf-5219-b787-1b69568a7330\"},\"type\":\"rx.SequenceFlow\",\"z\":11},{\"id\":\"67c104f5-e28b-5b75-acb8-3d203df66cc8\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"ec77a360-baaf-5219-b787-1b69568a7330\"},\"target\":{\"id\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"},\"type\":\"rx.SequenceFlow\",\"z\":11},{\"id\":\"3a5e7f0f-ff35-57f8-b51e-950c09c82aba\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"d02055d1-5834-5b4b-9c45-846dea1eee2f\"},\"target\":{\"id\":\"0907710d-d141-5bd8-bb3a-cd8966063482\"},\"type\":\"rx.SequenceFlow\",\"z\":11},{\"id\":\"cd854694-dab4-58e4-981e-541cd46210e4\",\"flowType\":\"normal\",\"labels\":[{\"attrs\":{\"text\":{\"text\":\"\"}},\"position\":\"0.5\"}],\"source\":{\"id\":\"0907710d-d141-5bd8-bb3a-cd8966063482\"},\"target\":{\"id\":\"ffe5fc3e-0820-548a-ad57-27aef7210745\"},\"type\":\"rx.SequenceFlow\",\"z\":11}]}"
+   definition     : }
+end

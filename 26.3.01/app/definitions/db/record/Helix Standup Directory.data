@@ -60,6 +60,26 @@ begin schema data
    data           : _Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Descripti
    data           : on>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>ODJDNPHCELFAFHLGLBKNLDBNHBEHB
    data           : BG</f379_ID><f536870913_Key>ATLAS-SPRINT</f536870913_Key><f536870914_Name>Sprintavstämning</f536870914_Name><f536870915_Category>PROFIL
-   data           : E</f536870915_Category><f536870916_Scope_Key>ATLAS</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem></entryL
-   data           : ist>
+   data           : E</f536870915_Category><f536870916_Scope_Key>ATLAS</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entryIt
+   data           : em><f1_Display_ID>000000000000010</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Crea
+   data           : ted_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Da
+   data           : te><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listen
+   data           : ing><f379_ID>CCMDOLMLMAMNFAMMIMIKIACGKOHFLAG</f379_ID><f536870913_Key>STANDARD</f536870913_Key><f536870914_Name>Standard</f536870914_Na
+   data           : me><f536870915_Category>TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870919_Enabled>Y</f536870
+   data           : 919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000011</f1_Display_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>20
+   data           : 26-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-2
+   data           : 7T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Description><f16_Notifier_Listening>No
+   data           : t Listening</f16_Notifier_Listening><f379_ID>JFOBBOGAGIFOFNJELEEMPKPAJANCACD</f379_ID><f536870913_Key>SHORT</f536870913_Key><f536870914
+   data           : _Name>Kort standup</f536870914_Name><f536870915_Category>TEMPLATE</f536870915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_K
+   data           : ey><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000012</f1_Display_ID><f2_Created_By>Demo</
+   data           : f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><f5_Modified_By>Demo</f5_Modifi
+   data           : ed_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Description>Directory entry</f8_Descr
+   data           : iption><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>BFCHBBCBJFOHFLNDLJOGGDEEKLHHLNJ</f379_ID><f536870913_Key>
+   data           : SUPPORT</f536870913_Key><f536870914_Name>Support</f536870914_Name><f536870915_Category>TEMPLATE</f536870915_Category><f536870916_Scope_
+   data           : Key>GLOBAL</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem><entryItem><f1_Display_ID>000000000000013</f1_Di
+   data           : splay_ID><f2_Created_By>Demo</f2_Created_By><f3_Created_Date>2026-11-27T09:00:00+00:00</f3_Created_Date><f4_Assignee xsi:nil="true" /><
+   data           : f5_Modified_By>Demo</f5_Modified_By><f6_Modified_Date>2026-11-27T09:00:00+00:00</f6_Modified_Date><f7_Status>New</f7_Status><f8_Descrip
+   data           : tion>Directory entry</f8_Description><f16_Notifier_Listening>Not Listening</f16_Notifier_Listening><f379_ID>MLAPBNMNKGFMFEDGIJMCLFOCJLM
+   data           : AJPO</f379_ID><f536870913_Key>SPRINT</f536870913_Key><f536870914_Name>Sprintfokus</f536870914_Name><f536870915_Category>TEMPLATE</f5368
+   data           : 70915_Category><f536870916_Scope_Key>GLOBAL</f536870916_Scope_Key><f536870919_Enabled>Y</f536870919_Enabled></entryItem></entryList>
 end

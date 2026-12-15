@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read exact imported fixture Member Login values. Supports 0.10.26 and 0.10.34. No writes."""
+"""Read exact imported fixture Member Login values. Supports 0.10.26 and 0.10.60. No writes."""
 import argparse, hashlib, json, os, runpy, sys
 from pathlib import Path
 from urllib.parse import quote
@@ -48,7 +48,7 @@ def main():
     client=runpy.run_path(str(root/'tools/rls-admin.py'))['Client'](a.url);failed=0
     try:
         token=client.login(a.admin);ctx=client.get(ACCESS+'/context',token)
-        if ctx.get('nativeAdmin') is not True or ctx.get('release') not in ('0.10.26','0.10.34'):raise RuntimeError('Expected administrator on 0.10.26/27')
+        if ctx.get('nativeAdmin') is not True or ctx.get('release') not in ('0.10.26','0.10.60'):raise RuntimeError('Expected administrator on 0.10.26/27')
         print('Release:',ctx['release'],'— GET-only fixture check')
         for row in sorted(rows,key=lambda r:r[MID]):
             ident=row[379];mid=row[MID];team=row[SCOPE];exp=expected.get(mid)

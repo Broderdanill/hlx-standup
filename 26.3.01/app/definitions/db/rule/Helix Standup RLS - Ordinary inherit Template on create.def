@@ -1,0 +1,64 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup RLS - Ordinary inherit Template on create
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup RLS - Ordinary inherit Template on create",
+   definition     :   "tags": null,
+   definition     :   "description": "Copy existing trusted parent reader list on create, before native View/Edit rules. No membership recalculation or privilege elevation.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDBA97CFB4D9E05B499AA3EC5F482B",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 450
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Template Question"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((${ruleContext.536871090} = $\\NULL$) OR (${ruleContext.536871090} = \"\")) AND (${ruleContext.536871004} != $\\NULL$) AND (${ruleContext.536871004} != \"\")"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Read parent ACL",
+   definition     :       "actionTypeName": "getRecordsByQuery",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "queryExpression",
+   definition     :           "expression": "'536870913' = ${ruleContext.536871004} AND '536870919' = \"Y\" AND '536870915' = \"TEMPLATE\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "recordDefinitionName",
+   definition     :           "expression": "\"AHGOIDCGBCGJONGKBOKEGMDBGKFALPHN\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "fieldIDs",
+   definition     :           "expression": "\"379,536871090\""
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output[0].RLS Readers Input}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

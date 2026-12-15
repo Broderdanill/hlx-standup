@@ -13,3 +13,5 @@ declare module '@helix/platform/shared/components' {export class TextFormControl
 declare module '@angular/forms' {export class FormsModule {}}
 
 declare module '@angular/common/http' {import {Observable} from 'rxjs';export class HttpClient{get<T>(url:string,options?:any):Observable<T>;post<T>(url:string,body:any,options?:any):Observable<T>}}
+
+declare module '@helix/platform/view/actions' {import {Observable} from 'rxjs';export class RxLaunchProcessViewActionService {execute(p:{processDefinitionName:string;waitForProcessCompletion:boolean;actionProcessInputParams:Record<string,string>}):Observable<any>}}

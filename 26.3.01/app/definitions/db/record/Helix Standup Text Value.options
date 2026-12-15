@@ -1,0 +1,4 @@
+IgnoreRuleExecution=false
+DuplicateDataActionType=MERGE
+Name=com.hlx.standup\:Helix Standup Text Value
+ImportOrder=0

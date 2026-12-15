@@ -1,0 +1,64 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup RLS - Ordinary Edit replace on update
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup RLS - Ordinary Edit replace on update",
+   definition     :   "tags": null,
+   definition     :   "description": "Shared native ACL from administrator-only input. Never trust client ACL values.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDDAC26C2374F657679D8C5A28538F",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 520
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Team",
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((OLDVALUE(${ruleContext.536871090}) != NEWVALUE(${ruleContext.536871090})) OR (OLDVALUE(${ruleContext.536871090}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871090}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871090}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871090}) = $\\NULL$)) AND ((${ruleContext.536871090} != $\\NULL$) AND (${ruleContext.536871090} != \"\"))"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Set Security Label",
+   definition     :       "actionTypeName": "setSecurityLabel",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "securityLabel",
+   definition     :           "expression": "\"Standup Edit\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "userNames",
+   definition     :           "expression": "${ruleContext.536871090}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "appendExistingValues",
+   definition     :           "expression": "\"false\""
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

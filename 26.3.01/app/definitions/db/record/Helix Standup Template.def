@@ -1421,7 +1421,7 @@ begin record definition
    definition     :   "indexDefinitions": [
    definition     :     {
    definition     :       "indexName": "HS_16_01_IX",
-   definition     :       "unique": false,
+   definition     :       "unique": true,
    definition     :       "indexFieldIds": [
    definition     :         536870913
    definition     :       ],

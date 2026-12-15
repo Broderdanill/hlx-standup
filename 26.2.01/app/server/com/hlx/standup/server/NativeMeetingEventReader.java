@@ -130,7 +130,7 @@ final class NativeMeetingEventReader {
         return "1".equals(value) || "true".equalsIgnoreCase(value);
     }
 
-    private static long timestamp(String value) {
+    static long timestamp(String value) {
         if (value.matches("[0-9]{1,15}")) {
             long result = Long.parseLong(value);
             return result < 1_000_000_000_000L ? result * 1000 : result;

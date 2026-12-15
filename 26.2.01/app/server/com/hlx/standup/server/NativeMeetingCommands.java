@@ -15,11 +15,9 @@ final class NativeMeetingCommands {
     private static final Set<String> HISTORICAL = Set.of("resolve");
 
     private final PilotStore store;
-    private final NativeMeetingEventWriter writer;
 
     NativeMeetingCommands(PilotStore store) {
         this.store = store;
-        writer = new NativeMeetingEventWriter();
     }
 
     record Request(String id, String profile, String actor, String meeting, String type, String base,
@@ -29,6 +27,7 @@ final class NativeMeetingCommands {
             key(profile);
             text(actor, 150, true);
             key(meeting);
+            if(meeting.startsWith("STATE-")) throw new Rejected("Reserved meeting key namespace");
         }
     }
 
@@ -40,7 +39,20 @@ final class NativeMeetingCommands {
         }
     }
 
-    String start(Request request, List<NativeMeetingStartSnapshot.Selection> attendance) {
+    /** Rule admission under the authenticated caller; no record writes.
+     * Execution repeats validation against the committed state. */
+    void validateAdmission(Request request, Map<String,Object> input) {
+        var history = current(request);
+        if ("start".equals(request.type())) {
+            history.startPredecessor();
+            // Attendance syntax is checked by the intake service; full snapshot is
+            // resolved by the processor under its existing protected context.
+            return;
+        }
+        prepareControl(request, input, history);
+    }
+
+    MeetingEventRows.Batch planStart(Request request, List<NativeMeetingStartSnapshot.Selection> attendance) {
         if (!"start".equals(request.type())) throw new Rejected("Invalid start command");
         var history = current(request);
         var event = row(request, history.startPredecessor());
@@ -52,14 +64,35 @@ final class NativeMeetingCommands {
         var values = Map.<String,Object>of("name", snapshot.settings().meetingName(), "members", members,
                 "questions", snapshot.questions(), "reorder", snapshot.settings().reorder());
         history.admit(admission(event, values));
-        writer.append(MeetingEventRows.start(event, snapshot.settings(), snapshot.attendees(), snapshot.questions()),
-                request.expected());
-        return event.id();
+        return stage(MeetingEventRows.start(event, snapshot.settings(), snapshot.attendees(), snapshot.questions()), request);
     }
 
-    String applyControl(Request request, Map<String,Object> input) {
+    MeetingEventRows.Batch planControl(Request request, Map<String,Object> input) {
         if ("start".equals(request.type())) throw new Rejected("Start snapshot is required");
         var history = current(request);
+        var values = prepareControl(request, input, history);
+        var event = row(request, request.base());
+        return stage(MeetingEventRows.action(event, values), request);
+    }
+
+    /** A competing command can share the same unique Event claim, but must never
+     * share child revisions. Only the winning header references its own children. */
+    private static MeetingEventRows.Batch stage(MeetingEventRows.Batch batch, Request request) {
+        var event = new LinkedHashMap<>(batch.event().fields());
+        event.put(PilotStore.REV, request.id());
+        var children = new ArrayList<MeetingEventRows.Row>();
+        for (var child : batch.children()) {
+            var fields = new LinkedHashMap<>(child.fields());
+            fields.put(PilotStore.REV, request.id());
+            fields.put(2, request.actor());
+            fields.put(PilotStore.KEY, java.util.UUID.nameUUIDFromBytes((request.id()+":"+child.definition()+":"+fields.get(PilotStore.POS)).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString());
+            children.add(new MeetingEventRows.Row(child.definition(), fields));
+        }
+        return new MeetingEventRows.Batch(new MeetingEventRows.Row(batch.event().definition(), event), children);
+    }
+
+    private Map<String,Object> prepareControl(Request request, Map<String,Object> input, NativeMeetingHistory history) {
+        if (Set.of("pause", "resume").contains(request.type())) throw new Rejected("Meeting pause is not supported");
         var target = history.target(request.meeting());
         if (target.state().ended() != null && !HISTORICAL.contains(request.type())) {
             throw new Conflict("Meeting has ended");
@@ -80,8 +113,7 @@ final class NativeMeetingCommands {
             values.put("member", new MeetingEventRows.Participant((String) member.get("id"),
                     (String) member.get("name"), (String) member.get("login")));
         }
-        writer.append(MeetingEventRows.action(event, values), request.expected());
-        return event.id();
+        return values;
     }
 
     private NativeMeetingHistory current(Request request) {

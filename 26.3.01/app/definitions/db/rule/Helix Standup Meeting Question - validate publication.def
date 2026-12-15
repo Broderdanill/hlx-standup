@@ -1,0 +1,104 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Meeting Question - validate publication
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Meeting Question - validate publication",
+   definition     :   "tags": null,
+   definition     :   "description": "Current User native publication. Derive fields and ACL only from an admitted own command.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID742EC8AE827B58A69D293E224865",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 440
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Meeting Question"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "1 = 1"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Prepare Own Meeting Publication Row",
+   definition     :       "actionTypeName": "com.hlx.standup:Prepare Own Meeting Publication Row",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Publication Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Description",
+   definition     :           "expression": "${actionResult.output.fieldDescription}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Key",
+   definition     :           "expression": "${actionResult.output.fieldKey}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Name",
+   definition     :           "expression": "${actionResult.output.fieldName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Category",
+   definition     :           "expression": "${actionResult.output.fieldCategory}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Scope Key",
+   definition     :           "expression": "${actionResult.output.fieldScopeKey}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Version",
+   definition     :           "expression": "${actionResult.output.fieldVersion}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Enabled",
+   definition     :           "expression": "${actionResult.output.fieldEnabled}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Native Revision",
+   definition     :           "expression": "${actionResult.output.fieldNativeRevision}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Profile ID",
+   definition     :           "expression": "${actionResult.output.fieldProfileId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting ID",
+   definition     :           "expression": "${actionResult.output.fieldMeetingId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Position",
+   definition     :           "expression": "${actionResult.output.fieldPosition}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Question",
+   definition     :           "expression": "${actionResult.output.fieldQuestion}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output.fieldRlsReadersInput}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

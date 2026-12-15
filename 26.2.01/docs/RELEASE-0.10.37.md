@@ -1,0 +1,5 @@
+# Helix Standup 0.10.37 — catalog and test corrections
+
+Based on 0.10.36. The team directory queries TEAM and PROFILE only and ignores TEMPLATE entries defensively. Mixed-row runtime fixtures cover this. Directory seed metadata tests expect all 13 rows (4 teams, 5 profiles, 4 templates). Package verifier compares registered ordinary RLS rule names to actual source rule definitions and to packaged container entries instead of a fixed count. No record definitions, native rules or permissions are changed.
+
+The observed ARERR 304 occurs in BMC AccessControlInterceptor on MeetingCommandService.execute, before its body. The privileged writer must be redesigned using supported native workflow with narrowly scoped authorization. The administrator-only action is intentionally unchanged; ordinary member meeting start is NOT fixed. Do not grant Administrator or relax protected record writes. Native Boolean conversion remains pending. Offline SDK-shape tests do not establish live authorization or deployment.

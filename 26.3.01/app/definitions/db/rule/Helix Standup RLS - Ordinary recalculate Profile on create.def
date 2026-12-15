@@ -1,0 +1,56 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup RLS - Ordinary recalculate Profile on create
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup RLS - Ordinary recalculate Profile on create",
+   definition     :   "tags": null,
+   definition     :   "description": "Sandbox: recalculate team ACL from the prospective parent and current native roster. Administrator context only. Shared Rules set native labels.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDBC3B34E774DF54B68975FBB7DF37",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 470
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "(${ruleContext.536871003} != $\\NULL$)"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Recalculate Standup Team Access",
+   definition     :       "actionTypeName": "com.hlx.standup:Recalculate Standup Team Access",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Parent Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

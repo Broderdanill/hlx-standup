@@ -1,0 +1,176 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Direct Meeting - validate
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Direct Meeting - validate",
+   definition     :   "tags": null,
+   definition     :   "description": "Isolated direct start; trusted validation before native writes.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDDAEE3A9A945F587D9DC8D64515F7",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 440
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Direct Meeting"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "1 = 1"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Prepare Direct Meeting Start",
+   definition     :       "actionTypeName": "com.hlx.standup:Prepare Direct Meeting Start",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Meeting Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Key",
+   definition     :           "expression": "${actionResult.output.f536870913}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Name",
+   definition     :           "expression": "${actionResult.output.f536870914}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Category",
+   definition     :           "expression": "${actionResult.output.f536870915}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Scope Key",
+   definition     :           "expression": "${actionResult.output.f536870916}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Team ID",
+   definition     :           "expression": "${actionResult.output.f536871016}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Profile ID",
+   definition     :           "expression": "${actionResult.output.f536871017}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting ID",
+   definition     :           "expression": "${actionResult.output.f536871019}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Native Revision",
+   definition     :           "expression": "${actionResult.output.f536871000}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Version",
+   definition     :           "expression": "${actionResult.output.f536870918}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Enabled",
+   definition     :           "expression": "${actionResult.output.f536870919}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Standup Name",
+   definition     :           "expression": "${actionResult.output.f536871023}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting Leader Login",
+   definition     :           "expression": "${actionResult.output.f536871045}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting Status",
+   definition     :           "expression": "${actionResult.output.f536871044}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Paused",
+   definition     :           "expression": "${actionResult.output.f536871060}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Allow Reorder",
+   definition     :           "expression": "${actionResult.output.f536871010}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Participant Result Count",
+   definition     :           "expression": "${actionResult.output.f536871001}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Question Count",
+   definition     :           "expression": "${actionResult.output.f536871003}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Help Count",
+   definition     :           "expression": "${actionResult.output.f536871002}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Start Time",
+   definition     :           "expression": "${actionResult.output.f536871046}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Start Millisecond Remainder",
+   definition     :           "expression": "${actionResult.output.f536871064}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "End Time",
+   definition     :           "expression": "${actionResult.output.f536871047}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "End Millisecond Remainder",
+   definition     :           "expression": "${actionResult.output.f536871065}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Last Speaker Finished",
+   definition     :           "expression": "${actionResult.output.f536871048}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Ready Millisecond Remainder",
+   definition     :           "expression": "${actionResult.output.f536871066}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Active Speaker Since",
+   definition     :           "expression": "${actionResult.output.f536871063}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Active Since Millisecond Remainder",
+   definition     :           "expression": "${actionResult.output.f536871067}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Source Profile Revision",
+   definition     :           "expression": "${actionResult.output.f536871055}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Source Team Revision",
+   definition     :           "expression": "${actionResult.output.f536871058}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Direct Snapshot Digest",
+   definition     :           "expression": "${actionResult.output.f536871061}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Publication Request",
+   definition     :           "expression": "${actionResult.output.f536871068}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output.f536871090}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

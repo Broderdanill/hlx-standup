@@ -1,0 +1,52 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Directory - remove on delete
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Directory - remove on delete",
+   definition     :   "tags": null,
+   definition     :   "description": "Native discovery/request workflow. No public private-record access.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "IDCE9CDBDB555150F48FD05D3CF1FC",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_DELETE"
+   definition     :     ],
+   definition     :     "executionOrder": 540
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Team",
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "(${ruleContext.536870913} != $\\NULL$)"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Remove Standup Directory",
+   definition     :       "actionTypeName": "com.hlx.standup:Remove Standup Directory",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Parent Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

@@ -9,6 +9,7 @@ esac
 for f in "$ROOT"/*.sh "$ROOT"/tools/*.sh;do bash -n "$f" || exit 1;done
 python3 "$ROOT/tools/check-associations.py" || exit 1
 python3 "$ROOT/tests/test_definitions.py" || exit 1
+python3 "$ROOT/tests/test_design_lock.py" || exit 1
 python3 "$ROOT/tests/test_upgrade.py" || exit 1
 python3 "$ROOT/tests/test_aspectj_config.py" || exit 1
 python3 "$ROOT/tests/test_archive_stage.py" || exit 1
@@ -18,16 +19,19 @@ python3 "$ROOT/tests/test_auth_diagnostic.py" || exit 1
 python3 "$ROOT/tests/test_native_rules.py" || exit 1
 python3 "$ROOT/tests/test_native_stage.py" || exit 1
 python3 "$ROOT/tests/test_fresh_rls.py" || exit 1
+python3 "$ROOT/tests/test_direct_native_start.py" || exit 1
+python3 "$ROOT/tests/test_native_text_admin.py" || exit 1
 python3 "$ROOT/tests/test_startup_acl.py" || exit 1
 python3 "$ROOT/tests/test_team_acl.py" || exit 1
 python3 "$ROOT/tests/test_directory.py" || exit 1
+python3 "$ROOT/tests/test_server_admission.py" || exit 1
 python3 "$ROOT/tools/redact-log.py" --self-test || exit 1
 if [[ "$mode" == preflight ]]; then
  echo '[HS] Preflight tests PASS (Python/package/shell checks only; TypeScript tests not run)'
  exit 0
 fi
 RLS_TEST_SUFFIX=""; case "${HS_RLS_MODE:-native}" in strict) RLS_TEST_SUFFIX=-strict-rls;; native) RLS_TEST_SUFFIX=-native-rls;; esac
-TSC="$ROOT/.sdk-build/$(cat "$ROOT/config/sdk-target.txt")-0.10.34${RLS_TEST_SUFFIX}/smart-app/standup/bundle/src/main/webapp/node_modules/.bin/tsc"
+TSC="$ROOT/.sdk-build/$(cat "$ROOT/config/sdk-target.txt")-0.10.60${RLS_TEST_SUFFIX}/smart-app/standup/bundle/src/main/webapp/node_modules/.bin/tsc"
 if [[ ! -x "$TSC" ]];then TSC="$(command -v tsc)";fi
 [[ -n "$TSC" && -x "$TSC" ]] || {
  echo '[HS ERROR] TypeScript compiler missing. Run bash build.sh --all first, then bash test.sh.' >&2

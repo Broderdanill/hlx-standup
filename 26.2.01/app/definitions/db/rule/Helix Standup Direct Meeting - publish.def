@@ -1,0 +1,56 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Direct Meeting - publish
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Direct Meeting - publish",
+   definition     :   "tags": null,
+   definition     :   "description": "Isolated direct start; trusted validation before native writes.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID59337AC8596B57BA9EBED5778AEC",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 440
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Direct Meeting"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((OLDVALUE(${ruleContext.536871068}) != NEWVALUE(${ruleContext.536871068})) OR (OLDVALUE(${ruleContext.536871068}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871068}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871068}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871068}) = $\\NULL$))"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Confirm Direct Meeting Publication",
+   definition     :       "actionTypeName": "com.hlx.standup:Confirm Direct Meeting Publication",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Meeting Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Meeting Status",
+   definition     :           "expression": "${actionResult.output}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

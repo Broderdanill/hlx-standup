@@ -32,6 +32,10 @@ public class RlsResource implements RestfulResource {
         if(!edit&&!labels.equals(Set.of(LABEL)))return false;
         if(d.getSecurityLabels().size()!=labels.size())return false;
         boolean id=false,input=false;
+        // Fresh native UI text values are global, non-private presentation data.
+        // The metadata checker permits only this explicit Public VIEW allowlist.
+        Set<Integer> publicTextFields=workflow&&record.equals(NS+"Text Value")?Set.of(1,379,536870915,536870916,536870919,536871042,536871043):Set.of();
+        Set<Integer> publicSeen=new HashSet<>();
         for(var f:d.getFieldDefinitions()){
             if(f.getPermissions()==null)return false;
             boolean reader=false,admin=false,editor=false,submitter=false;
@@ -40,9 +44,10 @@ public class RlsResource implements RestfulResource {
             for(var p:f.getPermissions()){
                 var owner=p.getOwnerId();if(owner==null||!"GROUP".equals(String.valueOf(owner.getType())))return false;
                 if(Integer.valueOf(1).equals(owner.getValue())){if(aclInput&&!"CHANGE".equals(String.valueOf(p.getType())))return false;admin=true;}
-                else if(Integer.valueOf(60020).equals(owner.getValue())&&"VIEW".equals(String.valueOf(p.getType())))reader=true;
+                else if(Integer.valueOf(60020).equals(owner.getValue())&&(workflow&&record.equals(NS+"Direct Meeting")&&f.getId()==DirectMeetingStartService.PUBLISH?"CHANGE":"VIEW").equals(String.valueOf(p.getType())))reader=true;
                 else if(workflow&&record.equals(NS+"Membership Request")&&f.getId()!=536871090&&Integer.valueOf(3).equals(owner.getValue())&&"VIEW".equals(String.valueOf(p.getType())))submitter=true;
                 else if(edit&&editFields.contains(f.getId())&&Integer.valueOf(60021).equals(owner.getValue())&&"CHANGE".equals(String.valueOf(p.getType())))editor=true;
+                else if(publicTextFields.contains(f.getId())&&Integer.valueOf(0).equals(owner.getValue())&&"VIEW".equals(String.valueOf(p.getType()))){if(!publicSeen.add(f.getId()))return false;}
                 else return false;
             }
             if(editor!=(edit&&editFields.contains(f.getId())))return false;
@@ -50,13 +55,13 @@ public class RlsResource implements RestfulResource {
             if(!admin||(aclInput?reader:!reader))return false;
             if(f.getId()==ID)id=true;
         }
-        return id&&input==workflow;
+        return id&&input==workflow&&(publicSeen.isEmpty()||publicSeen.equals(publicTextFields));
     }
     @GET @Path("/status") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)
     public Map<String,Object> status(@Context SecurityContext context){
         AccessResource.admin();Map<String,Boolean> kinds=new TreeMap<>();for(String k:KINDS)kinds.put(k,strict(name(k)));
         Map<String,Boolean> workflow=new TreeMap<>();for(String k:KINDS)workflow.put(k,strict(name(k),true));
-        return Map.of("definitions",kinds,"strictMetadata",!kinds.containsValue(false),"nativeDefinitions",workflow,"nativeWorkflowMetadata",!workflow.containsValue(false),"note","Metadata only; native API tests required; selected Team/Profile fields may have Change; administrator membership reconciliation candidate; ordinary submit limited to Membership Request; full writes not enabled");
+        return Map.of("definitions",kinds,"strictMetadata",!kinds.containsValue(false),"nativeDefinitions",workflow,"nativeWorkflowMetadata",!workflow.containsValue(false),"note","Metadata only; native API tests required; selected Team/Profile fields may have Change; administrator membership reconciliation candidate; ordinary meeting publication uses narrow native submit with ON_CREATE validation; general writes not enabled");
     }
     @GET @Path("/inventory/{kind}") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)
     public Map<String,Object> inventory(@Context SecurityContext context,@PathParam("kind") String kind,@QueryParam("offset") @DefaultValue("0") int offset){

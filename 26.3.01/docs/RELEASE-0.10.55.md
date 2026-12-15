@@ -1,0 +1,22 @@
+# Helix Standup 0.10.55 — native direct-start diagnostic candidate
+
+## Changes from 0.10.54
+- Removes duplicate nested cells from both process root layouts; each subprocess keeps its own internal flow and layout. Process task GUIDs and mappings are unchanged.
+- Names all 27 rules and both processes `Helix Standup …` in the materialized fresh-install tree (definition file names, wrapper names, JSON names and container references). Reference templates are unchanged; process GUIDs and rule GUIDs are retained. Clean deployment only.
+- Direct Meeting AFTER_CREATE dispatch uses a constant true qualification because the mandatory ON_CREATE validation establishes the header. The process still independently validates ownership, current native membership, state and derived header data. This removes dependency on post-create rule context for calculated fields; it is a candidate fix, not a proven runtime cause.
+- Adds `HS_DIRECT_START` phase logs for header validation, first process action, child validation and publication, plus mismatch field ID; no login/ACL/token/record values are logged. Native dates can also be read as Java Date, Instant or OffsetDateTime. Incomplete Preparing snapshots return 409 before attempting child reads; other unexpected SDK read failures return 503 with a phase log. Neither is counted as a pass.
+- No record permissions, ACL membership logic, UI Start button or other workflow behavior intentionally changed. No Java record writes added. No automatic retry/deletion.
+
+## Sandbox acceptance
+After clean install, run `python3 tools/test-direct-meeting-start.py --confirm-sandbox --profile NOVA-DAILY`. Then test ATLAS-DAILY for outsider denial. If the header remains Preparing, collect the `HS_DIRECT_START` log lines from the AR/application server around submit; whether `read-prepared-entered` appears distinguishes process dispatch from first action failure. No automatic retry; retain candidate records. Inspect process/rule logs too if no first action appears. SDK build/import and actual runtime behavior must be verified on Helix. Do not use in production.
+
+
+## 0.10.55 — isolated native Direct Meeting start (disposable sandbox only)
+
+The new flow is **not** connected to the existing Angular Start button. It is an installer-ready native start candidate, not a complete replacement for the existing meeting lifecycle. Use it only with the bundled synthetic demo data, no concurrent configuration or membership writes, and no production data. The old Meeting Command/Event flow remains until the new lifecycle is actually verified. The HSQA key is a fixture convention, not an environment security boundary.
+
+The three separate Direct Meeting, Direct Participant and Direct Question record definitions have native RLS, unique keys, fixed associations, input-only submit permissions and mandatory server validation. Java computes/validates data under Current User but performs no record writes; native Rules and the synchronous Start Direct Meeting (sandbox) Process create the children and publish Running after validation. No timer/escalation or admin service task in this path. An incomplete start can leave a Preparing header; cross-record atomicity, distributed concurrency, and concurrent RLS revocation have not been verified in Helix. Do not retry or use in production. No direct end/next/help, history, statistics or UI integration yet.
+
+After clean sandbox deployment, run `python3 tools/test-direct-meeting-start.py --confirm-sandbox --profile NOVA-DAILY`. The test prompts for dice (read-only audit), test_user (native submit) and test_user2 (other member), makes one direct native submit and immediately checks persisted rows, RLS and snapshot readback. For independent outsider native read denial, run again with `--profile ATLAS-DAILY` (test_user2 is not a member). One candidate per profile; the script never retries or deletes test records. `tools/test-direct-meeting-readiness.py --confirm-sandbox` remains read-only. Real SDK build/import and actual workflow dispatch have not been verified here.
+
+Existing record permission policies are unchanged; the shared native View Rules now include the three new record types. Five new rules, one new process and two new single-key associations are registered. RLS reconciliation includes candidate records. The existing meeting workflow is deliberately retained; there is no complete UI fix. See root TEST-RESULTS.md for actual offline checks.

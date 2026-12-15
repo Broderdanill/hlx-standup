@@ -1,0 +1,56 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup RLS - Ordinary recalculate Team on update
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup RLS - Ordinary recalculate Team on update",
+   definition     :   "tags": null,
+   definition     :   "description": "Sandbox: recalculate team ACL from the prospective parent and current native roster. Administrator context only. Shared Rules set native labels.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID1EDB689E44925C0B9715B80E6CCA",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_UPDATE"
+   definition     :     ],
+   definition     :     "executionOrder": 470
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Team"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "((OLDVALUE(${ruleContext.536871000}) != NEWVALUE(${ruleContext.536871000})) OR (OLDVALUE(${ruleContext.536871000}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871000}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871000}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871000}) = $\\NULL$)) OR ((OLDVALUE(${ruleContext.536870919}) != NEWVALUE(${ruleContext.536870919})) OR (OLDVALUE(${ruleContext.536870919}) = $\\NULL$ AND NEWVALUE(${ruleContext.536870919}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536870919}) != $\\NULL$ AND NEWVALUE(${ruleContext.536870919}) = $\\NULL$)) OR ((OLDVALUE(${ruleContext.536871001}) != NEWVALUE(${ruleContext.536871001})) OR (OLDVALUE(${ruleContext.536871001}) = $\\NULL$ AND NEWVALUE(${ruleContext.536871001}) != $\\NULL$) OR (OLDVALUE(${ruleContext.536871001}) != $\\NULL$ AND NEWVALUE(${ruleContext.536871001}) = $\\NULL$))"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Recalculate Standup Team Access",
+   definition     :       "actionTypeName": "com.hlx.standup:Recalculate Standup Team Access",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Parent Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

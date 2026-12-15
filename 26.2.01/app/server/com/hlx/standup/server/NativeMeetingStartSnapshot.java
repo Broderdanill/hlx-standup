@@ -65,7 +65,8 @@ final class NativeMeetingStartSnapshot {
             attendees.add(member);
         }
         boolean random = NativeMeetingEventReader.flag(profile, RANDOM);
-        if (random) Collections.shuffle(attendees);
+        // Repeatable for the same admitted request: Rules independently rebuild the plan.
+        if (random) Collections.shuffle(attendees, new java.util.Random(java.util.UUID.nameUUIDFromBytes(request.id().getBytes(java.nio.charset.StandardCharsets.UTF_8)).getMostSignificantBits()));
         String template = field(profile, TEMPLATE);
         boolean custom = NativeMeetingEventReader.flag(profile, CUSTOM);
         List<String> questions = custom
@@ -80,6 +81,19 @@ final class NativeMeetingStartSnapshot {
                 template, custom, "up", 120, 90, random, NativeMeetingEventReader.flag(profile, REORDER), field(profile, LAYOUT),
                 false, inactive, hasInactive);
         return new NativeMeetingCommands.StartSnapshot(settings, attendees, questions);
+    }
+
+    /** Read-only preview of the full configured roster; no client-supplied names,
+     * attendance, or identities. Intended solely to validate the direct model. */
+    NativeMeetingCommands.StartSnapshot preview(NativeMeetingCommands.Request request) {
+        var expected = request.expected();
+        var profile = parent("Profile", request.profile(), expected.profileRevision());
+        var team = parent("Team", expected.team(), expected.teamRevision());
+        if (!expected.team().equals(field(profile, SCOPE))) throw new Conflict("Meeting moved to another team");
+        var ids = new ArrayList<>(roster(profile, team).keySet());
+        Collections.sort(ids);
+        var selections = ids.stream().map(id -> new Selection(id, null, null)).toList();
+        return load(request, selections);
     }
 
     private Map<String,MeetingEventRows.Participant> roster(RecordInstance profile, RecordInstance team) {

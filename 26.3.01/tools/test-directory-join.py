@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Directory/requests acceptance for 0.10.34. Read-only unless --write-tests.
+"""Directory/requests acceptance for 0.10.60. Read-only unless --write-tests.
 Writes only a new isolated HSQA team/meeting, requests and roster. No existing team changes.
 Run in disposable sandbox with no concurrent writers. Does not certify browser rendering.
 """
@@ -21,11 +21,11 @@ def directory(s,who,q='',tag='Directory'):
 
 def read_seeds(s,accounts):
     seeds=json.loads((R/'app/demo/fresh-rls-seeds.json').read_text())['rows']
-    expected={(x['kind'].upper(),x['key'],x['scope']) for x in seeds if x['kind'] in ('Team','Profile')}
+    expected={(x['kind'].upper(),x['key'],x['scope']) for x in seeds if x['kind'] in ('Team','Profile','Template')}
     for who in [s.admin,*accounts]:
         rows=directory(s,who,tag='Public directory seed records')
         found={(v(r,CAT),v(r,KEY),v(r,SCOPE)) for r in rows}
-        need(s.check(who+' all 9 seeded catalog entries',expected<=found and len(found)==len(rows),'expected 9; visible '+str(len(rows))),'Missing public entries')
+        need(s.check(who+' all seeded catalog entries',expected<=found and len(found)==len(rows),'expected '+str(len(expected))+'; visible '+str(len(rows))),'Missing public entries')
         for row in rows:
             if (v(row,CAT),v(row,KEY),v(row,SCOPE)) not in expected:continue
             c,obj,d=s.obj(who,path('Directory',rid(row)))
@@ -101,7 +101,7 @@ def main():
     try:
         sessions={u:c.login(u) for u in [args.admin,*accounts]};s=T['Suite'](c,sessions,args.admin)
         for login,session in sessions.items():
-            ctx=c.get(T['ACCESS']+'/context',session);need(ctx.get('release')=='0.10.34' and ctx.get('nativeLogin')==login and ctx.get('nativeAdmin') is (login==args.admin),'Incorrect version or identity')
+            ctx=c.get(T['ACCESS']+'/context',session);need(ctx.get('release')=='0.10.60' and ctx.get('nativeLogin')==login and ctx.get('nativeAdmin') is (login==args.admin),'Incorrect version or identity')
         A['check_metadata'](c,sessions[args.admin],native=True);s.section('Catalog discovery and private seed isolation',lambda:read_seeds(s,accounts))
         if args.write_tests:
             if any(x['status']!='PASS' for x in s.results):s.result('Write tests','BLOCKED','Read checks failed; no writes')

@@ -26,7 +26,7 @@ def options_signature(text):
 def acl(kind,row):
  if kind=='Team':team=row['536870913']
  elif kind in ('Profile','Team Member'):team=row['536870916']
- elif kind in ('Template','Template Question'):return ACCOUNTS.copy()
+ elif kind in ('Template','Template Question','Text Value'):return ACCOUNTS.copy()
  else:raise ValueError('Unmapped seed kind '+kind)
  return TEAM_LOGINS[team].copy()
 def add_mapping(mapping, name, field, datatype="string"):
@@ -91,6 +91,7 @@ def compact_workflow(db):
 # Roster and profile children are staged before the parent revision commits.
 # TeamAclService grants access to the selected revision during parent publication.
 INHERIT_RULES=(
+ ('Template',536871004,('Template Question',)),
  ('Team',536871016,('Profile','Meeting','Meeting Participant Result','Help')),
  ('Profile',536871017,('Event','Meeting Participant','Meeting Question','Meeting Inactive Member','Meeting Reorder Item')),
 )
@@ -98,7 +99,7 @@ def inherit_workflow(db):
  c=db/'container/com.hlx.standup.def';text=c.read_text();count=int(re.search(r'num-references : (\d+)',text).group(1));assert text.endswith('end\n');text=text[:-4]
  # The original indexes on Key were non-unique. A fresh install can enforce
  # a single authoritative parent; copying the first of duplicate rows is unsafe.
- for kind in ('Team','Profile'):
+ for kind in ('Team','Profile','Template'):
   path=db/'record'/(PREFIX+kind+'.def');raw=path.read_text();d=S['parse'](raw)
   indexes=[i for i in d['indexDefinitions'] if i['indexFieldIds']==[536870913]];assert len(indexes)==1
   indexes[0]['unique']=True;path.write_text(N['wrap'](raw,d))
@@ -191,7 +192,9 @@ def meeting_command_workflow(db):
  command=copy.deepcopy(request)
  command.update(name=name,guid=guid(name),description='Private submitter command and receipt.',securityLabels=[])
  aliases={536871021:'Command Type',536871019:'Meeting Key',536871022:'Control Revision',
-          536871027:'Command Payload',536871055:'Expected Profile Revision',536871058:'Expected Team Revision'}
+          536871027:'Command Text',536871055:'Expected Profile Revision',536871058:'Expected Team Revision',
+          536871091:'Command List Payload'}
+ scalar_ids=(536871026,536871028,536871030,536871031,536871032,536871033,536871034,536871035,536871036,536871037,536871038,536871039)
  retained={2,8,536870913,536870914,536870915,536870916,536870918,536870919,536871000,
            536871016,536871017,536871018,FIELD}
  command['fieldDefinitions']=[f for f in command['fieldDefinitions'] if f['id']<536870000 or f['id'] in retained]
@@ -201,13 +204,18 @@ def meeting_command_workflow(db):
   field=copy.deepcopy(key_field)
   if fid in prototypes:field['maxLength']=prototypes[fid].get('maxLength',90)
   field.update(id=fid,name=label,fieldOption='OPTIONAL',defaultValue=None,anyUserAllowedToSubmit=True)
-  if fid==536871027:field['maxLength']=32767
+  if fid==536871091:field['maxLength']=32767
+  command['fieldDefinitions'].append(field)
+ # Reuse actual Event field types and lengths; never copy its security labels.
+ for fid in scalar_ids:
+  field=copy.deepcopy(prototypes[fid]);field.update(fieldOption='OPTIONAL',defaultValue=None,anyUserAllowedToSubmit=True,permissions=copy.deepcopy(key_field['permissions']),explicitPermissions=copy.deepcopy(key_field['explicitPermissions']))
   command['fieldDefinitions'].append(field)
  for f in command['fieldDefinitions']:
   if f['id']!=FIELD:
    f['permissions']=[p for p in f['permissions'] if p['ownerId']['value'] in (1,3)]
    f['explicitPermissions']=copy.deepcopy(f['permissions'])
-  f['anyUserAllowedToSubmit']=f['id'] in (retained-{FIELD})|aliases.keys()
+  # Workflow owns receipt status and technical initialization fields.
+  f['anyUserAllowedToSubmit']=f['id'] in (retained-{FIELD,536870918,536870919,536871000,536871018})|aliases.keys()|set(scalar_ids)
  next(f for f in command['fieldDefinitions'] if f['id']==536871018)['maxLength']=90
  command['indexDefinitions']=[
   {'indexName':'HS_MEETING_COMMAND_KEY_IX','unique':True,'indexFieldIds':[536870913],'ignoreBlankValues':False},
@@ -216,10 +224,7 @@ def meeting_command_workflow(db):
  source=(rules/'Membership - validate on create.def').read_text();template=S['parse'](source)
  specs=[
   ('Meeting Command - validate',template['triggerEvent'],'1 = 1','Validate Standup Meeting Command','RLS Readers Input',True),
-  ('Meeting Command - execute',{'resourceType':'com.bmc.arsys.rx.services.rule.domain.TimerTriggerEvent','poolNumber':1,
-    'timeCriteria':{'resourceType':'com.bmc.arsys.rx.services.rule.domain.IntervalTime','days':0,'hours':0,'minutes':0,'seconds':5}},
-    '${ruleContext.536870915} = "COMMAND" AND ${ruleContext.536871018} = "pending"',
-    'Execute Standup Meeting Command','Request Status',False),
+
  ]
  refs=[(name,14,32847)]
  for short,trigger,qualification,action,target,run_as in specs:
@@ -231,8 +236,40 @@ def meeting_command_workflow(db):
   rule['actions']=[{'resourceType':'com.bmc.arsys.rx.services.rule.domain.CustomRuleAction',
                     'name':action,'actionTypeName':NS+action,'inputMap':[{'assignTarget':'Command','expression':r'$\ENTRY$'}],
                     'outputMap':[{'assignTarget':target,'expression':'${actionResult.output}'}],'runAsUser':run_as}]
+  if short=='Meeting Command - validate':
+   # Built-in native Update Record on the current ON_CREATE transaction entry.
+   # Modelled on BMC Data Connector 26.3.01 'Set Friendly Name'. No Java setter.
+   rule['description']='Initialize workflow-owned fields, then validate the authenticated command.'
+   rule['actions'].insert(0,{'resourceType':'com.bmc.arsys.rx.services.rule.domain.CustomRuleAction',
+       'name':'Initialize Command','actionTypeName':'updateRecord','inputMap':[
+           {'assignTarget':'record','expression':r'$\ENTRY$'},
+           {'assignTarget':'values["536870918"]','expression':'1'},
+           {'assignTarget':'values["536870919"]','expression':'"Y"'},
+           {'assignTarget':'values["536871000"]','expression':'${ruleContext.536870913}'},
+           {'assignTarget':'values["536871018"]','expression':'"pending"'}],
+       'outputMap':[],'runAsUser':None})
   (rules/(short+'.def')).write_text(N['wrap'](source.replace(template['name'],full,1),rule))
   refs.append((full,15,32848))
+ process={'version': None, 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'com.hlx', 'tags': None, 'description': 'Application-internal processing of a persisted, admitted meeting command.', 'overlayGroupId': '1', 'scope': 'BUNDLE', 'internal': False, 'artifacts': [], 'runAsUser': False, 'synchronous': False, 'overlayDescriptor': None, 'allowOverlay': False, 'localizableStrings': None, 'name': 'com.hlx.standup:Process admitted meeting command', 'guid': 'rx-cb07c7d8-70dc-5d8d-9699-31953e0f1819', 'permissions': [], 'isEnabled': False, 'outputParams': [], 'localVariables': [], 'contextKeyParam': 'Command ID', 'flowElements': [{'resourceType': 'com.bmc.arsys.rx.services.process.domain.StartEventDefinition', 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'ARSERVER', 'name': 'Start', 'tags': None, 'description': None, 'overlayGroupId': None, 'internal': False, 'guid': 'rx-15e31475-ddc3-54ca-9a76-dc5231dfdfd4'}, {'resourceType': 'com.bmc.arsys.rx.services.process.domain.ServiceTaskDefinition', 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'ARSERVER', 'name': 'Process admitted meeting command', 'tags': None, 'description': None, 'overlayGroupId': None, 'internal': False, 'guid': 'rx-6e9d58ae-1dff-5737-b6eb-9ceefddf2ae1', 'multiInstanceLoopDefinition': None, 'actionTypeName': 'com.hlx.standup:Verify Own Standup Meeting Command', 'inputMap': [{'assignTarget': 'Command ID', 'expression': '${processContext.536870912}'}], 'outputMap': [], 'runAsUser': False}, {'resourceType': 'com.bmc.arsys.rx.services.process.domain.EndEventDefinition', 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'ARSERVER', 'name': 'End', 'tags': None, 'description': None, 'overlayGroupId': None, 'internal': False, 'guid': 'rx-ffe5fc3e-0820-548a-ad57-27aef7210745', 'event': None}, {'resourceType': 'com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition', 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'ARSERVER', 'name': 'Sequence Flow', 'tags': None, 'description': None, 'overlayGroupId': None, 'internal': False, 'guid': 'rx-5cfbb35d-1251-5957-90ec-477b3e60cc33', 'sourceNode': 'rx-15e31475-ddc3-54ca-9a76-dc5231dfdfd4', 'targetNode': 'rx-6e9d58ae-1dff-5737-b6eb-9ceefddf2ae1', 'condition': ''}, {'resourceType': 'com.bmc.arsys.rx.services.process.domain.SequenceFlowDefinition', 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'ARSERVER', 'name': 'Sequence Flow', 'tags': None, 'description': None, 'overlayGroupId': None, 'internal': False, 'guid': 'rx-3eec0b53-0267-585a-81ae-14c24a4d8688', 'sourceNode': 'rx-6e9d58ae-1dff-5737-b6eb-9ceefddf2ae1', 'targetNode': 'rx-ffe5fc3e-0820-548a-ad57-27aef7210745', 'condition': ''}], 'inputParams': [{'resourceType': 'com.bmc.arsys.rx.standardlib.record.CharacterFieldDefinition', 'lastUpdateTime': 1794830000000, 'lastChangedBy': 'ARSERVER', 'owner': 'com.hlx', 'name': 'Command ID', 'tags': None, 'description': '', 'overlayGroupId': None, 'internal': False, 'id': 536870912, 'fieldOption': 'REQUIRED', 'permissions': None, 'storageTypeClass': 'com.bmc.arsys.rx.services.record.domain.CharacterFieldStorageType', 'fieldTypeName': 'com.bmc.arsys.rx.services.record.domain.DefaultFieldType', 'isInherited': False, 'explicitPermissions': None, 'overlayDescriptor': None, 'fieldMapping': None, 'allowPermissionsOverlay': True, 'allowOtherPropertiesOverlay': True, 'auditOption': None, 'allowPermissionsEdit': False, 'maxLength': 90, 'defaultValue': None, 'searchDefinition': None, 'namedListDefinition': None, 'shouldPersistEncrypted': False, 'shouldPersistHashed': False, 'associationGuid': None, 'pattern': None, 'indirectLocalizableDefinition': None, 'anyUserAllowedToSubmit': False}], 'layout': '{"cells":[{"id":"15e31475-ddc3-54ca-9a76-dc5231dfdfd4","position":{"x":100,"y":115},"size":{"width":30,"height":30},"type":"rx.StartEvent","z":10,"attrs":{".label":{"text":""}}},{"id":"6e9d58ae-1dff-5737-b6eb-9ceefddf2ae1","position":{"x":220,"y":100},"size":{"width":90,"height":60},"type":"rx.ProcessAction","z":10,"content":"Process admitted meeting command"},{"id":"ffe5fc3e-0820-548a-ad57-27aef7210745","position":{"x":400,"y":115},"size":{"width":30,"height":30},"type":"rx.EndEvent","z":10,"attrs":{".label":{"text":""}}},{"id":"5cfbb35d-1251-5957-90ec-477b3e60cc33","flowType":"normal","labels":[{"attrs":{"text":{"text":""}},"position":"0.5"}],"source":{"id":"15e31475-ddc3-54ca-9a76-dc5231dfdfd4"},"target":{"id":"6e9d58ae-1dff-5737-b6eb-9ceefddf2ae1"},"type":"rx.SequenceFlow","z":11},{"id":"3eec0b53-0267-585a-81ae-14c24a4d8688","flowType":"normal","labels":[{"attrs":{"text":{"text":""}},"position":"0.5"}],"source":{"id":"6e9d58ae-1dff-5737-b6eb-9ceefddf2ae1"},"target":{"id":"ffe5fc3e-0820-548a-ad57-27aef7210745"},"type":"rx.SequenceFlow","z":12}]}'}
+ # Direct guarded process. Process permission is Execute only, not definition Read or any record permission.
+ process.update(description='Synchronous authenticated command processing; verify ownership as Current User before the protected Service Task.',runAsUser=True,synchronous=True,isEnabled=True,permissions=[S['perm'](0,'Public','EXECUTE')])
+ nodes=process['flowElements'];start,worker,end,first,last=nodes
+ guard=copy.deepcopy(worker)
+ guard.update(guid='rx-'+str(uuid.uuid5(uuid.NAMESPACE_URL,NS+'Guard admitted meeting command')),name='Verify own admitted command',actionTypeName=NS+'Verify Own Standup Meeting Command',runAsUser=True,inputMap=[{'assignTarget':'Command ID','expression':'${processContext.536870912}'}],outputMap=[])
+ worker['inputMap']=[{'assignTarget':'Command ID','expression':'${activityResults.'+guard['guid']+'.output}'}]
+ middle=copy.deepcopy(first);middle.update(guid='rx-'+str(uuid.uuid5(uuid.NAMESPACE_URL,NS+'Guard to meeting worker')),sourceNode=guard['guid'],targetNode=worker['guid'])
+ first['targetNode']=guard['guid']
+ process['flowElements']=[start,guard,worker,end,first,middle,last]
+ layout=json.loads(process['layout']);cells=layout['cells'];by_id={x['id']:x for x in cells}
+ guard_cell=copy.deepcopy(by_id[worker['guid'][3:]]);guard_cell.update(id=guard['guid'][3:],position={'x':220,'y':100},content='Verify own admitted command')
+ by_id[worker['guid'][3:]]['position']['x']=380;by_id[end['guid'][3:]]['position']['x']=560
+ first_cell=by_id[first['guid'][3:]];first_cell['target']['id']=guard['guid'][3:]
+ middle_cell=copy.deepcopy(first_cell);middle_cell.update(id=middle['guid'][3:],source={'id':guard['guid'][3:]},target={'id':worker['guid'][3:]},z=13)
+ layout['cells']=cells+[guard_cell,middle_cell];process['layout']=json.dumps(layout,separators=(',',':'))
+ processdir=db/'process';processdir.mkdir(exist_ok=True)
+ wrapper='begin process definition\n   name           : '+process['name']+'\n   definition     : {}\nend\n'
+ (processdir/'Process admitted meeting command.def').write_text(N['wrap'](wrapper,process))
+ refs.append((process['name'],13,32846))
  text=container.read_text();assert text.endswith('end\n');text=text[:-4]
  count=int(re.search(r'num-references : (\d+)',text).group(1))
  for name,typ,aux in refs:
@@ -249,7 +286,7 @@ def directory_seeds(record):
  for e in list(entry):
   if fields[e.get('name')] not in DIR_FIELDS|{2,3,4,5,6,7,8,16}:entry.remove(e)
  fields=mapped(mapping);data=ET.Element('entryList');i=0
- for kind in ('Team','Profile'):
+ for kind in ('Team','Profile','Template'):
   _,_,rows=seed_signature((record/(PREFIX+kind+'.data')).read_text())
   for old in rows:
    i+=1;cat=old[536870915];key=old[536870913];row=ET.SubElement(data,'entryItem')
@@ -323,7 +360,28 @@ def generate(out):
   p.write_text(header+chunks('data-mapping',xmltext(mapping))+chunks('data',xmltext(data))+'end\n')
   assert len(seed_signature(p.read_text())[2])==len(data)
  directory_seeds(record)
+ admin=runpy.run_path(str(R/'tools/native-text-admin.py'))
+ admin['materialize'](db,manifest,globals())
+ runpy.run_path(str(R/'tools/native-meeting-dispatch.py'))['materialize'](db,globals())
+ runpy.run_path(str(R/'tools/direct-meeting-start.py'))['materialize'](db,globals())
+ prefix_workflow_names(db)
  return sorted(manifest,key=lambda x:(x['kind'],x['key']))
+def prefix_workflow_names(db):
+ # Definitions are generated from unmodified reference templates. The final install
+ # uses consistent workspace names while preserving GUIDs and action names.
+ container=db/'container/com.hlx.standup.def'; text=container.read_text()
+ for folder in ('rule','process'):
+  for path in sorted((db/folder).glob('*.def')):
+   raw=path.read_text(); d=S['parse'](raw); old=d['name']; new=NS+PREFIX+old.removeprefix(NS)
+   assert old.startswith(NS) and not old.startswith(NS+PREFIX)
+   if not re.fullmatch(r'[A-Za-z0-9 _-]+',new.removeprefix(NS)):raise ValueError('Invalid workflow name: '+new)
+   oldref=f'4\\{len(old)}\\{old}\\'; newref=f'4\\{len(new)}\\{new}\\'
+   assert text.count(oldref)==1,old
+   text=text.replace(oldref,newref); d['name']=new
+   target=path.with_name(PREFIX+path.name); assert not target.exists()
+   target.write_text(N['wrap'](raw.replace(old,new,1),d));path.unlink()
+ container.write_text(text)
+
 def snapshot(path):return {str(p.relative_to(path)):p.read_bytes() for p in path.rglob('*') if p.is_file()}
 def main():
  p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--check',action='store_true');g.add_argument('--generate',action='store_true');a=p.parse_args()
@@ -335,5 +393,5 @@ def main():
   else:
    if dest.exists():shutil.rmtree(dest)
    shutil.copytree(tmp,dest);manifest.write_text(expected)
- print('[HS] Full native RLS definitions:',len(S['KINDS']),'protected record types, 21 rules,',len(rows),'protected demo records + 9 public directory records; no server changes')
+ print('[HS] Full native RLS definitions:',len(S['KINDS']),'protected record types, 30 rules,',len(rows),'demo and UI text records + 13 public directory records; no server changes')
 if __name__=='__main__':main()

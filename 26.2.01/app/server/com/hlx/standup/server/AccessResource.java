@@ -34,7 +34,7 @@ public class AccessResource implements RestfulResource {
     public Map<String,Object> context(@Context SecurityContext context){
         boolean principalPresent=context!=null&&context.getUserPrincipal()!=null;
         Map<String,Object> result=new LinkedHashMap<>();
-        result.put("release","0.10.34");result.put("nativeAdmin",ServiceLocator.getUserService().isCurrentUserAdmin());
+        result.put("release","0.10.60");result.put("nativeAdmin",ServiceLocator.getUserService().isCurrentUserAdmin());
         result.put("securityContextPresent",context!=null);result.put("principalPresent",principalPresent);
         try {
             String login=nativeLogin(context);
@@ -44,6 +44,31 @@ public class AccessResource implements RestfulResource {
             result.put("identityResolved",false);result.put("nativeLogin","");result.put("identitySource","unavailable");
         }
         return result;
+    }
+    /** Native direct-start readback. The endpoint only reads the complete
+     * candidate record set under the caller's current native access. */
+    @GET @Path("/direct-meeting-state/{profile}/{meeting}") @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser) @RxInstanceTransactional(readOnly=true)
+    public Response directState(@Context SecurityContext context,@PathParam("profile") String profile,@PathParam("meeting") String meeting){
+        // Return JAX-RS responses directly: Helix wraps thrown HTTP exceptions
+        // as ARERR 8790 / HTTP 500 in this runtime. No change to native RLS.
+        final String login;
+        try { login=nativeLogin(context); }
+        catch(RuntimeException e) { return Response.status(503).build(); }
+        if(login==null)return Response.status(403).build();
+        if(meeting==null||!meeting.matches("HSQA-[a-f0-9]{32}"))return Response.status(404).build();
+        try { MeetingMachine.key(profile); }
+        catch(MeetingMachine.Rejected e) { return Response.status(404).build(); }
+        try{
+            var store=new PilotStore();
+            var access=new MembershipReader(store).meetingAccess(login,profile);
+            if(access.isEmpty())return Response.status(404).build();
+            var identity=new DirectMeetingState.Identity(access.get().team(),profile,meeting);
+            var snapshot=new DirectMeetingReader(store,true).load(login,identity);
+            if(snapshot.isEmpty())return Response.status(404).build();
+            var state=snapshot.get();
+            return Response.ok(Map.of("persisted",true,"eventReplay",false,"profile",profile,"meeting",meeting,"status",state.header().ended()!=null?"Ended":"Running","participants",state.participants().size(),"questions",state.questions().size(),"version",state.header().version())).build();
+        }catch(MeetingMachine.Rejected|MeetingMachine.Conflict ex){return Response.status(409).build();}
+        catch(RuntimeException ex){java.util.logging.Logger.getLogger(AccessResource.class.getName()).warning("HS_DIRECT_START phase=snapshot-failed type="+ex.getClass().getSimpleName());return Response.status(503).build();}
     }
     static String probe(String k){if(k==null||!k.matches("RLS-[a-f0-9]{32}"))throw new WebApplicationException(400);return k;}
     @GET @Path("/membership/{profile}") @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser) @RxInstanceTransactional(readOnly=true)
@@ -57,6 +82,19 @@ public class AccessResource implements RestfulResource {
         var current=access.get();
         return Map.of("member",true,"note",note,"team",current.team(),
                 "teamRevision",current.teamRevision(),"profileRevision",current.profileRevision());
+    }
+    /** Testable read-only integration of the direct state model. A denial is not
+     * an indication that any particular private profile exists. No record is created. */
+    @GET @Path("/direct-meeting-preview/{profile}") @AccessControlledMethod(authorization=AuthorizationLevel.ValidUser) @RxInstanceTransactional(readOnly=true)
+    public Map<String,Object> directMeetingPreview(@Context SecurityContext context,@PathParam("profile") String profile){
+        String login=actor(context);
+        try { MeetingMachine.key(profile); } catch(MeetingMachine.Rejected e) { throw new WebApplicationException(400); }
+        Optional<Map<String,Object>> result;
+        try { result=new DirectMeetingPreview(new PilotStore()).preview(login,profile); }
+        catch(MeetingMachine.Conflict e){throw new WebApplicationException(409);}
+        catch(RuntimeException e){throw new WebApplicationException(503);}
+        if(result.isEmpty())throw new WebApplicationException(404);
+        return result.get();
     }
     /** Read-only admin preflight: same query path as create/cleanup, no writes. */
     @GET @Path("/probe-query/{key}") @AccessControlledMethod(authorization=AuthorizationLevel.Administrator) @RxInstanceTransactional(readOnly=true)

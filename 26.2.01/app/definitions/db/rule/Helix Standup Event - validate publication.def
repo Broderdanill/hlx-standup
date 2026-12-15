@@ -1,0 +1,232 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup Event - validate publication
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Event - validate publication",
+   definition     :   "tags": null,
+   definition     :   "description": "Current User native publication. Derive fields and ACL only from an admitted own command.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID99333E44759E5F0F97623FA2CEFC",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE"
+   definition     :     ],
+   definition     :     "executionOrder": 440
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Event"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "1 = 1"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Prepare Own Meeting Publication Row",
+   definition     :       "actionTypeName": "com.hlx.standup:Prepare Own Meeting Publication Row",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Publication Record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "Description",
+   definition     :           "expression": "${actionResult.output.fieldDescription}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Key",
+   definition     :           "expression": "${actionResult.output.fieldKey}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Name",
+   definition     :           "expression": "${actionResult.output.fieldName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Category",
+   definition     :           "expression": "${actionResult.output.fieldCategory}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Scope Key",
+   definition     :           "expression": "${actionResult.output.fieldScopeKey}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Version",
+   definition     :           "expression": "${actionResult.output.fieldVersion}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Enabled",
+   definition     :           "expression": "${actionResult.output.fieldEnabled}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Native Revision",
+   definition     :           "expression": "${actionResult.output.fieldNativeRevision}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Profile ID",
+   definition     :           "expression": "${actionResult.output.fieldProfileId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting ID",
+   definition     :           "expression": "${actionResult.output.fieldMeetingId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Team ID",
+   definition     :           "expression": "${actionResult.output.fieldTeamId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Actor Login",
+   definition     :           "expression": "${actionResult.output.fieldActorLogin}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Event Type",
+   definition     :           "expression": "${actionResult.output.fieldEventType}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Base Revision",
+   definition     :           "expression": "${actionResult.output.fieldBaseRevision}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Standup Name",
+   definition     :           "expression": "${actionResult.output.fieldStandupName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Team Name",
+   definition     :           "expression": "${actionResult.output.fieldTeamName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Meeting Leader Name",
+   definition     :           "expression": "${actionResult.output.fieldMeetingLeaderName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Speaker ID",
+   definition     :           "expression": "${actionResult.output.fieldSpeakerId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Help Text",
+   definition     :           "expression": "${actionResult.output.fieldHelpText}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Help Type",
+   definition     :           "expression": "${actionResult.output.fieldHelpType}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Speaker Name",
+   definition     :           "expression": "${actionResult.output.fieldSpeakerName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Quick Flag",
+   definition     :           "expression": "${actionResult.output.fieldQuickFlag}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "People",
+   definition     :           "expression": "${actionResult.output.fieldPeople}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Previous Help ID",
+   definition     :           "expression": "${actionResult.output.fieldPreviousHelpId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Previous Help Text",
+   definition     :           "expression": "${actionResult.output.fieldPreviousHelpText}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Resolved",
+   definition     :           "expression": "${actionResult.output.fieldResolved}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Target ID",
+   definition     :           "expression": "${actionResult.output.fieldTargetId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Target Login",
+   definition     :           "expression": "${actionResult.output.fieldTargetLogin}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Member ID",
+   definition     :           "expression": "${actionResult.output.fieldMemberId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Full Name",
+   definition     :           "expression": "${actionResult.output.fieldFullName}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Member Login",
+   definition     :           "expression": "${actionResult.output.fieldMemberLogin}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Participant or Reorder Count",
+   definition     :           "expression": "${actionResult.output.fieldParticipantOrReorderCount}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Question Count",
+   definition     :           "expression": "${actionResult.output.fieldQuestionCount}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Inactive Member Count",
+   definition     :           "expression": "${actionResult.output.fieldInactiveMemberCount}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Template ID",
+   definition     :           "expression": "${actionResult.output.fieldTemplateId}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Use Custom Questions",
+   definition     :           "expression": "${actionResult.output.fieldUseCustomQuestions}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Timer Mode",
+   definition     :           "expression": "${actionResult.output.fieldLegacyTimerMode}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Timer Limit",
+   definition     :           "expression": "${actionResult.output.fieldLegacyTimerLimit}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Timer Warning",
+   definition     :           "expression": "${actionResult.output.fieldLegacyTimerWarning}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Randomize Speakers",
+   definition     :           "expression": "${actionResult.output.fieldRandomizeSpeakers}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Allow Reordering",
+   definition     :           "expression": "${actionResult.output.fieldAllowReordering}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Layout",
+   definition     :           "expression": "${actionResult.output.fieldLegacyLayout}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Legacy Sound",
+   definition     :           "expression": "${actionResult.output.fieldLegacySound}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "Has Inactive List",
+   definition     :           "expression": "${actionResult.output.fieldHasInactiveList}"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "RLS Readers Input",
+   definition     :           "expression": "${actionResult.output.fieldRlsReadersInput}"
+   definition     :         }
+   definition     :       ],
+   definition     :       "runAsUser": true
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

@@ -1,7 +1,7 @@
 begin container
    name           : com.hlx.standup
    type           : 2
-   num-references : 325
+   num-references : 374
    timestamp      : 1794830000
    owner          : com.hlx
    last-changed   : ARSERVER
@@ -1300,7 +1300,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\45\com.hlx.standup:RLS - Native rule probe grant\
+   value          : 4\59\com.hlx.standup:Helix Standup RLS - Native rule probe grant\
 }
 reference {
    type           : 32839
@@ -1315,7 +1315,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\46\com.hlx.standup:RLS - Native rule probe revoke\
+   value          : 4\60\com.hlx.standup:Helix Standup RLS - Native rule probe revoke\
 }
 reference {
    type           : 32839
@@ -1330,7 +1330,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\43\com.hlx.standup:RLS - Ordinary View replace\
+   value          : 4\57\com.hlx.standup:Helix Standup RLS - Ordinary View replace\
 }
 reference {
    type           : 32839
@@ -1345,7 +1345,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\53\com.hlx.standup:RLS - Ordinary View replace on update\
+   value          : 4\67\com.hlx.standup:Helix Standup RLS - Ordinary View replace on update\
 }
 reference {
    type           : 32839
@@ -1360,7 +1360,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\41\com.hlx.standup:RLS - Ordinary View clear\
+   value          : 4\55\com.hlx.standup:Helix Standup RLS - Ordinary View clear\
 }
 reference {
    type           : 32839
@@ -1375,7 +1375,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\51\com.hlx.standup:RLS - Ordinary View clear on update\
+   value          : 4\65\com.hlx.standup:Helix Standup RLS - Ordinary View clear on update\
 }
 reference {
    type           : 32839
@@ -1390,7 +1390,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\43\com.hlx.standup:RLS - Ordinary Edit replace\
+   value          : 4\57\com.hlx.standup:Helix Standup RLS - Ordinary Edit replace\
 }
 reference {
    type           : 32839
@@ -1405,7 +1405,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\53\com.hlx.standup:RLS - Ordinary Edit replace on update\
+   value          : 4\67\com.hlx.standup:Helix Standup RLS - Ordinary Edit replace on update\
 }
 reference {
    type           : 32839
@@ -1420,7 +1420,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\41\com.hlx.standup:RLS - Ordinary Edit clear\
+   value          : 4\55\com.hlx.standup:Helix Standup RLS - Ordinary Edit clear\
 }
 reference {
    type           : 32839
@@ -1435,7 +1435,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\51\com.hlx.standup:RLS - Ordinary Edit clear on update\
+   value          : 4\65\com.hlx.standup:Helix Standup RLS - Ordinary Edit clear on update\
 }
 reference {
    type           : 32839
@@ -1450,7 +1450,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\53\com.hlx.standup:RLS - Ordinary inherit Team on create\
+   value          : 4\71\com.hlx.standup:Helix Standup RLS - Ordinary inherit Template on create\
 }
 reference {
    type           : 32839
@@ -1465,7 +1465,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\56\com.hlx.standup:RLS - Ordinary inherit Profile on create\
+   value          : 4\67\com.hlx.standup:Helix Standup RLS - Ordinary inherit Team on create\
 }
 reference {
    type           : 32839
@@ -1480,7 +1480,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\57\com.hlx.standup:RLS - Ordinary recalculate Team on update\
+   value          : 4\70\com.hlx.standup:Helix Standup RLS - Ordinary inherit Profile on create\
 }
 reference {
    type           : 32839
@@ -1495,7 +1495,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\60\com.hlx.standup:RLS - Ordinary recalculate Profile on update\
+   value          : 4\71\com.hlx.standup:Helix Standup RLS - Ordinary recalculate Team on update\
 }
 reference {
    type           : 32839
@@ -1510,7 +1510,22 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\60\com.hlx.standup:RLS - Ordinary recalculate Profile on create\
+   value          : 4\74\com.hlx.standup:Helix Standup RLS - Ordinary recalculate Profile on update\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\74\com.hlx.standup:Helix Standup RLS - Ordinary recalculate Profile on create\
 }
 reference {
    type           : 32839
@@ -1540,7 +1555,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\45\com.hlx.standup:Directory - publish on create\
+   value          : 4\59\com.hlx.standup:Helix Standup Directory - publish on create\
 }
 reference {
    type           : 32839
@@ -1555,7 +1570,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\45\com.hlx.standup:Directory - publish on update\
+   value          : 4\59\com.hlx.standup:Helix Standup Directory - publish on update\
 }
 reference {
    type           : 32839
@@ -1570,7 +1585,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\44\com.hlx.standup:Directory - remove on delete\
+   value          : 4\58\com.hlx.standup:Helix Standup Directory - remove on delete\
 }
 reference {
    type           : 32839
@@ -1585,7 +1600,7 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\47\com.hlx.standup:Membership - validate on create\
+   value          : 4\61\com.hlx.standup:Helix Standup Membership - validate on create\
 }
 reference {
    type           : 32839
@@ -1615,7 +1630,37 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\42\com.hlx.standup:Meeting Command - validate\
+   value          : 4\56\com.hlx.standup:Helix Standup Meeting Command - validate\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32846
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 13
+   datatype       : 1
+   value          : 4\62\com.hlx.standup:Helix Standup Process admitted meeting command\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32849
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 16
+   datatype       : 1
+   value          : 4\39\com.hlx.standup:Helix Standup Edit Text\
 }
 reference {
    type           : 32839
@@ -1630,6 +1675,206 @@ reference {
 reference {
    type           : 15
    datatype       : 1
-   value          : 4\41\com.hlx.standup:Meeting Command - execute\
+   value          : 4\58\com.hlx.standup:Helix Standup Event - validate publication\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\72\com.hlx.standup:Helix Standup Meeting Participant - validate publication\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\69\com.hlx.standup:Helix Standup Meeting Question - validate publication\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\76\com.hlx.standup:Helix Standup Meeting Inactive Member - validate publication\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\73\com.hlx.standup:Helix Standup Meeting Reorder Item - validate publication\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\44\com.hlx.standup:Helix Standup Direct Meeting\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\48\com.hlx.standup:Helix Standup Direct Participant\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32847
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 14
+   datatype       : 1
+   value          : 4\45\com.hlx.standup:Helix Standup Direct Question\
+}
+reference {
+   type           : 32844
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 11
+   datatype       : 1
+   value          : 4\60\com.hlx.standup:Helix Standup Direct Meeting to Participants\
+}
+reference {
+   type           : 32844
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 11
+   datatype       : 1
+   value          : 4\57\com.hlx.standup:Helix Standup Direct Meeting to Questions\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\55\com.hlx.standup:Helix Standup Direct Meeting - validate\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\59\com.hlx.standup:Helix Standup Direct Participant - validate\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\56\com.hlx.standup:Helix Standup Direct Question - validate\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32848
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 15
+   datatype       : 1
+   value          : 4\54\com.hlx.standup:Helix Standup Direct Meeting - publish\
+}
+reference {
+   type           : 32839
+   datatype       : 1
+   value          : 2\2\
+}
+reference {
+   type           : 32846
+   datatype       : 1
+   value          : 0\
+}
+reference {
+   type           : 13
+   datatype       : 1
+   value          : 4\43\com.hlx.standup:Helix Standup Start Meeting\
 }
 end

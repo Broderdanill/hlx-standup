@@ -1,0 +1,20 @@
+# 0.10.51 — direct native publication candidate (sandbox only)
+
+The 0.10.50 live test established that native Rule, native Process, protected stamp/qualification, record ID handoff and a Current User Java read succeed for both accounts. The Administrator Java context probe returned no result for the member. This candidate replaces the normal meeting process's Administrator Java worker with fixed native Record Service Tasks. It is not a verified live fix.
+
+## Flow
+
+1. Existing ON_CREATE rule initializes protected fields, validates authenticated identity, membership, configuration revisions and command semantics, and stamps admission. The AFTER_CREATE qualification remains unchanged.
+2. The synchronous process has only its existing Command ID input. A Current User Java action reads and validates the caller's own fresh pending command, computes typed event and child rows using existing membership and state logic, and returns transient data. It writes no records and includes no ACL input. A bounded read-only decoder exposes fields to native expressions. No user-supplied record type or field map is accepted by the process.
+3. Native sequential loops create participant, question, inactive-member and reorder-item records via fixed Create Record tasks. Recheck the caller and current predecessor; create Event through a fixed native task. Existing native parent ACL inheritance and security-label rules are unchanged. Standard native Record Service Tasks use the configured Administrator context, not an Administrator custom Java action. This runtime behavior must be verified on Helix.
+4. A Current User readback validates the published event's actor, profile, team, meeting, type and accepted history before native Update Record sets the command receipt. No new timer or retry. The old protected Java worker remains registered for compatibility, but the normal process no longer references it. Its Administrator checks are unchanged.
+
+## Scope and limitations
+
+This is a transitional candidate, not the full Meeting-as-authoritative redesign. Event and its native child records remain authoritative. The previous Java-managed MEETING_STATE / participant-result / help projection is not updated by this path. Overview falls back to authoritative event reads rather than trusting stale projection headers. Default event-based history/statistics remain; native reporting/projection users should not use this candidate as a production release. The receipt/polling protocol, transient plan encoding, server-side Java state calculations, and temporary synthetic probes remain. All existing record definitions and field/security-label permissions, native admission rules, associations, view definitions and seed data are unchanged. No direct submit permissions are broadened. No UI layout change beyond release text.
+
+## Live acceptance in a disposable sandbox only
+
+Fresh install (no upgrade/migration), distinct ordinary test_user and test_user2 accounts. Verify the generated Process Designer graph, mappings, loop handling and permissions before any non-sandbox use. Run the existing clean-seed RLS check, then start NOVA-DAILY as test_user and inspect the receipt, Event and expected child counts as admin and the member. Test next, pause/resume, end, history and reload; verify a different team's nonmember cannot read or create its meeting data. Verify competing starts, changes to roster/revisions during publication, malformed inputs, transaction rollback, and native RLS inheritance. No automatic replay of old pending commands. If native Create Record does not execute with configured permissions or the SDK cannot serialize JavaBean outputs/loop mappings, the candidate needs correction rather than permission broadening. A real SDK build, native transaction rollback, cross-node concurrency and runtime output binding are not established by offline mocks.
+
+Reference: BMC Helix Innovation Suite 26.2 documentation, Creating process steps or activities; Creating or modifying record instances using Record Service Tasks. Export shape based on the supplied 26.3.01 Data Connector and 26.1 Foundation process examples.

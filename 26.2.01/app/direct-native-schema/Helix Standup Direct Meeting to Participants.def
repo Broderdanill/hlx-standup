@@ -1,0 +1,35 @@
+begin association definition
+   name           : com.hlx.standup:Helix Standup Direct Meeting to Participants
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1796900000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup Direct Meeting to Participants",
+   definition     :   "tags": null,
+   definition     :   "description": "Candidate direct meeting stable association; not registered or deployed.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "7f4666c3-8964-540e-b05a-a55c3da14325",
+   definition     :   "nodeAId": "com.hlx.standup:Helix Standup Meeting",
+   definition     :   "nodeBId": "com.hlx.standup:Helix Standup Meeting Participant Result",
+   definition     :   "nodeAName": "Has",
+   definition     :   "nodeBName": "Belongs to",
+   definition     :   "shouldCascadeDelete": false,
+   definition     :   "cardinality": "ONE_TO_MANY",
+   definition     :   "nodeAKeys": [
+   definition     :     536870913
+   definition     :   ],
+   definition     :   "nodeBKeys": [
+   definition     :     536870916
+   definition     :   ],
+   definition     :   "isEnabled": true,
+   definition     :   "overlayDescriptor": {
+   definition     :     "parentOverlayGroupId": null
+   definition     :   },
+   definition     :   "allowOverlay": false,
+   definition     :   "nodeAModality": "OPTIONAL",
+   definition     :   "enforceReferentialIntegrity": false
+   definition     : }
+end

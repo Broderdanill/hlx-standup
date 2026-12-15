@@ -1,0 +1,61 @@
+begin rule definition
+   name           : com.hlx.standup:Helix Standup RLS - Ordinary Edit clear
+   definition     : {
+   definition     :   "version": null,
+   definition     :   "lastUpdateTime": 1794830000000,
+   definition     :   "lastChangedBy": "ARSERVER",
+   definition     :   "owner": "com.hlx",
+   definition     :   "name": "com.hlx.standup:Helix Standup RLS - Ordinary Edit clear",
+   definition     :   "tags": null,
+   definition     :   "description": "Shared native ACL from administrator-only input. Never trust client ACL values.",
+   definition     :   "overlayGroupId": "1",
+   definition     :   "scope": "BUNDLE",
+   definition     :   "internal": false,
+   definition     :   "guid": "ID22064ED67BB85EA7AB9DB4A42263",
+   definition     :   "triggerEvent": {
+   definition     :     "resourceType": "com.bmc.arsys.rx.services.rule.domain.RecordTriggerEvent",
+   definition     :     "eventTypes": [
+   definition     :       "ON_CREATE",
+   definition     :       "ON_IMPORT"
+   definition     :     ],
+   definition     :     "executionOrder": 530
+   definition     :   },
+   definition     :   "isEnabled": true,
+   definition     :   "recordDefinitionNames": [
+   definition     :     "com.hlx.standup:Helix Standup Team",
+   definition     :     "com.hlx.standup:Helix Standup Profile"
+   definition     :   ],
+   definition     :   "qualification": {
+   definition     :     "name": null,
+   definition     :     "expression": "(${ruleContext.536871090} = $\\NULL$) OR (${ruleContext.536871090} = \"\")"
+   definition     :   },
+   definition     :   "actions": [
+   definition     :     {
+   definition     :       "resourceType": "com.bmc.arsys.rx.services.rule.domain.CustomRuleAction",
+   definition     :       "name": "Remove Security Label",
+   definition     :       "actionTypeName": "removeSecurityLabel",
+   definition     :       "inputMap": [
+   definition     :         {
+   definition     :           "assignTarget": "record",
+   definition     :           "expression": "$\\ENTRY$"
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "securityLabel",
+   definition     :           "expression": "\"Standup Edit\""
+   definition     :         },
+   definition     :         {
+   definition     :           "assignTarget": "removeAll",
+   definition     :           "expression": "\"true\""
+   definition     :         }
+   definition     :       ],
+   definition     :       "outputMap": [],
+   definition     :       "runAsUser": null
+   definition     :     }
+   definition     :   ],
+   definition     :   "overlayDescriptor": null,
+   definition     :   "allowOverlay": false,
+   definition     :   "localizableStrings": null,
+   definition     :   "numberOfAvailablePools": 16,
+   definition     :   "saaSAdminOnly": false
+   definition     : }
+end

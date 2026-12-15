@@ -43,6 +43,8 @@ final class NativeMeetingHistory {
         }
     }
 
+    boolean acceptedEvent(String eventId) { return accepted.contains(eventId); }
+
     String startPredecessor() {
         if (!open.isEmpty()) throw new Conflict("Meeting already open");
         return latestEnd;

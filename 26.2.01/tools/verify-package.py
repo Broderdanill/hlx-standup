@@ -18,7 +18,8 @@ with ZipFile(p) as z:
   assert attrs.get('Bundle-Version')==version,attrs
   assert attrs.get('RxBundle-IsApplication','').lower()==str(kind=='app').lower(),attrs
   assert 'com.hlx.standup.lib' not in attrs.get('RxBundle-Dependencies',''), 'Legacy library dependency'
-  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService')), 'Server pilot classes missing'
+  assert all('com/hlx/standup/server/'+c+'.class' in j.namelist() for c in ('PilotResource','PilotStore','MeetingMachine','AccessResource','MembershipReader','RosterAccess','RlsResource','TeamAclService','DirectoryService','MeetingCommandService','NativeMeetingCommands','NativeMeetingEventReader','NativeMeetingHistory','NativeMeetingStateProjection','NativeMeetingStartSnapshot','MeetingEventRows','NativeMeetingWorkflowPlan','DirectMeetingState','DirectMeetingRows','DirectMeetingPreview','DirectMeetingReader','DirectMeetingStartService')), 'Server pilot classes missing'
+  assert not any(n.endswith(('/WorkflowProbeService.class','/NativeMeetingEventWriter.class')) for n in j.namelist()), 'Retired Java classes in runtime JAR'
   # Validate the actual REST annotation/class references in compiled resources.
   # Do not silently package a legacy javax resource in a Jakarta runtime.
   sdk=(Path(__file__).resolve().parents[1]/'config/sdk-target.txt').read_text().strip()
@@ -38,8 +39,9 @@ with ZipFile(p) as z:
   assert mode!='strict' or upgrade, 'Strict mode requires seed-free upgrade'
   if mode=='native' and not upgrade:
    root=Path(__file__).resolve().parents[1]/'app/definitions'
-   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==21, 'Missing native workflow definitions in source'
-   assert sum(1 for _ in (root/'db/record').glob('*.data'))==6, 'Missing native seed data in source'
+   assert not any('HS Workflow Probe' in n or 'HS Probe - ' in n for n in names), 'Retired diagnostic definitions in package'
+   assert sum(1 for _ in (root/'db/rule').glob('*.def'))==30, 'Missing native workflow definitions in source'
+   assert sum(1 for _ in (root/'db/record').glob('*.data'))==7, 'Missing native seed data in source'
   elif mode=='native':
    staged=tempfile.TemporaryDirectory();target=Path(staged.name)/'definitions';shutil.copytree(root,target)
    for f in (target/'db/record').iterdir():
@@ -54,17 +56,40 @@ with ZipFile(p) as z:
    rel=str(f.relative_to(root)); matches=[n for n in names if n==rel or n.endswith('/'+rel)]
    assert len(matches)==1,('Ambiguous definition path',rel)
    if mode=='native' and f.parent.name=='container':
-    actual=z.read(matches[0]).decode();expected=set(re.findall(r'value\s+: 4\\\d+\\(com\.hlx\.standup:RLS - Ordinary [^\\]+)\\',f.read_text()));assert len(expected)==(42 if upgrade else 13) and all(x+'\\' in actual for x in expected),'Missing native rule container registration'
+    pattern=r'value\s+: 4\\\d+\\(com\.hlx\.standup:(?:Helix Standup )?RLS - Ordinary [^\\]+)\\'
+    expected=[rls['parse'](p.read_text())['name'] for p in (root/'db/rule').glob('*RLS - Ordinary *.def')]
+    source=re.findall(pattern,f.read_text());actual=re.findall(pattern,z.read(matches[0]).decode())
+    assert expected and sorted(expected)==sorted(source)==sorted(actual), 'Missing, duplicate or unexpected native rule container registration' 
+    if not upgrade:
+     for process in (root/'db/process').glob('*.def'):
+      name=rls['parse'](process.read_text())['name']+'\\'
+      assert f.read_text().count(name)==1 and z.read(matches[0]).decode().count(name)==1, 'Missing or duplicate native process registration'
    if mode=='native' and not upgrade and f.suffix in ('.data','.options'):
     fresh=runpy.run_path(str(Path(__file__).with_name('stage-fresh-rls.py')))
     if f.suffix=='.data':
      assert fresh['seed_signature'](f.read_text())==fresh['seed_signature'](z.read(matches[0]).decode()), ('Native seed data changed',rel)
     else:
      assert fresh['options_signature'](f.read_text())==fresh['options_signature'](z.read(matches[0]).decode()), ('Native seed options changed',rel)
+   if mode=='native' and not upgrade and f.parent.name=='view' and f.stem in ('Helix Standup Administration','Helix Standup Edit Text'):
+    def native_view_signature(d):
+     return (d.get('name'),d.get('guid'),d.get('type'),d.get('propertiesByName'),d.get('permissions'),d.get('layout'),d.get('inputParams'),[native_view_signature(c) for c in d.get('componentDefinitions',[])])
+    assert native_view_signature(rls['parse'](f.read_text()))==native_view_signature(rls['parse'](z.read(matches[0]).decode())), ('Native text admin view changed',rel)
+   if mode=='native' and not upgrade and f.parent.name=='container':
+    for name in ('Helix Standup Administration','Helix Standup Edit Text'):
+     full='com.hlx.standup:'+name+'\\'
+     assert f.read_text().count(full)==1 and z.read(matches[0]).decode().count(full)==1, 'Missing native text administration view registration'
    if f.suffix=='.def' and f.parent.name=='rule':
     def rule_signature(text):
-     d=rls['parse'](text);t=d['triggerEvent'];return (d['name'],d['guid'],d['scope'],d['isEnabled'],d['recordDefinitionNames'],t['resourceType'],t.get('eventTypes'),t.get('executionOrder'),t.get('poolNumber'),t.get('timeCriteria'),d['qualification']['expression'],[(a['actionTypeName'],a['inputMap'],a.get('outputMap'),a.get('runAsUser')) for a in d['actions']])
+     d=rls['parse'](text);t=d['triggerEvent'];return (d['name'],d['guid'],d['scope'],d['isEnabled'],d['recordDefinitionNames'],t['resourceType'],t.get('eventTypes'),t.get('executionOrder'),t.get('poolNumber'),t.get('timeCriteria'),d['qualification']['expression'],[(a['resourceType'],a.get('actionTypeName'),a.get('processDefinitionName'),a['inputMap'],a.get('outputMap'),a.get('runAsUser')) for a in d['actions']])
     assert rule_signature(f.read_text())==rule_signature(z.read(matches[0]).decode()), ('Native rule changed in SDK archive',rel)
+   if f.suffix=='.def' and f.parent.name=='process':
+    def process_signature(text):
+     d=rls['parse'](text)
+     def flow(items):
+      return [(x['guid'],x['resourceType'],x.get('actionTypeName'),x.get('inputMap'),x.get('outputMap'),x.get('runAsUser'),x.get('sourceNode'),x.get('targetNode'),x.get('condition'),x.get('multiInstanceLoopDefinition'),flow(x.get('flowElements',[]))) for x in items]
+     return (d['name'],d['guid'],d['scope'],d['isEnabled'],d['runAsUser'],d['synchronous'],d['permissions'],d.get('contextKeyParam'),flow(d['flowElements']),
+       [(x['id'],x['name'],x['fieldOption'],x['resourceType']) for x in d['inputParams']],[(x['id'],x['name'],x['fieldOption'],x['resourceType']) for x in d.get('localVariables',[])])
+    assert process_signature(f.read_text())==process_signature(z.read(matches[0]).decode()), ('Native process changed in SDK archive',rel)
    if f.suffix=='.def' and f.parent.name=='association':
     def assoc(text):
      d=json.loads('\n'.join(re.findall(r'^\s*definition\s+: (.*)$',text,re.M)))
@@ -79,7 +104,7 @@ with ZipFile(p) as z:
     assert index_signatures(f.read_text()) <= index_signatures(z.read(matches[0]).decode()), ('Native indexes missing from SDK archive',rel)
     original=rls['parse'](f.read_text()); actual=rls['parse'](z.read(matches[0]).decode())
     ordinary=f.stem in {rls['PREFIX']+k for k in rls['KINDS']}
-    if ordinary or f.stem=='Helix Standup Directory':
+    if ordinary or f.stem in ('Helix Standup Directory','Helix Standup Meeting Command','Helix Standup Direct Meeting','Helix Standup Direct Participant','Helix Standup Direct Question'):
      probe=rls['parse']((f.parent/'Helix Standup Server Pilot Security.def').read_text())
      target=rls['strict'](original,probe) if mode=='strict' else original
      def signature(d):

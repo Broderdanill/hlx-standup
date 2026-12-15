@@ -139,10 +139,16 @@ public class TeamAclService implements Service {
                 for(var r:all(parentKind,q)){
                     String p=field(r,SCOPE);require(profiles.containsKey(p),"unknown history profile");
                     String cat=parentKind.equals("Event")?"EVENT":parentKind.equals("Meeting")?"MEETING_RESULT":"REPLAY_CHECKPOINT";
-                    require(cat.equals(field(r,CAT)),"invalid history category");
+                    boolean state=parentKind.equals("Meeting")&&NativeMeetingStateProjection.CATEGORY.equals(field(r,CAT));
+                    boolean direct=parentKind.equals("Meeting")&&DirectMeetingRows.HEADER.equals(field(r,CAT));
+                    require(cat.equals(field(r,CAT))||state||direct,"invalid history category");
+                    if(direct)require(DirectMeetingRows.meetingKey(new DirectMeetingState.Identity(team,p,key(field(r,DirectMeetingRows.MEETING)))).equals(field(r,KEY))
+                            &&p.equals(field(r,PROFILE))&&team.equals(field(r,TEAM)),"invalid direct meeting identity or relation");
+                    if(state)require(NativeMeetingStateProjection.stateKey(p,key(field(r,536871019))).equals(field(r,KEY))
+                            &&p.equals(field(r,PROFILE))&&team.equals(field(r,TEAM)),"invalid state identity or relation");
                     if(!parentKind.equals("Replay Checkpoint"))require(link(field(r,PROFILE),p)&&link(field(r,TEAM),team),"invalid history relation");
                     if(parentKind.equals("Event"))require(events.put(key(field(r,KEY)),r)==null,"duplicate event");
-                    if(parentKind.equals("Meeting"))require(meetings.put(key(field(r,KEY)),r)==null,"duplicate meeting result");
+                    if(parentKind.equals("Meeting"))require(meetings.put(key(field(r,KEY)),r)==null,"duplicate meeting header");
                     add(plan,r,acl);
                 }
             }
@@ -150,13 +156,46 @@ public class TeamAclService implements Service {
                 boolean result=child.equals("Meeting Participant Result")||child.equals("Help");var parents=result?meetings:events;
                 String q=any(PROFILE,pkeys);if(result)q=or(q,eq(TEAM,team));
                 for(var r:all(child,q)){
-                    String p=field(r,PROFILE);require(profiles.containsKey(p)&&"NATIVE".equals(field(r,CAT)),"invalid history child");
-                    if(result)require(link(field(r,TEAM),team),"wrong history team");
-                    var parent=parents.get(field(r,SCOPE));
-                    if(parent!=null)require(p.equals(field(parent,SCOPE)),"wrong history parent");
-                    // Orphaned/staged children are never granted access by reconciliation.
-                    add(plan,r,parent!=null&&active(r)&&field(parent,REV).equals(field(r,REV))?acl:"");
+                    String p=field(r,PROFILE);boolean direct=DirectMeetingRows.CHILD.equals(field(r,CAT));
+                    require(profiles.containsKey(p)&&("NATIVE".equals(field(r,CAT))||direct),"invalid history child");
+                    if(direct){
+                        require(Set.of("Meeting Participant Result","Meeting Question","Help").contains(child)&&team.equals(field(r,TEAM)),"wrong direct child record or team");
+                        var identity=new DirectMeetingState.Identity(team,p,key(field(r,DirectMeetingRows.MEETING)));
+                        String item=switch(child){case "Meeting Participant Result"->key(field(r,MID));case "Meeting Question"->Integer.toString(integer(r,POS));case "Help"->key(field(r,DirectMeetingRows.TOPIC));default->throw bad("unknown direct child");};
+                        String itemKind=switch(child){case "Meeting Participant Result"->"Participant";case "Meeting Question"->"Question";case "Help"->"Help";default->throw bad("unknown direct child");};
+                        require(DirectMeetingRows.meetingKey(identity).equals(field(r,SCOPE))&&DirectMeetingRows.childKey(identity,itemKind,item).equals(field(r,KEY)),"wrong direct child identity");
+                        var parent=meetings.get(field(r,SCOPE));
+                        if(parent!=null)require(DirectMeetingRows.HEADER.equals(field(parent,CAT))&&p.equals(field(parent,SCOPE))&&field(r,DirectMeetingRows.MEETING).equals(field(parent,DirectMeetingRows.MEETING)),"wrong direct history parent");
+                        add(plan,r,parent!=null&&active(parent)&&active(r)&&field(parent,REV).equals(field(r,REV))?acl:"");
+                    }else{
+                        if(result)require(link(field(r,TEAM),team),"wrong history team");
+                        var parent=parents.get(field(r,SCOPE));
+                        if(parent!=null)require(p.equals(field(parent,SCOPE))&&!DirectMeetingRows.HEADER.equals(field(parent,CAT)),"wrong history parent");
+                        // Orphaned/staged children are never granted access by reconciliation.
+                        add(plan,r,parent!=null&&active(r)&&field(parent,REV).equals(field(r,REV))?acl:"");
+                    }
                 }
+            }
+        }
+        // Candidate direct-start records use the same team reader union, but are
+        // isolated from the old Event records until the complete lifecycle is ready.
+        if(!pkeys.isEmpty()&&directStartInstalled()){
+            Map<String,RecordInstance> directHeaders=new TreeMap<>();
+            for(var r:all("Direct Meeting",or(eq(TEAM,team),any(PROFILE,pkeys)))){
+                String p=field(r,PROFILE);require(profiles.containsKey(p)&&team.equals(field(r,TEAM))&&p.equals(field(r,SCOPE))&&DirectMeetingRows.HEADER.equals(field(r,CAT)),"invalid direct start header");
+                var identity=new DirectMeetingState.Identity(team,p,key(field(r,DirectMeetingRows.MEETING)));
+                require(DirectMeetingRows.meetingKey(identity).equals(field(r,KEY))&&directHeaders.put(field(r,KEY),r)==null,"invalid direct start identity");
+                add(plan,r,active(r)?acl:"");
+            }
+            for(String child:List.of("Direct Participant","Direct Question"))for(var r:all(child,or(eq(TEAM,team),any(PROFILE,pkeys)))){
+                String p=field(r,PROFILE);require(profiles.containsKey(p)&&team.equals(field(r,TEAM))&&DirectMeetingRows.CHILD.equals(field(r,CAT)),"invalid direct start child");
+                var identity=new DirectMeetingState.Identity(team,p,key(field(r,DirectMeetingRows.MEETING)));
+                String kind=child.equals("Direct Participant")?"Participant":"Question";
+                String item=child.equals("Direct Participant")?key(field(r,MID)):Integer.toString(integer(r,POS));
+                require(DirectMeetingRows.meetingKey(identity).equals(field(r,SCOPE))&&DirectMeetingRows.childKey(identity,kind,item).equals(field(r,KEY)),"invalid direct start child identity");
+                var parent=directHeaders.get(field(r,SCOPE));
+                if(parent!=null)require(p.equals(field(parent,PROFILE))&&field(r,DirectMeetingRows.MEETING).equals(field(parent,DirectMeetingRows.MEETING)),"invalid direct start parent relation");
+                add(plan,r,parent!=null&&active(parent)&&active(r)&&field(parent,REV).equals(field(r,REV))?acl:"");
             }
         }
         Set<String> joins=new TreeSet<>();joins.add("JOIN-"+team);for(String p:pkeys)joins.add("JOIN-P-"+p);
@@ -185,6 +224,10 @@ public class TeamAclService implements Service {
         // Rule outputMap assigns this result to the transaction record; the shared
         // View/Edit Rules at orders 500/520 then perform native label operations.
         return acl;
+    }
+    private static boolean directStartInstalled(){
+        for(String name:ServiceLocator.getRecordService().getRecordDefinitionNames())if(DirectMeetingStartService.H.equals(name))return true;
+        return false;
     }
     private record Change(RecordInstance row,String acl){}
     private static void add(Map<String,Change> plan,RecordInstance r,String acl){

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only acceptance test for the *actual* ordinary records of a clean 0.10.34 install.
+"""Read-only acceptance test for the *actual* ordinary records of a clean 0.10.60 install.
 Run immediately after clean import for fixture assertions. Extra records are reported, not automatically authorized. No migration or writes.
 """
 import argparse, json, os, runpy, sys
@@ -38,7 +38,7 @@ def main():
  try:
   sessions={x:c.login(x) for x in [a.admin,*accounts]}
   for login,t in sessions.items():
-   x=c.get(ACCESS+'/context',t);check(x.get('release')=='0.10.34' and x.get('nativeAdmin') is (login==a.admin) and x.get('nativeLogin')==login and x.get('identityResolved') is True,'Verified 0.10.34 native identity for '+login)
+   x=c.get(ACCESS+'/context',t);check(x.get('release')=='0.10.60' and x.get('nativeAdmin') is (login==a.admin) and x.get('nativeLogin')==login and x.get('identityResolved') is True,'Verified 0.10.60 native identity for '+login)
   admin=sessions[a.admin];status=c.get(EP+'/status',admin);check(status.get('nativeWorkflowMetadata') is True and status.get('nativeDefinitions')=={k:True for k in A['KINDS']},'All 21 ordinary records have protected native Security Label metadata')
   inv=A['inventory'](c,admin);expected={(r['kind'],r['id'],r['key']) for r in rows};actual={(r['kind'],r['id'],r['key']) for r in inv}
   check(expected<=actual,'All known installation records present')
@@ -63,7 +63,7 @@ def main():
     allowed=login in r['readers'];obj=read_row(c,sessions[login],r,allowed,login);counts[login]['allowed' if allowed else 'denied']+=1
     if allowed:check(val(obj,FIELD) in (None,''),login+' cannot read protected ACL input')
   for login,n in counts.items():check(n['allowed']>0 and n['denied']>0,login+' exercised both allow and deny: '+str(dict(n)))
-  print('PASS: Known seed-record RLS acceptance. Additional records, if any, were not certified. No records modified. Directory has 9 separate fixtures; run test-directory-join.py. Administrator membership lifecycle requires separate native Rule test.',flush=True)
+  print('PASS: Known seed-record RLS acceptance. Additional records, if any, were not certified. No records modified. Directory has 13 separate fixtures; run test-directory-join.py. Administrator membership lifecycle requires separate native Rule test.',flush=True)
  finally:c.close()
 if __name__=='__main__':
  try:main()
